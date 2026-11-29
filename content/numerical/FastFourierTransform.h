@@ -12,6 +12,8 @@
    Rounding is safe if $(\sum a_i^2 + \sum b_i^2)\log_2{N} < 9\cdot10^{14}$
    (in practice $10^{16}$; higher for random inputs).
    Otherwise, use NTT/FFTMod.
+ * Usage: vd c = conv(a, b); then round: llround(c[i])
+ * Mod 998244353 -> NTT conv. Any other mod (1e9+7) -> convMod<M>
  * Time: O(N \log N) with $N = |A|+|B|$ ($\tilde 1s$ for $N=2^{22}$)
  * Status: somewhat tested
  * Details: An in-depth examination of precision for both FFT and FFTMod can be found

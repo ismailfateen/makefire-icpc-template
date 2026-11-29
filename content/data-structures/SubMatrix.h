@@ -14,14 +14,17 @@
 
 template<class T>
 struct SubMatrix {
-	vector<vector<T>> p;
-	SubMatrix(vector<vector<T>>& v) {
-		int R = sz(v), C = sz(v[0]);
-		p.assign(R+1, vector<T>(C+1));
-		rep(r,0,R) rep(c,0,C)
-			p[r+1][c+1] = v[r][c] + p[r][c+1] + p[r+1][c] - p[r][c];
-	}
-	T sum(int u, int l, int d, int r) {
-		return p[d][r] - p[d][l] - p[u][r] + p[u][l];
-	}
+    vector<vector<T>> p;
+    SubMatrix(vector<vector<T>>& v) {
+        int R = sz(v), C = sz(v[0]);
+        p.assign(R, vector<T>(C));
+        rep(r,0,R){
+            rep(c,0,C){
+                p[r][c] = v[r][c] + (r ? p[r-1][c] : 0) + (c ? p[r][c-1] : 0) - (r && c ? p[r-1][c-1] : 0);
+            }
+        }
+    }
+    T sum(int r1, int c1, int r2, int c2) { // [r1, r2] x [c1, c2]
+        return p[r2][c2] - (r1 ? p[r1-1][c2] : 0) - (c1 ? p[r2][c1-1] : 0) + (r1 && c1 ? p[r1-1][c1-1] : 0);
+    }
 };

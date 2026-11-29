@@ -5,6 +5,10 @@
  * Description: Min-cost max-flow.
  *  If costs can be negative, call setpi before maxflow, but note that negative cost cycles are not supported.
  *  To obtain the actual flow, look at positive values only.
+ * Usage: MCMF mf(n); mf.addEdge(a, b, cap, cost);
+ * // negative costs: mf.setpi(s); first
+ * auto [flow, cost] = mf.maxflow(s, t);
+ * Min cost for exactly k flow: add super source s' -> s with cap k
  * Status: Tested on kattis:mincostmaxflow, stress-tested against another implementation
  * Time: $O(F E \log(V))$ where F is max flow. $O(VE)$ for setpi.
  */

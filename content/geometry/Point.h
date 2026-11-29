@@ -5,6 +5,11 @@
  * Source: My head with inspiration from tinyKACTL
  * Description: Class to handle points in the plane.
  * 	T can be e.g. double or long long. (Avoid int.)
+ * Usage: typedef Point<ll> P; (Point<double> if you divide)
+ * a.dot(b), a.cross(b), a.cross(b, c) = (b-a)x(c-a): > 0 iff c left of a->b
+ * a.dist2() exact, a.dist(), a.angle() in (-pi, pi], a.unit()
+ * a.perp() = rotate 90 ccw, a.rotate(t) ccw by t rad, a.normal()
+ * Points compare by (x, y) so sort/set/unique work
  * Status: Works fine, used a lot
  */
 #pragma once

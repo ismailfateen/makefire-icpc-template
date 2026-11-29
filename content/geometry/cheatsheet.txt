@@ -1,0 +1,31 @@
+WHICH FUNCTION? (P = Point<ll> if inputs are integers)
+Turn / orientation of p wrt s->e .... sideOf(s,e,p)  1 left, 0 on, -1 right
+p on segment [s,e] .................. onSegment(s,e,p)
+segments intersect? where? .......... segInter(a,b,c,d): {} none,
+                                      1 point, or 2 = overlap endpoints
+infinite lines intersect ............ lineInter(s1,e1,s2,e2): {1,p},
+                                      {0,_} parallel, {-1,_} same line
+dist point-segment / point-line ..... segDist(s,e,p) / lineDist(a,b,p)
+projection / reflection ............. lineProj(a,b,p,refl)
+polygon area ........................ polygonArea2(v) / 2  (signed, ccw>0)
+point in polygon .................... inPolygon(poly,p,strict)  O(n)
+point in CONVEX polygon ............. inHull(hull,p,strict)  O(log n)
+convex hull ......................... convexHull(pts)  ccw, no collinear
+farthest pair ....................... hullDiameter(convexHull(pts))
+closest pair ........................ closest(pts)
+cut polygon by line (keeps RIGHT) ... polygonCut(poly,s,e)  swap s,e for left
+centroid of polygon ................. polygonCenter(v)
+union area of polygons .............. polyUnion(polys)
+line vs convex hull ................. lineHull(a,b,hull)
+circle-circle / circle-line ......... circleInter / circleLine
+tangents ............................ tangents(c1,r1,c2,r2) external,
+                                      -r2 internal, r2=0: from a point
+circle through 3 points ............. ccCenter / ccRadius
+smallest enclosing circle ........... mec(pts)
+circle intersect polygon area ....... circlePoly(c,r,poly)
+sort by angle ....................... Angle struct (Angle.h)
+
+Pick: A = I + B/2 - 1, B = sum gcd(|dx|,|dy|) over edges
+Lattice points on segment (incl. ends) = gcd(|dx|,|dy|) + 1
+Use ll + cross products whenever possible. Doubles: compare with eps 1e-9.
+cross(a,b) = |a||b| sin, dot(a,b) = |a||b| cos. Area triangle = |cross|/2.

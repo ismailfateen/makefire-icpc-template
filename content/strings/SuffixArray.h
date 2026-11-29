@@ -12,6 +12,10 @@
  * neighbouring strings in the suffix array:
  * \texttt{lcp[i] = lcp(sa[i], sa[i-1])}, \texttt{lcp[0] = 0}.
  * The input string must not contain any nul chars.
+ * Usage: SuffixArray S(s); S.sa[0] == n (the empty suffix), so real suffixes are sa[1..n]
+ * S.lcp[i] = lcp of sa[i] and sa[i-1]
+ * Distinct substrings = n(n+1)/2 - sum of lcp
+ * LCP of any two suffixes: RMQ over lcp between their ranks
  * Time: O(n \log n)
  * Status: stress-tested
  */

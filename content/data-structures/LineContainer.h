@@ -5,6 +5,8 @@
  * Source: own work
  * Description: Container where you can add lines of the form kx+m, and query maximum values at points x.
  *  Useful for dynamic programming (``convex hull trick'').
+ * Usage: LineContainer lc; lc.add(k, m); lc.query(x); // max k*x+m
+ * For MIN: lc.add(-k, -m) and use -lc.query(x)
  * Time: O(\log N)
  * Status: stress-tested
  */

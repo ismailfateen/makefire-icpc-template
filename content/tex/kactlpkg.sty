@@ -135,12 +135,12 @@
                                    {\normalfont\LARGE\bfseries}}
 
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}
-	{1ex\@plus -1ex \@minus -.3ex}
+	{1.5ex \@plus .5ex \@minus .2ex}
 	{.2ex}
 	{\normalfont\large\bfseries}}
 
 \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}
-	{1ex\@plus -1ex \@minus -.3ex}
+	{1.5ex \@plus .5ex \@minus .2ex}
 	{1ex \@plus .2ex}
 	{\normalfont\large\bfseries}}
 
@@ -240,9 +240,12 @@
 	\ifthenelse{\boolean{appendixmode}}{}{
 		\ifnum \value{section} > 0
 			\addcontentsline{ptc}{subsection}{\texttt{#1}\hspace{0.2em}}
+			\addcontentsline{toc}{subsection}{\texttt{#1}}
 		\else
 			\addcontentsline{ptc}{section}{\texttt{#1}\hspace{0.2em}}
+			\addcontentsline{toc}{section}{\texttt{#1}}
 		\fi
+		\label{kactl:#1}
 	}
 	\marks\hdrmark{#1}
 }

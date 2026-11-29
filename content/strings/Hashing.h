@@ -4,6 +4,9 @@
  * License: CC0
  * Source: own work
  * Description: Self-explanatory methods for string hashing.
+ * Usage: HashInterval hs(s); H x = hs.hashInterval(a, b); // [a, b)
+ * Compare with x == y. hashString(t) for a whole string.
+ * Mod is 2^64-1, safe against anti-hash tests
  * Status: stress-tested
  */
 #pragma once

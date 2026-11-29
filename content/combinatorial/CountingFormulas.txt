@@ -1,0 +1,80 @@
+COUNTING FORMULAS (extra to the sections above; all checked by brute force)
+C(n,k) = binomial, [P] = 1 if P else 0.
+
+STIRLING / LAH / BELL
+x^n = sum_k S(n,k) * x(x-1)...(x-k+1)         (S = 2nd kind)
+x(x-1)...(x-n+1) = sum_k (-1)^(n-k) c(n,k) x^k  (c = unsigned 1st kind)
+sum_k c(n,k) = n!,  S(n,2) = 2^(n-1) - 1,  S(n,n-1) = c(n,n-1) = C(n,2)
+sum_k S(n,k) (-1)^(k-m) c(k,m) = [n == m]      (inverse matrices)
+Surjections [n] -> [k]: k! S(n,k) = sum_j (-1)^j C(k,j) (k-j)^n
+Lah L(n,k) (split [n] into k nonempty ORDERED lists):
+  L(n,k) = C(n-1,k-1) n!/k! = sum_j c(n,j) S(j,k)
+Bell: B(n) = sum_k S(n,k),  B(n+1) = sum_k C(n,k) B(k)
+  triangle: a(0,0)=1, a(i,0)=a(i-1,i-1), a(i,j)=a(i,j-1)+a(i-1,j-1),
+  B(i) = a(i,0).
+
+BALLS IN BOXES (n balls, k boxes)
+labeled -> labeled: k^n;  each box nonempty: k! S(n,k)
+labeled -> unlabeled: sum_{j<=k} S(n,j);  nonempty: S(n,k)
+unlabeled -> labeled: C(n+k-1,k-1);  nonempty: C(n-1,k-1)
+unlabeled -> unlabeled: partitions of n into <= k parts = P(n,k) below;
+  nonempty: partitions into exactly k parts p(n,k)
+each box <= c (unlabeled -> labeled):
+  sum_j (-1)^j C(k,j) C(n - j(c+1) + k-1, k-1)
+
+INTEGER PARTITIONS
+O(n^2) dp, P(n,k) = parts <= k (= at most k parts):
+  p[0]=1; for k in 1..K: for i in k..n: p[i] += p[i-k]
+  P(n,k) = P(n,k-1) + P(n-k,k)
+exactly k parts (= largest part k): p(n,k) = p(n-1,k-1) + p(n-k,k)
+distinct parts q(n) = number into odd parts:
+  q[0]=1; for k in 1..n: for i in n..k (down): q[i] += q[i-k]
+  q = 1,1,1,2,2,3,4,5,6,8,10,12,15,18,22
+O(n sqrt n) pentagonal: for k = 1,2,..: g1 = k(3k-1)/2, g2 = k(3k+1)/2,
+  p[i] += (k odd ? +1 : -1) * (p[i-g1] + p[i-g2])  (skip negative idx)
+compositions of n: 2^(n-1); into k parts: C(n-1,k-1)
+
+BURNSIDE / POLYA (k colors, n beads)
+|X^g| = k^(number of cycles of g on positions)
+necklaces (rotations): N = 1/n sum_{d|n} phi(d) k^(n/d)
+bracelets (rotations+reflections): n odd: N/2 + k^((n+1)/2) / 2
+  n even: N/2 + (k+1) k^(n/2) / 4
+aperiodic (Lyndon) necklaces: 1/n sum_{d|n} mu(d) k^(n/d)
+mod p: multiply by inverse of n (or 2n, 4n); needs gcd(n,p)=1.
+
+CATALAN FAMILY
+Narayana N(n,k) = C(n,k) C(n,k-1) / n: Dyck paths of length 2n
+  with k peaks (sum over k = C_n)
+Ballot: paths with a ups, b downs (a>=b), never below 0:
+  (a-b+1)/(a+1) * C(a+b,b);  staying strictly above 0 after start:
+  (a-b)/(a+b) * C(a+b,a)
+Reflection: right/up paths (0,0)->(x,y) never above y = x+c
+  (c>=0, y<=x+c): C(x+y,x) - C(x+y,x+c+1)
+k-fold convolution [x^n] C(x)^k = k/(2n+k) * C(2n+k,n)
+Fuss: k-ary trees with n internal nodes: C(kn,n) / ((k-1)n+1)
+Motzkin (U,D,flat; or chords on n points on circle, may not cross):
+  M(n) = M(n-1) + sum_{i=0}^{n-2} M(i) M(n-2-i)
+  M = 1,1,2,4,9,21,51,127,323,835
+Large Schroder (U,D,flat of length 2 from (0,0) to (2n,0), >=0):
+  S(n) = S(n-1) + sum_{i=0}^{n-1} S(i) S(n-1-i);  1,2,6,22,90,394,1806
+  little Schroder (bracketings of n+1 leaves) = S(n)/2 (n>=1):
+  1,1,3,11,45,197,903
+
+DERANGEMENTS
+D = 1,0,1,2,9,44,265,1854,14833,133496
+perms with exactly k fixed points: C(n,k) D(n-k)
+
+INCLUSION-EXCLUSION
+N(S) = # objects with all properties in S, A_j = sum_{|S|=j} N(S)
+none:          sum_j (-1)^j A_j
+exactly m:     sum_{j>=m} (-1)^(j-m) C(j,m) A_j
+at least m>=1: sum_{j>=m} (-1)^(j-m) C(j-1,m-1) A_j
+x in [1,N] coprime to m: sum_{d | rad(m)} mu(d) floor(N/d)
+pairs in [1,N]^2 with gcd 1: sum_d mu(d) floor(N/d)^2
+
+LINDSTROM-GESSEL-VIENNOT
+DAG, sources a_1..a_k, sinks b_1..b_k, M[i][j] = #paths a_i -> b_j
+(or sum of path weights). det M = sum over vertex-disjoint path
+systems a_i -> b_s(i) of sign(s). If only s = id is possible (e.g.
+grid, sources and sinks in matching order on the boundary), then
+det M = # non-intersecting path systems. Use det mod p.

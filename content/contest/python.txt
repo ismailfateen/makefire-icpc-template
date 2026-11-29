@@ -1,0 +1,31 @@
+import sys, math, heapq, bisect, itertools
+from collections import deque, Counter, defaultdict
+from functools import lru_cache, cmp_to_key
+from fractions import Fraction
+from decimal import Decimal, getcontext
+input = sys.stdin.readline                   # line.strip() / input().split()
+data = sys.stdin.buffer.read().split(); it = iter(data); n = int(next(it))   # all tokens
+a = list(map(int, input().split()))
+print(*a); print(" ".join(map(str, a))); sys.stdout.write("\n".join(out) + "\n")
+sys.setrecursionlimit(1 << 20)   # deep recursion: also threading.stack_size(1<<27) + Thread
+# big ints are native: 2**1000, int("123..."), x.bit_length(), bin(x).count("1")
+pow(a, b, m); pow(a, -1, m)      # modexp, modular inverse (3.8+)
+divmod(a, b); -7 // 2 == -4; -7 % 2 == 1          # floor division, like Python not C
+math.gcd(a, b); math.lcm(a, b); math.isqrt(n); math.comb(n, k); math.perm(n, k)
+math.factorial(n); math.inf; math.log2(x); math.hypot(x, y); math.pi
+f = Fraction(1, 3) + Fraction(1, 6); f.numerator, f.denominator; Fraction("0.25")
+getcontext().prec = 50; Decimal(2).sqrt(); Decimal("1.1") * 3; round(Decimal(x), 10)
+a.sort(key=lambda x: (-x[1], x[0])); sorted(a, reverse=True)
+a.sort(key=cmp_to_key(lambda x, y: -1 if x + y > y + x else 1))  # custom comparator
+q = deque(); q.append(x); q.appendleft(y); q[0]; q[-1]; q.pop(); q.popleft()
+h = []; heapq.heappush(h, (d, v)); h[0]; d, v = heapq.heappop(h)  # MIN-heap; negate for max
+heapq.heapify(a); heapq.nlargest(k, a)
+bisect.bisect_left(a, x)   # first i with a[i] >= x;  bisect_right: first a[i] > x
+c = Counter(s); c.most_common(2); c["z"] += 1; g = defaultdict(list); g[u].append(v)
+itertools.permutations(a, r); itertools.combinations(a, r); itertools.product(a, repeat=r)
+itertools.accumulate(a)   # prefix sums;  itertools.combinations_with_replacement(a, r)
+@lru_cache(maxsize=None)
+def fib(n): return n if n < 2 else fib(n - 1) + fib(n - 2)    # fib.cache_clear()
+for i, x in enumerate(a): print(i, x)    # also zip(a, b), reversed(a), range(n-1, -1, -1)
+grid = [[0] * m for _ in range(n)]   # NOT [[0]*m]*n (aliases rows)
+ord("a"); chr(97); s.split(); s.isdigit(); s[::-1]; f"{x:.9f}"; int("ff", 16); bin(5)[2:]

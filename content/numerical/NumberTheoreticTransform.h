@@ -11,6 +11,7 @@
    For manual convolution: NTT the inputs, multiply
    pointwise, divide by n, reverse(start+1, end), NTT back.
  * Inputs must be in [0, mod).
+ * Usage: vl c = conv(a, b); // everything mod 998244353
  * Time: O(N \log N)
  * Status: stress-tested
  */

@@ -1,3 +1,13 @@
+# Make Fire ICPC template
+
+Team Make Fire's ICPC notebook: KTH's [KACTL](https://github.com/kth-competitive-programming/kactl) plus our own additions and edits.
+
+**Latest PDF: [kactl.pdf](./kactl.pdf)** ([direct download](https://github.com/ismailfateen/makefire-icpc-template/raw/main/kactl.pdf)). It is rebuilt and pushed with every change.
+
+Build it yourself: `make kactl` (needs pdflatex). Sources are in [content/](./content/).
+
+---
+
 # KACTL
 
 This repo hosts KACTL, [KTH](https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology)'s ICPC team reference document.

@@ -99,3 +99,17 @@
 			\item ways a convex polygon with $n+2$ sides can be cut into triangles by connecting vertices with straight lines.
 			\item permutations of $[n]$ with no 3-term increasing subseq.
 		\end{itemize}
+
+\section{Games}
+	Sprague-Grundy: $g(s) = \operatorname{mex}\{g(t) : s \to t\}$, terminal states have $g = 0$. A sum of independent games has $g = g_1 \oplus g_2 \oplus \dots$; the first player wins iff $g \neq 0$. Splitting a pile into parts gives the xor of the parts' values.
+
+	Nim: xor of the piles. Mis\`ere Nim (last move loses): same, unless every pile is $\le 1$, then the first player wins iff the number of piles is even.
+
+	Staircase Nim (move coins from step $i$ to $i-1$): xor of the piles on odd steps. Subtraction games: brute force $g$ for small $n$ and look for a period. Grundy's game (split a pile into two unequal piles): brute force $g$ up to $n = 1222$ (the last losing position); every $n > 1222$ has $g(n) 
+eq 0$.
+
+	\kactlimport{DeBruijn.h}
+
+\section{More counting}
+	\kactlimport{InclusionExclusion.h}
+	\kactlimport[-l raw]{CountingFormulas.txt}

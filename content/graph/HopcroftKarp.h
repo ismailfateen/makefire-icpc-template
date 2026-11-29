@@ -7,6 +7,9 @@
  * $-1$'s of the same size as the right partition. Returns the size of
  * the matching. $r[i]$ will be the match for vertex $i$ on the right side,
  * or $-1$ if it's not matched.
+ * Usage: vector<vi> g(L); g[l].push_back(r); vi btoa(R, -1);
+ * int m = hopcroftKarp(g, btoa); // btoa[r] = matched l or -1
+ * Max indep. set = V - m, min vertex cover = m (see MinimumVertexCover)
  * Time: O(E \sqrt{V})
  * Status: stress-tested by MinimumVertexCover and tested on Library Checker
  */

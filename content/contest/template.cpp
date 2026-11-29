@@ -8,7 +8,13 @@ typedef long long ll;
 typedef pair<int, int> pii;
 typedef vector<int> vi;
 
+void solve(){
+
+}
+
 int main() {
-	cin.tie(0)->sync_with_stdio(0);
-	cin.exceptions(cin.failbit);
+    cin.tie(0)->sync_with_stdio(0);
+    int tc = 1;
+    // cin >> tc; // only if the problem has T test cases
+    while (tc--) solve();
 }

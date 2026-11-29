@@ -4,6 +4,9 @@
  * Source: Codeforces
  * Description: Given $a[i] = \min_{lo(i) \le k < hi(i)}(f(i, k))$ where the (minimal)
  * optimal $k$ increases with $i$, computes $a[i]$ for $i = L..R-1$.
+ * Usage: Fill in lo/hi (range of k for ind), f(ind, k) = cost of picking k,
+ * store(ind, k, v) writes the answer. Layer dp: for each layer j,
+ * f(i,k) = prev[k] + cost(k, i); DP().solve(0, n); copy res into prev
  * Time: O((N + (hi-lo)) \log N)
  * Status: tested on http://codeforces.com/contest/321/problem/E
  */

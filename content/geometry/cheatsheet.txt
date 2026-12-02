@@ -14,9 +14,16 @@ convex hull ......................... convexHull(pts)  ccw, no collinear
 farthest pair ....................... hullDiameter(convexHull(pts))
 closest pair ........................ closest(pts)
 cut polygon by line (keeps RIGHT) ... polygonCut(poly,s,e)  swap s,e for left
+convex A cap B (both ccw) ........... polygonCut(A,b[i+1],b[i]) for all i
 centroid of polygon ................. polygonCenter(v)
 union area of polygons .............. polyUnion(polys)
+union area of circles, area >= k .... circleCover(cs,rs)[1], [k]
 line vs convex hull ................. lineHull(a,b,hull)
+convex polygon intersection ......... convexInter(a,b) (half-planes)
+min area/perimeter rectangle ........ calipers(h) values, minRect corners
+tangents point -> convex hull ....... hullTangents(hull,p)  O(log n)
+any two of n segments intersect? .... anyInter(segs)  O(n log n)
+Voronoi cells (clipped to box) ...... voronoi(pts,B)
 circle-circle / circle-line ......... circleInter / circleLine
 tangents ............................ tangents(c1,r1,c2,r2) external,
                                       -r2 internal, r2=0: from a point

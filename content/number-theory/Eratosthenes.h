@@ -3,7 +3,10 @@
  * Date: 2009-08-26
  * License: CC0
  * Source: http://en.wikipedia.org/wiki/Sieve_of_Eratosthenes
- * Description: Prime sieve for generating all primes up to a certain limit. isprime$[i]$ is true iff $i$ is a prime.
+ * Description: Prime sieve: eratosthenesSieve(lim) returns all primes $p <$ lim in
+ *  increasing order and sets isprime$[i]$ = ($i$ is prime) for $i <$ lim.
+ *  Needs lim $\le$ MAX\_PR.
+ * Usage: vi pr = eratosthenesSieve(1e6 + 1); // primes <= 1e6
  * Time: lim=100'000'000 $\approx$ 0.8 s. Runs 30\% faster if only odd indices are stored.
  * Status: Tested
  */

@@ -3,7 +3,9 @@
  * Date: 2015-03-19
  * License: CC0
  * Source: me
- * Description:
+ * Description: Template for manual 4x loop unrolling over i in [from, to): put
+ *  the loop body in place of ... in F (F increments i). The first loop handles
+ *  alignment to a multiple of 4, if needed.
  */
 #pragma once
 

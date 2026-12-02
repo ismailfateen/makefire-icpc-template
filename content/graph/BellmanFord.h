@@ -3,9 +3,14 @@
  * Date: 2015-02-23
  * License: CC0
  * Source: http://en.wikipedia.org/wiki/Bellman-Ford_algorithm
- * Description: Calculates shortest paths from $s$ in a graph that might have negative edge weights.
- * Unreachable nodes get dist = inf; nodes reachable through negative-weight cycles get dist = -inf.
- * Assumes $V^2 \max |w_i| < \tilde{} 2^{63}$.
+ * Description: Shortest paths from s in a directed graph with possibly negative
+ *  weights. nodes must have size n (0-indexed); eds are edges \{a, b, w\} for
+ *  a $\to$ b with int w (sorted in place). Afterwards nodes[v].dist is the
+ *  distance, inf = LLONG\_MAX if unreachable, -inf if v can be reached through
+ *  a negative cycle reachable from s; nodes[v].prev = predecessor on a shortest
+ *  path (-1 if none). Assumes $V^2 \max |w_i| < 2^{63}$ (roughly).
+ * Usage: vector<Node> nodes(n); vector<Ed> eds = {{0, 1, -3}};
+ *  bellmanFord(nodes, eds, 0); ll d = nodes[1].dist;
  * Time: O(VE)
  * Status: Tested on kattis:shortestpath3
  */

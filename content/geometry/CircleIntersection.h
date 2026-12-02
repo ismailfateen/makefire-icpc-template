@@ -2,8 +2,11 @@
  * Author: Simon Lindholm
  * Date: 2015-09-01
  * License: CC0
- * Description: Computes the pair of points at which two circles intersect.
- * Returns false in case of no intersection.
+ * Description: Intersection points of circle (a, r1) and circle (b, r2), with
+ *  Point<double>. Returns false if they don't intersect or are concentric
+ *  (a == b; identical circles fail the assert). Otherwise sets *out = \{p, q\}
+ *  with p left of a$\to$b and q right of it; p == q if tangent (up to rounding).
+ * Usage: pair<P, P> o; if (circleInter(a, b, r1, r2, \&o)) ...
  * Status: stress-tested
  */
 #pragma once

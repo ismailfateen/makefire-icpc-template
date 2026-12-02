@@ -3,8 +3,11 @@
  * Date: 2016-12-09
  * License: CC0
  * Source: http://www.mimuw.edu.pl/~mucha/pub/mucha_sankowski_focs04.pdf
- * Description: Matching for general graphs.
- * Fails with probability $N / mod$.
+ * Description: Maximum matching in a general (non-bipartite) graph on N nodes
+ *  (0-indexed); ed lists each undirected edge once as (a, b), $a \ne b$. Returns
+ *  the matched pairs. Randomized (Tutte matrix modulo the prime mod of
+ *  ModPow.h, uses rand()); fails with probability about $N / mod$.
+ * Usage: vector<pii> m = generalMatching(n, ed); // sz(m) = matching size
  * Time: O(N^3)
  * Status: not very well tested
  */

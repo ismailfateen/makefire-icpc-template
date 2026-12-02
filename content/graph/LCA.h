@@ -3,9 +3,12 @@
  * Date: 2020-02-20
  * License: CC0
  * Source: Folklore
- * Description: Data structure for computing lowest common ancestors in a tree
- * (with 0 as root). C should be an adjacency list of the tree, either directed
- * or undirected.
+ * Description: Lowest common ancestors in a tree rooted at 0, via Euler tour
+ *  and RMQ. C is the adjacency list of the tree (0-indexed), either directed
+ *  (parent $\to$ child) or undirected. lca(a, b) returns the LCA node; time[v] is
+ *  the DFS preorder index of v. Recursive DFS (depth up to N). For distances,
+ *  compute depth yourself: depth[a] + depth[b] - 2 depth[lca(a, b)].
+ * Usage: LCA lca(g); int l = lca.lca(a, b);
  * Time: $O(N \log N + Q)$
  * Status: stress-tested
  */

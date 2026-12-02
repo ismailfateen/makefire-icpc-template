@@ -3,8 +3,11 @@
  * Date: 2009-03-21
  * License: CC0
  * Source: tinyKACTL
- * Description: Returns twice the signed area of a polygon.
- *  Clockwise enumeration gives negative area. Watch out for overflow if using int as T!
+ * Description: Returns twice the signed area of polygon v (nonempty; exact with
+ *  Point<ll>), positive if ccw. Clockwise enumeration gives negative area.
+ *  Watch out for overflow if using int as T!
+ * Usage: ll a2 = polygonArea2(poly); double area = abs(a2) / 2.0;
+ * Time: O(n)
  * Status: Stress-tested and tested on kattis:polygonarea
  */
 #pragma once

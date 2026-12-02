@@ -3,11 +3,14 @@
  * Date: 2019-10-31
  * License: CC0
  * Source: https://vlecomte.github.io/cp-geo.pdf
- * Description: Finds the external tangents of two circles, or internal if r2 is negated.
- * Can return 0, 1, or 2 tangents -- 0 if one circle contains the other (or overlaps it, in the internal case, or if the circles are the same);
- * 1 if the circles are tangent to each other (in which case .first = .second and the tangent line is perpendicular to the line between the centers).
- * .first and .second give the tangency points at circle 1 and 2 respectively.
- * To find the tangents of a circle with a point set r2 to 0.
+ * Description: Finds the external tangents of circles (c1, r1) and (c2, r2), or
+ *  the internal ones if r2 is negated. P is intended to be Point<double>.
+ *  Each tangent is a pair (.first, .second) = tangency points on circle 1 and 2.
+ *  Returns 0 tangents if one circle contains the other (or overlaps it, in the
+ *  internal case, or if the centers coincide); 1 if the circles touch (then
+ *  .first == .second and the line is perpendicular to the center line); else 2.
+ *  Tangents from a point to a circle: use the point as a circle with r2 = 0.
+ * Usage: auto t = tangents(c1, r1, c2, -r2); // internal tangents
  * Status: tested
  */
 #pragma once

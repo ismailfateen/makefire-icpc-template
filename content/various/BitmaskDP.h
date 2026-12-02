@@ -3,11 +3,13 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: folklore (Held-Karp)
- * Description: Min cost Hamiltonian path (any start, any end) over a complete directed graph
- *  w (use INF/4-ish values for missing edges and check the result). With cyc=1: min cost
- *  tour starting and ending at vertex 0 (path returned without the closing 0).
- *  Returns {cost, vertex order}. d[m][i] = min cost of a path visiting exactly set m, ending at i.
- *  Memory is $2^n n$ (ll + int), so 12 bytes each: n = 20 uses 250MB, switch to int if needed.
+ * Description: Min cost Hamiltonian path (any start, any end) over a complete
+ *  directed graph w (w[i][j] = cost of edge i$\to$j, $n \ge 1$, 0-indexed). For
+ *  missing edges use a big value like $10^{15}$ and check the result. With cyc=1:
+ *  min cost tour starting and ending at vertex 0 (path returned without the
+ *  closing 0). Returns \{cost, vertex order\}. d[m][i] = min cost of a path
+ *  visiting exactly set m, ending at i. Memory is $2^n n$ (ll + int), so 12 bytes
+ *  each: n = 20 uses 250MB, switch to int if needed.
  * Usage: auto [cost, path] = hamilton(w); auto [tour, ord] = hamilton(w, 1);
  * Time: O(2^n n^2)
  * Status: stress-tested against brute force

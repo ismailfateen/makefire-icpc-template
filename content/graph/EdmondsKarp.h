@@ -3,8 +3,13 @@
  * Date: 2009-10-13
  * License: CC0
  * Source: N/A
- * Description: Flow algorithm with guaranteed complexity $O(VE^2)$. To get edge flow values, compare
- * capacities before and after, and take the positive values only.
+ * Description: Max flow from source to sink ($\ne$ source). graph[u][v] is the
+ *  capacity of u $\to$ v (T = int/ll/double; set both directions for an
+ *  undirected edge). Returns the flow value; graph becomes the residual graph,
+ *  so flow on u $\to$ v = max(0, old cap - new cap), missing entries = 0.
+ * Usage: vector<unordered_map<int, ll>> g(n); g[a][b] += c;
+ *  ll f = edmondsKarp(g, s, t);
+ * Time: O(VE^2)
  * Status: stress-tested
  */
 #pragma once

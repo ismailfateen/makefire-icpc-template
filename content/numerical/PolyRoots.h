@@ -2,7 +2,11 @@
  * Author: Per Austrin
  * Date: 2004-02-08
  * License: CC0
- * Description: Finds the real roots to a polynomial.
+ * Description: Real roots of p (Poly from Polynomial.h, coefficients a[i] of
+ *  $x^i$, leading one nonzero, degree $\ge 1$), sorted ascending, found by
+ *  recursing on the derivative and bisecting between its roots. Returns roots
+ *  in [xmin, xmax] (and possibly within 1 outside; degree 1 ignores the range).
+ *  Roots of even multiplicity may be reported twice or missed.
  * Usage: polyRoots({{2,-3,1}},-1e9,1e9) // solve x^2-3x+2 = 0
  * Time: O(n^2 \log(1/\epsilon))
  */

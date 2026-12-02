@@ -3,8 +3,10 @@
  * Date: 2019-05-05
  * License: Boost Software License
  * Source: https://codeforces.com/blog/entry/48868
- * Description: Returns the two points with max distance on a convex hull (ccw,
- * no duplicate/collinear points).
+ * Description: Returns the two points of S with max distance. S must be a convex
+ *  hull: ccw, no duplicate/collinear points, $n \ge 1$ (e.g. from convexHull);
+ *  Point<ll>. For n = 1 returns \{S[0], S[0]\}.
+ * Usage: auto [p, q] = hullDiameter(convexHull(pts)); ll d2 = (p - q).dist2();
  * Status: stress-tested, tested on kattis:roberthood
  * Time: O(n)
  */

@@ -3,7 +3,9 @@
  * Date: 2016-07-24
  * License: CC0
  * Source: folklore
- * Description: Finds \{x, y, d\} s.t. ax + by = d = gcd(a, b).
+ * Description: Finds \{x, y, d\} s.t. ax + by = d = gcd(a, b), for $a, b \ge 0$.
+ *  Returned as BigInteger[]\{x, y, d\}.
+ * Usage: BigInteger[] r = euclid(a, b); // r[2] = gcd
  * Status: Tested
  */
 

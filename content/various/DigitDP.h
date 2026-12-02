@@ -3,18 +3,21 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: folklore
- * Description: Counts $x \in [0, N]$ whose digits drive an automaton with states $0..S-1$
- *  (start state 0) into an accepting state. nxt(x, d, st) gives the state after appending
- *  digit d to state x (st = a nonzero digit was already placed, i.e. not a leading digit),
- *  or -1 to reject. Leading zeros are skipped (state stays 0), so the number 0 is counted
- *  iff ok(0). Memo is only used for non-tight, started states. In $[L, R]$: f(R) - f(L-1).
- *  For a modulus, reduce r in go. For N as a huge string, call the string overload;
- *  then f(L-1) = f(L) - [L ok]. Add more state (e.g. pair) by encoding it into one int.
- * Usage: // digit sum divisible by k:
- *  auto f = [=](ll N) { return digitDP(N, k, [=](int x, int d, bool) { return (x+d) mod k; },
- *    ok = [](int x) { return x == 0; }); };  ll ans = f(R) - f(L-1);
+ * Description: Counts $x \in [0, N]$ whose digits drive an automaton with states
+ *  $0..S-1$ (start state 0) into a state x with ok(x). nxt(x, d, st) gives the state
+ *  after appending digit d to state x (st = a nonzero digit was already placed,
+ *  i.e. d is not the leading digit), or -1 to reject. Leading zeros are skipped
+ *  (state stays 0), so the number 0 is counted iff ok(0). Memo is only used for
+ *  non-tight, started states. In $[L, R]$: f(R) - f(L-1). For a modulus, reduce
+ *  r in go. For N as a huge string, call the string overload; then
+ *  f(L-1) = f(L) - [L ok]. Add more state (e.g. pair) by encoding it into one int.
+ * Usage: // count x in [L, R] with digit sum divisible by k:
+ *  auto f = [\&](ll N) { return digitDP(N, k, [\&](int x, int d, bool) {
+ *  return (x + d) \% k; }, [](int x) { return x == 0; }); };
+ *  ll ans = f(R) - f(L - 1);
  *  // no two adjacent equal digits (state = previous digit):
- *  digitDP(N, 10, [](int x, int d, bool st) { return st \&\& x == d ? -1 : d; }, [](int) { return 1; });
+ *  digitDP(N, 10, [](int x, int d, bool st) { return st \&\& x == d ? -1 : d; }, [](int)
+ *  { return 1; });
  * Time: O(\log_{10} N \cdot S \cdot 10)
  * Status: stress-tested against brute force
  */

@@ -4,7 +4,10 @@
  * Source: Own work
  * Description: Read an integer from stdin. Usage requires your program to pipe in
  * input from file.
- * Usage: ./a.out < input.txt
+ *  readInt() skips whitespace, handles a leading '-' and returns the next int
+ *  (for ll, change the types). Don't mix with cin/scanf, and don't read past
+ *  EOF (it loops forever).
+ * Usage: int n = readInt(); // run as ./a.out < input.txt
  * Time: About 5x as fast as cin/scanf.
  * Status: tested on SPOJ INTEST, unit tested
  */

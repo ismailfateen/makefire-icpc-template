@@ -3,12 +3,15 @@
  * Date: 2016
  * License: MIT
  * Source: https://github.com/Bathlamos/delaunay-triangulation/
- * Description: Fast Delaunay triangulation.
- * Each circumcircle contains none of the input points.
- * There must be no duplicate points.
- * If all points are on a line, no triangles will be returned.
- * Should work for doubles as well, though there may be precision issues in 'circ'.
- * Returns triangles in order \{t[0][0], t[0][1], t[0][2], t[1][0], \dots\}, all counter-clockwise.
+ * Description: Fast Delaunay triangulation of pts (Point<ll>).
+ *  Each circumcircle contains none of the input points.
+ *  There must be no duplicate points (asserted).
+ *  If all points are on a line, no triangles will be returned.
+ *  Returns triangles as points (not indices), flattened: res[3i], res[3i+1],
+ *  res[3i+2] is triangle i, counter-clockwise. lll in circ can be ll if
+ *  $|coords| < 2 \cdot 10^4$. Should work for doubles as well, though there may
+ *  be precision issues in 'circ'.
+ * Usage: vector<P> t = triangulate(pts); // sz(t)/3 triangles
  * Time: O(n \log n)
  * Status: stress-tested
  */

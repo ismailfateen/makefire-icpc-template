@@ -3,12 +3,14 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: folklore
- * Description: Knapsack variants with capacity W. Returns dp where dp[c] = max value with
- *  total weight $\le c$ (for "exactly c" init dp to -INF except dp[0] = 0).
- *  0/1: each item once (capacity loop goes DOWN). Unbounded: unlimited copies (loop goes UP,
- *  weights $\ge 1$). Bounded: cnt[i] copies, split into 1, 2, 4, ..., rest pieces then 0/1.
- *  subsetSum: bit s set iff some subset has sum s (MAXS > total sum). If many equal weights,
- *  first merge: while weight x occurs $\ge 3$ times, turn two copies into one 2x, so there are
+ * Description: Knapsack variants with capacity W, weights w, values v (items
+ *  0-indexed). Returns dp where dp[c] = max value with total weight $\le c$ for
+ *  $0 \le c \le W$ (for "exactly c" init dp to -INF except dp[0] = 0).
+ *  knap01: each item once (capacity loop goes DOWN). knapUnbounded: unlimited
+ *  copies (loop goes UP, weights $\ge 1$). knapBounded: cnt[i] copies, split into
+ *  1, 2, 4, ..., rest pieces then 0/1. subsetSum: bit s set iff some subset has
+ *  sum s (MAXS > total sum). If many equal weights, first merge: while weight x
+ *  occurs $\ge 3$ times, turn two copies into one 2x, so there are
  *  $O(\sqrt{S})$ items. Also see FastKnapsack for max reachable sum $\le t$.
  * Usage: vector<ll> dp = knap01(w, v, W); ll best = dp[W];
  *  auto b = subsetSum(w); bool can = b[s];

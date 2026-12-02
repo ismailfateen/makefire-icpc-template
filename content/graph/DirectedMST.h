@@ -4,8 +4,12 @@
  * License: CC0
  * Source: https://github.com/spaghetti-source/algorithm/blob/master/graph/arborescence.cc
  * and https://github.com/bqi343/USACO/blob/42d177dfb9d6ce350389583cfa71484eb8ae614c/Implementations/content/graphs%20(12)/Advanced/DirectedMST.h for the reconstruction
- * Description: Finds a minimum spanning
- * tree/arborescence of a directed graph, given a root node. If no MST exists, returns -1.
+ * Description: Minimum spanning arborescence (directed MST) rooted at r, on n
+ *  nodes (0-indexed) with edges \{a, b, w\} for a $\to$ b (ll w, may be negative).
+ *  Returns (total weight, par) with par[v] = parent of v and par[r] = -1, or
+ *  \{-1, \{\}\} if some node is unreachable from r (with negative weights,
+ *  test par.empty() instead of the weight).
+ * Usage: vector<Edge> g = {{0, 1, 5}}; auto [w, par] = dmst(n, 0, g);
  * Time: O(E \log V)
  * Status: Stress-tested, also tested on NWERC 2018 fastestspeedrun
  */

@@ -4,7 +4,11 @@
  * Description: Add and remove intervals from a set of disjoint intervals.
  * Will merge the added interval with any overlapping intervals in the set when adding.
  * Intervals are [inclusive, exclusive).
- * Time: O(\log N)
+ *  addInterval(is, L, R) also merges touching intervals and returns an iterator
+ *  to the merged interval (is.end() if L == R). removeInterval(is, L, R) removes
+ *  [L, R), splitting intervals as needed (parts not in the set are ignored).
+ * Usage: set<pii> is; addInterval(is, 1, 3); addInterval(is, 3, 5); // {[1,5)}
+ * Time: O(\log N) amortized
  * Status: stress-tested
  */
 #pragma once

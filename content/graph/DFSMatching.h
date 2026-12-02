@@ -3,13 +3,13 @@
  * Date: 2009-10-28
  * License: CC0
  * Source:
- * Description: Simple bipartite matching algorithm. Graph $g$ should be a list
- * of neighbors of the left partition, and $btoa$ should be a vector full of
- * -1's of the same size as the right partition. Returns the size of
- * the matching. $btoa[i]$ will be the match for vertex $i$ on the right side,
- * or $-1$ if it's not matched.
+ * Description: Simple bipartite matching (Kuhn's algorithm). g[i] lists the
+ *  right-side neighbours (0-indexed) of left vertex i, and btoa must be a vector
+ *  of -1's whose size is the number of right vertices. Returns the size of the
+ *  matching; btoa[j] = left vertex matched to right vertex j, or -1.
+ *  Recursion depth up to the number of right vertices.
  * Time: O(VE)
- * Usage: vi btoa(m, -1); dfsMatching(g, btoa);
+ * Usage: vi btoa(m, -1); int k = dfsMatching(g, btoa);
  * Status: works
  */
 #pragma once

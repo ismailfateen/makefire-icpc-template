@@ -8,13 +8,16 @@
  *  op must be associative and commutative with identity e. up(acc, v, x) turns acc
  *  (op of contributions of all of v's children) into the contribution of the subtree
  *  rooted at v to its parent through edge x. Returns res[v] = op of the
- *  contributions of all neighbours of v when v is the root (apply a final up-like step
- *  yourself if needed). Iterative BFS order, so no stack-depth problem. Tree must be connected.
+ *  contributions of all neighbours of v when v is the root (apply a final up-like
+ *  step yourself if needed). Iterative BFS order, so no stack-depth problem.
+ *  Tree must be connected, nodes 0..n-1, $n \ge 1$.
  *  Example (sum of distances): T = pair(cnt, sum), op = componentwise +,
  *  up(a,v,w) = (a.cnt+1, a.sum + w*(a.cnt+1)); answer for v is res[v].second.
  *  For eccentricity: T = ll, op = max, e = 0, up(a,v,w) = a + w.
- * Usage: auto res = reroot(g, P{0,0}, [\&](P a, P b){return P{a.first+b.first, a.second+b.second};},
- *  up = [\&](P a, int v, int w){return P{a.first+1, a.second+(ll)w*(a.first+1)};});
+ * Usage: typedef pair<ll, ll> P; // sum of distances
+ *  auto res = reroot(g, P{0, 0}, [](P a, P b) { return P{a.first + b.first,
+ *  a.second + b.second}; }, [](P a, int v, int w) { return P{a.first + 1,
+ *  a.second + (ll)w * (a.first + 1)}; });
  * Time: O(N) calls to op and up
  * Status: stress-tested against brute force
  */

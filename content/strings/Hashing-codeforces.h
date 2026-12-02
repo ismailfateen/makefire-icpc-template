@@ -3,8 +3,11 @@
  * Date: 2015-03-15
  * License: CC0
  * Source: own work
- * Description: Various self-explanatory methods for string hashing.
- * Use on Codeforces, which lacks 64-bit support and where solutions can be hacked.
+ * Description: Same API as Hashing.h (HashInterval, getHashes, hashString), but H
+ *  works mod $10^9+7$, $10^9+9$ and $2^{32}$ simultaneously, with a random base C.
+ *  Use on Codeforces, which lacks 64-bit support and where solutions can be hacked.
+ *  C must be set at runtime before any hashing, as in main below (C < both mods).
+ * Usage: HashInterval hs(s); H x = hs.hashInterval(a, b); // s[a, b)
  * Status: stress-tested
  */
 #pragma once

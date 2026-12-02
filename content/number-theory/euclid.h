@@ -5,6 +5,8 @@
  * Description: Finds two integers $x$ and $y$, such that $ax+by=\gcd(a,b)$. If
  * you just need gcd, use the built in \texttt{\_\_gcd} instead.
  * If $a$ and $b$ are coprime, then $x$ is the inverse of $a \pmod{b}$.
+ * Returns $\gcd(a, b)$ (for $a, b \ge 0$); $x$ may be negative.
+ * Usage: ll x, y, g = euclid(a, b, x, y);
  */
 #pragma once
 

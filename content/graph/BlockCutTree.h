@@ -7,10 +7,10 @@
  *  Tree nodes 0..n-1 are the original vertices, nodes n..sz(t)-1 are the blocks
  *  (biconnected components); t[b] for a block b >= n lists its vertices, and vertex v
  *  is adjacent to every block containing it. v is an articulation point iff
- *  sz(t[v]) > 1. A bridge is a block with 2 vertices (or more parallel edges).
- *  Isolated vertices are in no block. The result is a forest (one tree per component).
- *  Multi-edges and self-loops are fine. Recursive: depth up to $n$, for big $n$
- *  raise the stack limit or rewrite iteratively.
+ *  sz(t[v]) > 1. A block with exactly 2 vertices is a bridge unless that edge has
+ *  a parallel copy. Isolated vertices are in no block. The result is a forest
+ *  (one tree per component). Multi-edges and self-loops are fine. Recursive:
+ *  depth up to $n$, for big $n$ raise the stack limit or rewrite iteratively.
  * Usage: BlockCut bc(g); int blocks = sz(bc.t) - n;
  * Time: O(V + E)
  * Status: stress-tested against brute force

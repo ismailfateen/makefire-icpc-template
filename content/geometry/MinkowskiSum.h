@@ -3,10 +3,11 @@
  * Date: 2026-12-02
  * License: CC0
  * Source: https://cp-algorithms.com/geometry/minkowski.html
- * Description: Minkowski sum $\{a + b : a \in A, b \in B\}$ of two convex
- *  polygons given in ccw order without collinear points (e.g. from
- *  convexHull). Result is ccw, strictly convex. Distance between convex
- *  A and B: 0 if A + (-B) contains the origin, else distance to its boundary.
+ * Description: Minkowski sum $\{a + b : a \in A, b \in B\}$ of two nonempty convex
+ *  polygons (Point<ll>) given in ccw order without collinear points (e.g. from
+ *  convexHull). Result is ccw, strictly convex. Distance between convex A and B:
+ *  0 if A + (-B) contains the origin, else distance from the origin to its boundary.
+ * Usage: vector<P> s = minkowski(A, B);
  * Time: O(N + M)
  * Status: stress-tested against convexHull of all sums
  */

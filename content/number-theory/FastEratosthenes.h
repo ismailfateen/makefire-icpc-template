@@ -3,6 +3,8 @@
  * Date: 2020-04-12
  * License: CC0
  * Description: Prime sieve for generating all primes smaller than LIM.
+ *  eratosthenes() returns them in increasing order and sets isPrime[p] = 1.
+ * Usage: vi pr = eratosthenes();
  * Time: LIM=1e9 $\approx$ 1.5s
  * Status: Stress-tested
  * Details: Despite its n log log n complexity, segmented sieve is still faster

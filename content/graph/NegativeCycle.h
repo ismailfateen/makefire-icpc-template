@@ -6,7 +6,8 @@
  * Description: Finds a negative cycle anywhere in the graph (every node starts at
  *  distance 0, like a virtual source). Returns its nodes in order along the edges
  *  (the last one has an edge back to the first), or empty if there is none.
- *  Edges are \{a, b, w\} for $a \to b$ with weight w.
+ *  Nodes 0..n-1, edges are \{a, b, w\} for $a \to b$ with weight w.
+ * Usage: vector<array<ll, 3>> e = {{0, 1, -5}, {1, 0, 2}}; vi c = negCycle(2, e);
  * Time: O(VE)
  * Status: stress-tested against brute force
  */

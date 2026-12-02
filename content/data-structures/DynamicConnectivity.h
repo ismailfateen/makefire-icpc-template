@@ -3,9 +3,10 @@
  * Date: 2026-12-02
  * License: CC0
  * Source: folklore (segment tree over time + rollback DSU)
- * Description: Offline dynamic connectivity. Op \{t, u, v\}: t = 0 adds edge
- *  (u, v), t = 1 removes an existing copy of it, t = 2 asks if u, v are
- *  connected. res[i] is the answer to query i (-1 for other ops). At a leaf,
+ * Description: Offline dynamic connectivity on vertices 0..n-1. Op \{t, u, v\}:
+ *  t = 0 adds edge (u, v), t = 1 removes a currently present copy of it (u, v
+ *  in any order, multi-edges ok), t = 2 asks if u, v are connected.
+ *  res[i] = 1/0 for t = 2 ops, -1 for other ops. At a leaf,
  *  the number of components is n - uf.time() / 2.
  * Usage: vi res = dynCon(n, ops);
  * Time: O(Q \log Q \log N)

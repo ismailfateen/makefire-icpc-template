@@ -4,7 +4,8 @@
  * License: CC0
  * Source: folklore (CSES Range Queries and Copies style counting)
  * Description: Static range queries on values: k-th smallest and count of values
- *  $\le$ k in a half-open range [L, R) (0-indexed). Values can be any ints.
+ *  $\le$ k in a half-open range [L, R) (0-indexed). Values can be any ints,
+ *  v must be non-empty. kth uses 1-indexed k, $1 \le k \le R - L$.
  * Usage: Wavelet w(v); w.kth(L, R, 1) is the min of v[L..R).
  *  Count in [c, d]: w.leq(L, R, d) - w.leq(L, R, c - 1)
  * Time: $O(\log V)$ per query, $O(n \log V)$ build

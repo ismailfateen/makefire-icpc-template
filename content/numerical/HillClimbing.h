@@ -3,7 +3,12 @@
  * Date: 2015-02-04
  * License: CC0
  * Source: Johan Sannemo
- * Description: Poor man's optimization for unimodal functions.
+ * Description: Poor man's 2D minimization. From start, repeatedly moves to the
+ *  best of the 8 neighbours at distance jmp, halving jmp from 1e9 to 1e-20.
+ *  Returns (min value found, its point). Reliable only for unimodal f; otherwise
+ *  restart from several points. P = array<double,2> clashes with geometry's P.
+ * Usage: auto [v, p] = hillClimb({0, 0}, [\&](P q) { return f(q[0], q[1]); });
+ * Time: about $9 \cdot 10^4$ evaluations of f
  * Status: used with great success
  */
 #pragma once

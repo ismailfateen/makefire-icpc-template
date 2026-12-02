@@ -4,11 +4,13 @@
  * License: CC0
  * Source: folklore
  * Description: Convex hull trick for MIN of lines $kx+b$ when lines are added in
- *  non-increasing order of slope k. query(x) needs non-decreasing x across calls (pops
- *  the front, O(1) amortized); qbin(x) works for any x (binary search) but do not mix it with query.
- *  For MAX: add(-k, -b) and negate the result. If slopes come increasing instead
- *  (for min), add(-k, b) and query at -x. If x is decreasing, also flip the sign of x.
- *  For arbitrary insertion order use LineContainer.
+ *  non-increasing order of slope k (equal slopes ok). query(x) needs
+ *  non-decreasing x across calls (pops the front, O(1) amortized); qbin(x) works
+ *  for any x (binary search) but do not mix it with query. Needs at least one
+ *  line before querying; $kx+b$ must fit in ll. For MAX with non-decreasing k:
+ *  add(-k, -b) and negate the result. For MIN with increasing k: add(-k, b) and
+ *  query(-x) (then x must be non-increasing for query). For arbitrary insertion
+ *  order use LineContainer.
  * Usage: CHT h; h.add(-1, 5); h.add(-3, 2); h.query(1);
  * Time: amortized O(1) per add/query, O(\log N) per qbin
  * Status: stress-tested against brute force

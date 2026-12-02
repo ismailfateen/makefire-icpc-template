@@ -3,7 +3,9 @@
  * Date: 2016-07-23
  * License: CC0
  * Source: me
- * Description: BumpAllocator for STL containers.
+ * Description: BumpAllocator for STL containers: pass small<T> as the allocator of
+ *  individual containers. Memory comes from a static 450MB buffer and is never
+ *  freed. Do not include together with BumpAllocator.h (both define buf).
  * Usage: vector<vector<int, small<int>>> ed(N);
  * Status: tested
  */

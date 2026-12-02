@@ -3,13 +3,15 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: cp-algorithms (half-plane intersection, sort + deque)
- * Description: Intersection of half-planes; each line \{s, e\} keeps the points to its LEFT
- *  (s.cross(e, p) >= 0). A box $[-B, B]^2$ (default B = 1e6) is added so the answer is always bounded:
- *  if the true region is unbounded, vertices lie on the box (choose B well above the
- *  coordinates; tested with B up to 1e6 and eps 1e-9). Returns the ccw convex polygon, or an
- *  empty vector if the intersection is empty. A zero-area intersection (point/segment)
- *  may come back as empty or as a degenerate polygon with repeated points.
- * Usage: vector<array<P,2>> h = {{P(0,0), P(1,0)}, ...};
+ * Description: Intersection of half-planes (Point<double>); each line \{s, e\},
+ *  $s \neq e$, keeps the points to its LEFT (s.cross(e, p) $\ge 0$, tolerance heps).
+ *  A box $[-B, B]^2$ (default B = 1e6) is added so the answer is always bounded:
+ *  if the true region is unbounded, vertices lie on the box (choose B well above
+ *  the coordinates; tested with B up to 1e6 and heps = 1e-9). Returns the ccw
+ *  convex polygon, or an empty vector if the intersection is empty. A zero-area
+ *  intersection (point/segment) may come back as empty or as a degenerate polygon
+ *  with repeated points.
+ * Usage: vector<Ln> h = {{P(0,0), P(1,0)}, ...}; // first one keeps y >= 0
  *  vector<P> poly = halfPlaneIntersection(h);
  * Time: O(n \log n)
  * Status: stress-tested against repeated polygonCut

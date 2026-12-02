@@ -3,9 +3,11 @@
  * Date: 2026-12-02
  * License: CC0
  * Source: folklore
- * Description: Given y[i] = f(i) for i = 0..n-1 of a polynomial f with
- *  $\deg f < n$, returns f(x) mod a prime $p \ge n$; $x, y_i \ge 0$, x may be huge. E.g.
+ * Description: Given y[i] = f(i) for i = 0..n-1 ($n \ge 1$) of a polynomial f
+ *  with $\deg f < n$, returns f(x) modulo the global prime mod of ModPow.h
+ *  (needs mod $\ge n$). $x \ge 0$ may be huge, $y_i \ge 0$. E.g.
  *  $\sum_{i=1}^x i^k$ is a polynomial of degree k+1 in x: feed k+2 values.
+ * Usage: ll s = lagrange({0, 1, 5, 14}, 1000000); // sum of i^2 for i=1..x
  * Time: O(n)
  * Status: stress-tested
  */

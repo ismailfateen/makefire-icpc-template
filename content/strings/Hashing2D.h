@@ -3,10 +3,11 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: folklore
- * Description: 2D polynomial hash of a char grid (mod $2^{64}-1$, H and C from Hashing.h,
- *  second base D for columns). get(r1, c1, r2, c2) hashes the rectangle rows [r1, r2),
- *  cols [c1, c2). find2D returns all top-left corners (r, c) where pattern p occurs in grid g.
- *  Rows of a grid must have equal length.
+ * Description: 2D polynomial hash of a char grid (mod $2^{64}-1$, H and C from
+ *  Hashing.h, second base D for columns). Hash2D hg(g); hg.get(r1, c1, r2, c2)
+ *  hashes the rectangle rows [r1, r2), cols [c1, c2) (0-indexed). find2D(g, p)
+ *  returns all top-left corners (r, c) where pattern p occurs in grid g, in
+ *  row-major order. Rows of a grid must have equal length.
  * Usage: Hash2D hg(g); H x = hg.get(0, 0, 2, 3);
  *  vector<pii> occ = find2D(g, p);
  * Time: O(nm) build, O(1) per query

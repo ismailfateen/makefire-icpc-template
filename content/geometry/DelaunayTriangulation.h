@@ -2,9 +2,12 @@
  * Author: Mattias de Zalenski
  * Date: Unknown
  * Source: Geometry in C
- * Description: Computes the Delaunay triangulation of a set of points.
- *  Each circumcircle contains none of the input points.
- *  If any three points are collinear or any four are on the same circle, behavior is undefined.
+ * Description: Computes the Delaunay triangulation of ps: calls trifun(i, j, k) for
+ *  each triangle (0-based indices into ps, ccw order). Each circumcircle contains
+ *  none of the input points. Fewer than 3 points gives no triangles.
+ *  If any three points are collinear or any four are on the same circle (or there
+ *  are duplicates), behavior is undefined.
+ * Usage: delaunay(pts, [\&](int i, int j, int k) { t.push_back({i, j, k}); });
  * Time: O(n^2)
  * Status: stress-tested
  */

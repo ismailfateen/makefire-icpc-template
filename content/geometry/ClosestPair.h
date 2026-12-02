@@ -3,7 +3,10 @@
  * Date: 2019-04-17
  * License: CC0
  * Source: https://codeforces.com/blog/entry/58747
- * Description: Finds the closest pair of points.
+ * Description: Returns a closest pair of points of v (the points themselves, not
+ *  indices) by Euclidean distance. Point<ll>, $n \ge 2$, duplicates allowed
+ *  (distance 0). Squared distances must fit in ll ($|coords| \le 10^9$ is fine).
+ * Usage: auto [p, q] = closest(pts); ll d2 = (p - q).dist2();
  * Time: O(n \log n)
  * Status: stress-tested
  */

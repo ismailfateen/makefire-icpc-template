@@ -3,12 +3,14 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: cp-algorithms (suffix automaton)
- * Description: Suffix automaton of s: at most $\max(2n-1, n+1)$ states (state 0 = empty string, the root).
- *  Each state is a class of substrings with equal endpos set; len = longest one,
- *  link = suffix link. cnt[v] = |endpos(v)| = number of occurrences of every string in v
- *  (filled by calcCnt, which also returns states in decreasing len order).
- *  Distinct substrings = $\sum_{v>0}$ len[v] - len[link[v]]. Swap map for array<int,26> if
- *  speed matters (memory 2n*26 ints).
+ * Description: Suffix automaton of s: at most $\max(2n-1, n+1)$ states (state 0 =
+ *  empty string, the root). Each state is a class of substrings with equal endpos
+ *  set; len = longest one, link = suffix link, next = transitions.
+ *  calcCnt() (call once; returns states in decreasing len order) fills
+ *  cnt[v] = $|$endpos(v)$|$ = number of occurrences of every string in v.
+ *  distinct() = number of distinct nonempty substrings; walk(t) = state of t or
+ *  -1; occ(t) = occurrences of t (needs calcCnt, 0 if absent). Swap map for
+ *  array<int,26> if speed matters (memory 2n*26 ints).
  * Usage: SuffixAutomaton sa(s); sa.calcCnt(); sa.distinct(); sa.occ("ab"); // 0 if absent
  * Time: O(n \log \Sigma) build
  * Memory: at most 2n states, 3n transitions

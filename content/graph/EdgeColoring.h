@@ -4,10 +4,12 @@
  * License: CC0
  * Source: https://en.wikipedia.org/wiki/Misra_%26_Gries_edge_coloring_algorithm
  * https://codeforces.com/blog/entry/75431 for the note about bipartite graphs.
- * Description: Given a simple, undirected graph with max degree $D$, computes a
- * $(D + 1)$-coloring of the edges such that no neighboring edges share a color.
- * ($D$-coloring is NP-hard, but can be done for bipartite graphs by repeated matchings of
- * max-degree nodes.)
+ * Description: Given a simple undirected graph on N nodes (0-indexed) as an edge
+ *  list with max degree $D$, colors the edges with colors $0 \dots D$ so that
+ *  edges sharing an endpoint differ. Returns ret[i] = color of eds[i].
+ *  ($D$-coloring is NP-hard, but can be done for bipartite graphs by repeated
+ *  matchings of max-degree nodes.)
+ * Usage: vi col = edgeColoring(n, eds); // eds: vector<pii>
  * Time: O(NM)
  * Status: stress-tested, tested on kattis:gamescheduling
  */

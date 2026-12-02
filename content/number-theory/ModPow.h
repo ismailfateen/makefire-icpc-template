@@ -3,7 +3,11 @@
  * Date: 2019-04-24
  * License: CC0
  * Source: folklore
- * Description:
+ * Description: modpow(b, e) = $b^e \bmod$ mod for $e \ge 0$, by binary
+ *  exponentiation. mod is a global const (default $10^9+7$). Needs
+ *  $0 \le b <$ mod. Inverse for prime mod: modpow(a, mod - 2).
+ * Usage: ll x = modpow(2, n);
+ * Time: O(\log e)
  * Status: tested
  */
 #pragma once

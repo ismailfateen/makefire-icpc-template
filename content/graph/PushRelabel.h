@@ -3,8 +3,13 @@
  * Date: 2015-02-24
  * License: CC0
  * Source: Wikipedia, tinyKACTL
- * Description: Push-relabel using the highest label selection rule and the gap heuristic. Quite fast in practice.
- *  To obtain the actual flow, look at positive values only.
+ * Description: Max flow by push-relabel with the highest label selection rule and
+ *  the gap heuristic; quite fast in practice. n nodes (0-indexed);
+ *  addEdge(a, b, cap, rcap = 0) adds a $\to$ b (rcap = cap for undirected,
+ *  self-loops ignored). calc(s, t) returns the flow value (call it once); then
+ *  leftOfMinCut(v) is true iff v is on the s side of a min cut, and e.f for e in
+ *  g[a] is the flow on that edge (look at positive values only).
+ * Usage: PushRelabel pr(n); pr.addEdge(a, b, c); ll f = pr.calc(s, t);
  * Time: $O(V^2\sqrt E)$
  * Status: Tested on Kattis and SPOJ, and stress-tested
  */

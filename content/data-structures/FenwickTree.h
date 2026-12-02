@@ -3,8 +3,12 @@
  * Date: 2009-10-30
  * License: CC0
  * Source: folklore/TopCoder
- * Description: Computes partial sums a[0] + a[1] + ... + a[pos - 1], and updates single elements a[i],
- * taking the difference between the old and new value.
+ * Description: Fenwick tree over a[0..n-1], 0-indexed, all zero initially.
+ *  update(i, d): a[i] += d. query(i) = a[0] + ... + a[i] (\textbf{inclusive};
+ *  query(-1) = 0, so the sum over $[l, r]$ is query(r) - query(l - 1)).
+ *  lower\_bound(s) = min i with query(i) $\ge$ s (needs all a[i] $\ge 0$);
+ *  returns -1 if s $\le 0$, n if the total is $<$ s.
+ * Usage: FT ft(n); ft.update(i, 5); ll s = ft.query(r) - ft.query(l - 1);
  * Time: Both operations are $O(\log N)$.
  * Status: Stress-tested
  */

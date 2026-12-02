@@ -4,6 +4,9 @@
  * License: CC0
  * Source: me
  * Description: A 32-bit pointer that points into BumpAllocator memory.
+ *  Saves memory in pointer-heavy structures. Default-constructed = null; *, ->
+ *  and [] work as for a normal pointer, and it converts to bool.
+ * Usage: struct Node { ptr<Node> l, r; }; ptr<Node> p = new Node();
  * Status: tested
  */
 #pragma once

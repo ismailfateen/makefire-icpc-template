@@ -3,9 +3,11 @@
  * Date: 2019-04-25
  * License: CC0
  * Source: http://neerc.ifmo.ru/trains/toulouse/2017/fft2.pdf
- * Description: Higher precision FFT, can be used for convolutions modulo arbitrary integers
- * as long as $N\log_2N\cdot \text{mod} < 8.6 \cdot 10^{14}$ (in practice $10^{16}$ or higher).
- * Inputs must be in $[0, \text{mod})$.
+ * Description: Convolution modulo an arbitrary integer M (template int, need
+ *  not be prime) via split FFT: convMod<M>(a, b) returns c of size $|a|+|b|-1$
+ *  (empty if a or b is empty), $c[x] = \sum a[i]b[x-i] \bmod M$.
+ *  Inputs must be in $[0, M)$. Precise as long as
+ *  $N\log_2N\cdot M < 8.6 \cdot 10^{14}$ (in practice $10^{16}$ or higher).
  * Usage: vl c = convMod<1000000007>(a, b); // inputs already reduced mod M
  * Time: O(N \log N), where $N = |A|+|B|$ (twice as slow as NTT or FFT)
  * Status: stress-tested

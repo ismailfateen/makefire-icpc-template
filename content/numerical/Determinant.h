@@ -3,7 +3,10 @@
  * Date: 2016-09-06
  * License: CC0
  * Source: folklore
- * Description: Calculates determinant of a matrix. Destroys the matrix.
+ * Description: Returns the determinant of the square matrix a (doubles), by
+ *  Gaussian elimination with partial pivoting. Destroys a. A singular matrix
+ *  may give a tiny nonzero value; compare against an epsilon yourself.
+ * Usage: vector<vector<double>> a = {{1, 2}, {3, 4}}; double d = det(a); // -2
  * Time: $O(N^3)$
  * Status: somewhat tested
  */

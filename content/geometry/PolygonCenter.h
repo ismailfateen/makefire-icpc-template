@@ -3,7 +3,9 @@
  * Date: 2009-04-08
  * License: CC0
  * Source:
- * Description: Returns the center of mass for a polygon.
+ * Description: Returns the center of mass (centroid) of the area of a simple
+ *  polygon v (Point<double>, either orientation). The area must be nonzero.
+ * Usage: P c = polygonCenter(poly);
  * Time: O(n)
  * Status: Tested
  */

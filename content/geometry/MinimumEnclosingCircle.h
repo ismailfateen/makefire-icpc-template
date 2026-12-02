@@ -3,7 +3,10 @@
  * Date: 2019-05-07
  * License: CC0
  * Source: folklore
- * Description: Computes the minimum circle that encloses a set of points.
+ * Description: Computes the minimum circle that encloses all points of ps
+ *  (Point<double>, nonempty, duplicates ok). Returns \{center, radius\}.
+ *  Randomized (shuffles a copy); radius comparisons use a 1e-8 relative tolerance.
+ * Usage: auto [o, r] = mec(pts);
  * Time: expected O(n)
  * Status: stress-tested
  */

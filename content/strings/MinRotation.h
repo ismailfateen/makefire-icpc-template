@@ -2,7 +2,8 @@
  * Author: Stjepan Glavina
  * License: Unlicense
  * Source: https://github.com/stjepang/snippets/blob/master/min_rotation.cpp
- * Description: Finds the lexicographically smallest rotation of a string.
+ * Description: Returns the start index i of a lexicographically smallest rotation
+ *  of s, i.e. s[i..] + s[..i) is minimal among all rotations.
  * Time: O(N)
  * Usage:
  *  rotate(v.begin(), v.begin()+minRotation(v), v.end());

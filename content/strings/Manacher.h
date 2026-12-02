@@ -1,8 +1,11 @@
 /**
  * Author: User adamant on CodeForces
  * Source: http://codeforces.com/blog/entry/12143
- * Description: For each position in a string, computes p[0][i] = half length of
- *  longest even palindrome around pos i, p[1][i] = longest odd (half rounded down).
+ * Description: For each position i in s (0-indexed), p[0][i] = k means the longest
+ *  even palindrome centered between i-1 and i is s[i-k, i+k); p[1][i] = k means
+ *  the longest odd palindrome centered at i is s[i-k, i+k] (length 2k+1).
+ *  sz(p[0]) = n+1 (p[0][0] = p[0][n] = 0), sz(p[1]) = n.
+ * Usage: array<vi, 2> p = manacher(s); int len = 2 * p[0][i]; // even, around i
  * Time: O(N)
  * Status: Stress-tested
  */

@@ -2,9 +2,12 @@
  * Author: Stanford
  * Date: Unknown
  * Source: Stanford Notebook
- * Description: Min-cost max-flow.
- *  If costs can be negative, call setpi before maxflow, but note that negative cost cycles are not supported.
- *  To obtain the actual flow, look at positive values only.
+ * Description: Min-cost max-flow on a directed graph with N nodes (0-indexed).
+ *  addEdge(a, b, cap, cost) adds a $\to$ b (self-loops are ignored).
+ *  maxflow(s, t) returns (max flow, min total cost of a max flow); the flow
+ *  on an edge is e.flow for the edges e in ed[a] (look at positive values only).
+ *  If costs can be negative, call setpi(s) first; negative cost cycles are not
+ *  supported. Needs <bits/extc++.h>.
  * Usage: MCMF mf(n); mf.addEdge(a, b, cap, cost);
  * // negative costs: mf.setpi(s); first
  * auto [flow, cost] = mf.maxflow(s, t);

@@ -2,12 +2,17 @@
  * Author: Unknown
  * Date: 2017-05-15
  * Source: https://e-maxx.ru/algo/ukkonen
- * Description: Ukkonen's algorithm for online suffix tree construction.
- *  Each node contains indices [l, r) into the string, and a list of child nodes.
+ * Description: Ukkonen's algorithm for online suffix tree construction of a
+ *  lowercase string (toi maps chars to 0..ALPHA-1). Node v has edge label
+ *  a[l[v], r[v]), parent p[v], suffix link s[v] and children t[v][c].
  *  Suffixes are given by traversals of this tree, joining [l, r) substrings.
  *  The root is 0 (has l = -1, r = 0), non-existent children are -1.
+ *  N $\ge$ 2*maxlen+10; the arrays are big (N*ALPHA ints), so make the tree
+ *  global/static or raise the stack limit. LCS(s, t) = \{length, start index in
+ *  s\} of a longest common substring (needs ALPHA = 28).
  *  To get a complete tree, append a dummy symbol -- otherwise it may contain
  *  an incomplete path (still useful for substring matching, though).
+ * Usage: static SuffixTree st(s); pii b = SuffixTree::LCS(s, t);
  * Time: $O(26N)$
  * Status: stress-tested a bit
  */

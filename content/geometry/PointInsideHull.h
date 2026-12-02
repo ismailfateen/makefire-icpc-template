@@ -3,10 +3,12 @@
  * Date: 2019-05-17
  * License: CC0
  * Source: https://github.com/ngthanhtrung23/ACM_Notebook_new
- * Description: Determine whether a point t lies inside a convex hull (CCW
- * order, with no collinear points). Returns true if point lies within
- * the hull. If strict is true, points on the boundary aren't included.
- * Usage:
+ * Description: Determine whether point p lies inside the convex hull l (CCW
+ *  order, with no collinear points, e.g. from convexHull; Point<ll>, $n \ge 1$).
+ *  Returns true if p lies within the hull. If strict is true (the default),
+ *  points on the boundary aren't included. Hulls of 1 or 2 points work (only
+ *  their boundary counts, so strict gives false).
+ * Usage: bool in = inHull(hull, P(x, y), false);
  * Status: stress-tested
  * Time: O(\log N)
  */

@@ -6,8 +6,10 @@
  * Description: Palindromic tree of a lowercase string, built online with add(c).
  *  Node 0 = root of length -1, node 1 = empty string; nodes $\ge 2$ are exactly the
  *  distinct nonempty palindromes (so there are sz(len)-2 of them, at most n).
- *  suf[i] = node of the longest palindromic suffix of s[0..i]. After calcCnt(),
- *  cnt[v] = number of occurrences of palindrome v in s. Palindrome v ends at i and has length len[v].
+ *  Node v has length len[v], suffix link link[v] (longest proper palindromic
+ *  suffix) and children nx[v][c] (0 = none). suf[i] = node of the longest
+ *  palindromic suffix of s[0..i] (0-indexed). After calcCnt(), cnt[v] = number of
+ *  occurrences of palindrome v in s.
  * Usage: Eertree t; for (char c : s) t.add(c); t.calcCnt();
  *  int distinct = sz(t.len) - 2, longestSufAt3 = t.len[t.suf[3]];
  * Time: O(n)

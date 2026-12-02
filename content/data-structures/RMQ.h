@@ -3,11 +3,11 @@
  * Date: 2015-02-06
  * License: CC0
  * Source: Folklore
- * Description: Range Minimum Queries on an array. Returns
- * min(V[a], V[a + 1], ... V[b - 1]) in constant time.
- * Usage:
- *  RMQ rmq(values);
- *  rmq.query(inclusive, exclusive);
+ * Description: Sparse table for static Range Minimum Queries. query(a, b)
+ *  returns min(V[a], V[a + 1], ... V[b - 1]) in constant time: 0-indexed,
+ *  \textbf{half-open} $[a, b)$, needs $a < b$. Works for any idempotent op
+ *  (max, gcd, and, or): replace both min calls.
+ * Usage: RMQ rmq(v); int m = rmq.query(l, r + 1); // min of v[l..r]
  * Time: $O(|V| \log |V| + Q)$
  * Status: stress-tested
  */

@@ -3,8 +3,12 @@
  * Date: 2017-03-14
  * Source: folklore
  * Description: Implicit treap: a sequence with log-time split/merge.
- *  All ranges are $[l, r)$, 0-indexed. Supports lazy range reverse; add more
- *  lazy tags in push()/apply, more aggregates in recalc().
+ *  All ranges are 0-indexed \textbf{half-open} $[l, r)$. split(t, k) = (first
+ *  k elements, rest); merge(a, b) concatenates; ins(t, n, i) puts node n at
+ *  index i; each(t, f) calls f(val) in order. move(t, l, r, k) moves $[l, r)$
+ *  to just before the element originally at index k ($k \le l$ or $k \ge r$,
+ *  k = n appends). Supports lazy range reverse; add more lazy tags in
+ *  push()/apply, more aggregates in recalc().
  *  To build: Node* root = 0; then root = ins(root, new Node(x), i).
  * Usage: reverse(root, l, r); move(root, l, r, k);
  *  range_query(root, l, r, [\&](Node* b){ return cnt(b); });

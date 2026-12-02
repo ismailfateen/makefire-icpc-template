@@ -4,7 +4,9 @@
  * License: CC0
  * Source: folklore
  * Description: Operators for modular arithmetic. You need to set {\tt mod} to
- * some number first and then you can use the structure.
+ * some number first and then you can use the structure. Mod(y) reduces any ll y
+ * (also negative); a / b asserts $\gcd(b, mod) = 1$; a \^{} e is power, $e \ge 0$.
+ * Usage: Mod a = 5, b = a ^ 10; Mod c = a / b; cout << c.x;
  */
 #pragma once
 

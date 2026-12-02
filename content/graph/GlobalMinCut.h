@@ -3,7 +3,11 @@
  * Date: 2021-01-09
  * License: CC0
  * Source: https://en.wikipedia.org/wiki/Stoer%E2%80%93Wagner_algorithm
- * Description: Find a global minimum cut in an undirected graph, as represented by an adjacency matrix.
+ * Description: Stoer-Wagner global minimum cut of an undirected graph given as a
+ *  symmetric $n \times n$ int matrix, mat[i][j] = total weight of edges i-j
+ *  ($\ge 0$, $n \ge 2$). Returns (cut weight, nodes on one side of the cut);
+ *  the other side is the complement.
+ * Usage: auto [w, side] = globalMinCut(mat);
  * Time: O(V^3)
  * Status: Stress-tested together with GomoryHu
  */

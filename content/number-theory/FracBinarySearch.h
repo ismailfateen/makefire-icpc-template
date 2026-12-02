@@ -3,7 +3,8 @@
  * Date: 2017-10-31
  * License: CC0
  * Description: Given $f$ and $N$, finds the smallest fraction $p/q \in [0, 1]$
- * such that $f(p/q)$ is true, and $p, q \le N$.
+ * such that $f(p/q)$ is true, and $p, q \le N$. f must be monotone (false, then
+ * true) on $[0, 1]$, and $f(1)$ must be true (asserted). Returns Frac\{p, q\}.
  * You may want to throw an exception from $f$ if it finds an exact solution,
  * in which case $N$ can be removed.
  * Usage: fracBS([](Frac f) { return f.p>=3*f.q; }, 10); // {1,3}

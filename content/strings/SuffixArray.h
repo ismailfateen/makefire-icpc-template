@@ -11,7 +11,9 @@
  * The \texttt{lcp} array contains longest common prefixes for
  * neighbouring strings in the suffix array:
  * \texttt{lcp[i] = lcp(sa[i], sa[i-1])}, \texttt{lcp[0] = 0}.
- * The input string must not contain any nul chars.
+ * The input string must not contain any nul chars; all chars must be in
+ * [1, lim) (chars $\ge 128$ are negative and break it). For int input, change
+ * the parameter to vi with values in [1, lim).
  * Usage: SuffixArray S(s); S.sa[0] == n (the empty suffix), so real suffixes are sa[1..n]
  * S.lcp[i] = lcp of sa[i] and sa[i-1]
  * Distinct substrings = n(n+1)/2 - sum of lcp

@@ -2,11 +2,14 @@
  * Author: Simon Lindholm
  * Date: 2016-01-14
  * License: CC0
- * Description: Given a rooted tree and a subset S of nodes, compute the minimal
- * subtree that contains all the nodes by adding all (at most $|S|-1$)
- * pairwise LCA's and compressing edges.
- * Returns a list of (par, orig\_index) representing a tree rooted at 0.
- * The root points to itself.
+ * Description: Virtual tree: given a tree rooted at 0 (via LCA.h), depth[v] =
+ *  depth of v in it, and a subset S of nodes, builds the minimal tree containing
+ *  S and all pairwise LCAs (at most $|S|-1$ extra nodes), with paths compressed
+ *  to single edges. Returns one \{par, v, len\} per virtual node v except the
+ *  root (original indices, parents come first), len = depth[v] - depth[par].
+ *  The virtual root is the LCA of S; |S| $\le 1$ gives an empty list.
+ * Usage: LCA lca(g); auto vt = compressTree(lca, S, depth);
+ *  for (auto [p, v, len] : vt) adj[p].push_back(v);
  * Time: $O(|S| \log |S|)$
  * Status: Tested at CodeForces
  */

@@ -2,8 +2,13 @@
  * Author: Per Austrin, Simon Lindholm
  * Date: 2004-02-08
  * License: CC0
- * Description: Solves $A * x = b$. If there are multiple solutions, an arbitrary one is returned.
- *  Returns rank, or -1 if no solutions. Data in $A$ and $b$ is lost.
+ * Description: Solves $A x = b$ for real $A$ with n = sz(A) rows and m unknowns,
+ *  where m is taken from sz(x): x must already have size m. Returns -1 if
+ *  there is no solution, else the rank, and x is one solution (free variables
+ *  0; unique iff rank = m). Pivots $\le$ eps = 1e-12 count as 0. A and b are
+ *  destroyed.
+ * Usage: vector<vd> A = {{1, 1}, {1, -1}}; vd b = {3, 1}, x(2);
+ *  int r = solveLinear(A, b, x); // x = {2, 1}
  * Time: O(n^2 m)
  * Status: tested on kattis:equationsolver, and bruteforce-tested mod 3 and 5 for n,m <= 3
  */

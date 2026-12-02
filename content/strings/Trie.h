@@ -3,10 +3,13 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: folklore
- * Description: Trie of lowercase words (multiset). count(s) = copies of s,
- *  countPrefix(p) = number of inserted words (with multiplicity) having prefix p.
- *  erase(s) removes one copy and returns false if s is absent. Nodes are never freed.
- * Usage: Trie t; t.insert("abc"); t.countPrefix("ab"); t.count("abc"); t.erase("abc");
+ * Description: Trie of lowercase words (multiset). insert(s, d = 1) adds d copies
+ *  of s. count(s) = copies of s, countPrefix(p) = number of inserted words (with
+ *  multiplicity) having prefix p (countPrefix("") = total). erase(s) removes one
+ *  copy and returns false if s is absent. find(s) = node reached by s, or -1.
+ *  Nodes are never freed.
+ * Usage: Trie t; t.insert("abc"); t.countPrefix("ab"); t.count("abc");
+ *  t.erase("abc");
  * Time: O(|s|) per operation
  * Memory: O(26 \cdot \text{total length})
  * Status: stress-tested against brute force

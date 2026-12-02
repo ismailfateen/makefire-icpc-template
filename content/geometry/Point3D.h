@@ -3,9 +3,14 @@
  * Date: 2009-04-14
  * License: CC0
  * Source:
- * Description: Class to handle points in 3D space.
- * 	T can be e.g. double or long long.
- * Usage:
+ * Description: Class to handle points/vectors in 3D space.
+ * 	T can be e.g. double or long long. a.dot(b); a.cross(b) is a vector
+ *  (right-hand rule); dist2() exact, dist(); phi() = azimuth from the x-axis in
+ *  $[-\pi, \pi]$, theta() = angle from the +z axis in $[0, \pi]$; unit();
+ *  a.normal(b) = unit normal of a and b; rotate(ang, axis) rotates ccw (right-hand
+ *  rule) by ang radians around axis through the origin. unit/normal/rotate need
+ *  floating T. Points compare by (x, y, z).
+ * Usage: typedef Point3D<double> P3; P3 n = (b - a).cross(c - a); // plane normal
  * Status: tested, except for phi and theta
  */
 #pragma once

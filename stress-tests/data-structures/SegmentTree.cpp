@@ -50,7 +50,7 @@ struct Tree {
 int main() {
 	{
 		maximum::Tree t(0);
-		assert(t.query(0, 0) == t.unit);
+		assert(t.query(0, -1) == t.unit); // inclusive [b, e]
 	}
 
 	if (0) {
@@ -80,7 +80,7 @@ int main() {
 			if (r < 30) {
 				int ma = tr.unit;
 				rep(k,i,j) ma = max(ma, v[k]);
-				assert(ma == tr.query(i,j));
+				assert(ma == tr.query(i,j-1));
 			}
 			else {
 				i = min(i, n-1);

@@ -3,8 +3,10 @@
  * Date: 2019-10-31
  * License: CC0
  * Source: https://github.com/spaghetti-source/algorithm/blob/master/geometry/_geom.cc#L744
- * Description: Returns the area of the intersection of a circle with a
- * ccw polygon.
+ * Description: Returns the area of the intersection of circle (c, r) with a simple
+ *  polygon ps (Point<double>, need not be convex). ps must be ccw; a cw polygon
+ *  gives the negated area.
+ * Usage: double a = circlePoly(P(0, 0), 2.0, poly);
  * Time: O(n)
  * Status: Tested on GNYR 2019 Gerrymandering, stress-tested
  */

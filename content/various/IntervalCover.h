@@ -1,9 +1,11 @@
 /**
  * Author: Johan Sannemo
  * License: CC0
- * Description: Compute indices of smallest set of intervals covering another interval.
+ * Description: Compute indices (0-based, into I) of a smallest set of intervals
+ *  from I covering the interval G, listed from left to right.
  * Intervals should be [inclusive, exclusive). To support [inclusive, inclusive],
  * change (A) to add \texttt{|| R.empty()}. Returns empty set on failure (or if G is empty).
+ * Usage: vi idx = cover(pair<ll, ll>(0, 10), ivals); // ivals: vector<pair<ll,ll>>
  * Time: O(N \log N)
  * Status: Tested on kattis:intervalcover
  */

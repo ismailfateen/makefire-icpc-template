@@ -3,7 +3,10 @@
  * Date: 2009-10-26
  * License: CC0
  * Source: folklore
- * Description: Disjoint-set data structure.
+ * Description: Disjoint-set data structure on elements 0..n-1 (path
+ *  compression + union by size). join(a, b) returns false if a, b were already
+ *  in the same set. find(x) = representative, size(x) = size of x's set.
+ * Usage: UF uf(n); uf.join(a, b); if (uf.sameSet(a, b)) cout << uf.size(a);
  * Time: $O(\alpha(N))$
  */
 #pragma once

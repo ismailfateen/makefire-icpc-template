@@ -3,7 +3,10 @@
  * Date: 2009-08-03
  * License: CC0
  * Source: My head
- * Description: Basic operations on square matrices.
+ * Description: Fixed-size N x N matrix over T, d[i][j] = row i, column j,
+ *  zero-initialized. A * B, A * vector (column vector), A \^{} p for $p \ge 0$
+ *  (binary exponentiation, $O(N^3 \log p)$). For mod arithmetic add \% mod
+ *  in both operator*.
  * Usage: Matrix<int, 3> A;
  *  A.d = {{{{1,2,3}}, {{4,5,6}}, {{7,8,9}}}};
  *  array<int, 3> vec = {1,2,3};

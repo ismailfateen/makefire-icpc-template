@@ -3,10 +3,12 @@
  * Date: 2019-05-22
  * License: CC0
  * Description: Chinese Remainder Theorem.
- *
- * \texttt{crt(a, m, b, n)} computes $x$ such that $x\equiv a \pmod m$, $x\equiv b \pmod n$.
- * If $|a| < m$ and $|b| < n$, $x$ will obey $0 \le x < \text{lcm}(m, n)$.
- * Assumes $mn < 2^{62}$.
+ *  \texttt{crt(a, m, b, n)} computes $x$ such that $x\equiv a \pmod m$, $x\equiv b \pmod n$.
+ *  m, n need not be coprime; asserts if there is no solution
+ *  ($a \not\equiv b \pmod{\gcd(m, n)}$).
+ *  If $|a| < m$ and $|b| < n$, $x$ will obey $0 \le x < \text{lcm}(m, n)$.
+ *  Assumes $mn < 2^{62}$. More equations: x = crt(x, M, c, k), M = lcm(M, k).
+ * Usage: ll x = crt(2, 3, 3, 5); // 8
  * Time: $\log(n)$
  * Status: Works
  */

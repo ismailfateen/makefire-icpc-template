@@ -6,7 +6,10 @@
  * Description: Sums of mod'ed arithmetic progressions.
  *
  * \texttt{modsum(to, c, k, m)} = $\sum_{i=0}^{\mathrm{to}-1}{(ki+c) \% m}$.
- * \texttt{divsum} is similar but for floored division.
+ * \texttt{divsum(to, c, k, m)} =
+ * $\sum_{i=0}^{\mathrm{to}-1}{\lfloor (ki+c)/m \rfloor}$
+ * (all arguments $\ge 0$). Needs $m > 0$; modsum allows negative c, k.
+ * Usage: ll s = modsum(n, c, k, m);
  * Time: $\log(m)$, with a large constant.
  * Status: Tested for all |k|,|c|,to,m <= 50, and on kattis:aladin
  */

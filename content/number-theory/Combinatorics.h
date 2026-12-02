@@ -4,7 +4,8 @@
  * License: CC0
  * Source: folklore
  * Description: Factorials and inverse factorials mod a prime MOD, for $n < N$.
- *  C(n, k) is 0 when k < 0 or k > n.
+ *  fact[i] = i!, inv[i] = $(i!)^{-1}$ (inverse factorial, not inverse of i).
+ *  C(n, k) is 0 when k < 0 or k > n. P(n, k) = n!/(n-k)!.
  *  Stars and bars: $x_1 + \dots + x_k = n$, $x_i \ge 0$: C(n+k-1, k-1).
  *  The Catalan number is $C(2n, n) / (n + 1)$. Derangements $D_n = (n-1)(D_{n-1} + D_{n-2})$.
  *  Lucas (p small): $\binom{n}{k} \equiv \prod \binom{n_i}{k_i}$ over base-p digits.

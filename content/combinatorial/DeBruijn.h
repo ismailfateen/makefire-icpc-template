@@ -6,6 +6,7 @@
  * Description: Cyclic sequence of length $k^n$ over $\{0..k-1\}$ in which every
  *  length-n word appears exactly once. For a linear string append its first n-1
  *  symbols (CSES De Bruijn Sequence: k = 2).
+ * Usage: vi s = deBruijn(2, 3); // 0 0 0 1 0 1 1 1
  * Time: O(k^n)
  * Status: stress-tested against brute force
  */

@@ -4,6 +4,10 @@
  * License: CC0
  * Source: http://eli.thegreenplace.net/2009/03/07/computing-modular-square-roots-in-python/
  * Description: Tonelli-Shanks algorithm for modular square roots. Finds $x$ s.t. $x^2 = a \pmod p$ ($-x$ gives the other solution).
+ *  p must be prime; returns some $x \in [0, p)$, asserts if a is not a square.
+ *  Needs a 3-argument modpow(b, e, p): ModPow.h only has modpow(b, e), so also
+ *  include ModMulLL.h (or write one) before this file.
+ * Usage: ll x = sqrt(a, p);
  * Time: O(\log^2 p) worst case, O(\log p) for most $p$
  * Status: Tested for all a,p <= 10000
  */

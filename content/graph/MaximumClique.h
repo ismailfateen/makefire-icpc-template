@@ -3,9 +3,11 @@
  * Date: 2019-05-10
  * License: GPL3+
  * Source: https://en.wikipedia.org/wiki/MaxCliqueDyn_maximum_clique_algorithm, https://gitlab.com/janezkonc/mcqd/blob/master/mcqd.h
- * Description: Quickly finds a maximum clique of a graph (given as symmetric bitset
- * matrix; self-edges not allowed). Can be used to find a maximum independent
- * set by finding a clique of the complement graph.
+ * Description: Quickly finds a maximum clique of an undirected graph on
+ *  $1 \le n \le 200$ nodes, given as symmetric adjacency bitsets conn[i]
+ *  (self-edges not allowed); returns its vertices. Can be used to find a
+ *  maximum independent set by finding a clique of the complement graph.
+ * Usage: vb g(n); g[a][b] = g[b][a] = 1; vi cl = Maxclique(g).maxClique();
  * Time: Runs in about 1s for n=155 and worst case random graphs (p=.90). Runs
  * faster for sparse graphs.
  * Status: stress-tested

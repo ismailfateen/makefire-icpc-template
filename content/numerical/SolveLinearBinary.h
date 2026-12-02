@@ -3,8 +3,12 @@
  * Date: 2016-08-27
  * License: CC0
  * Source: own work
- * Description: Solves $Ax = b$ over $\mathbb F_2$. If there are multiple solutions, one is returned arbitrarily.
- *  Returns rank, or -1 if no solutions. Destroys $A$ and $b$.
+ * Description: Solves $Ax = b$ over $\mathbb F_2$: n = sz(A) equations, bit j of
+ *  A[i] is the coefficient of $x_j$, b[i] is 0 or 1, m unknowns ($m \le 1000$, the
+ *  bitset size; bits $\ge m$ of A[i] must be 0). Returns -1 if there is no
+ *  solution, else the rank, and x is one solution (free variables 0).
+ *  Destroys A and b.
+ * Usage: vector<bs> A(n); vi b(n); bs x; int r = solveLinear(A, b, x, m);
  * Time: O(n^2 m)
  * Status: bruteforce-tested for n, m <= 4
  */

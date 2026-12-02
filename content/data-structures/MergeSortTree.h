@@ -5,7 +5,7 @@
  * Source: folklore
  * Description: Static merge sort tree, 0-indexed, \textbf{inclusive} $[l, r]$.
  *  count(l, r, x) = number of $i \in [l, r]$ with $a[i] \le x$.
- *  kth(l, r, k) = k-th smallest (0-indexed) of $a[l..r]$, by binary search.
+ *  kth(l, r, k) = k-th smallest (0-indexed, $0 \le k \le r-l$) of $a[l..r]$.
  *  For "$< x$" use lower\_bound. Memory $O(N \log N)$.
  * Usage: MergeTree mt(a); mt.count(l, r, x); mt.kth(l, r, k);
  * Time: count $O(\log^2 N)$, kth $O(\log^3 N)$

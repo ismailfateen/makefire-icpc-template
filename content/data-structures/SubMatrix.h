@@ -3,10 +3,12 @@
  * Date: 2014-11-28
  * License: CC0
  * Source: Folklore
- * Description: Calculate submatrix sums quickly, given upper-left and lower-right corners (half-open).
- * Usage:
- * SubMatrix<int> m(matrix);
- * m.sum(0, 0, 2, 2); // top left 4 elements
+ * Description: 2D prefix sums on a non-empty R x C matrix, 0-indexed.
+ *  sum(r1, c1, r2, c2) = sum of v[r][c] over $r_1 \le r \le r_2$, $c_1 \le c \le c_2$
+ *  (\textbf{inclusive} corners, needs $r_1 \le r_2$, $c_1 \le c_2$). Use T = ll
+ *  if sums can overflow int.
+ * Usage: SubMatrix<int> m(matrix);
+ *  m.sum(0, 0, 1, 1); // top left 4 elements
  * Time: O(N^2 + Q)
  * Status: Tested on Kattis
  */

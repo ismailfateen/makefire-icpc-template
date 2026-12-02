@@ -3,8 +3,10 @@
  * Date: 2015-03-20
  * License: CC0
  * Source: me
- * Description: Split a monotone function on [from, to) into a minimal set of half-open intervals on which it has the same value.
- *  Runs a callback g for each such interval.
+ * Description: Split a monotone function f on [from, to) into a minimal set of
+ *  half-open intervals on which it has the same value. Runs the callback
+ *  g(lo, hi, val) for each such interval [lo, hi), from left to right.
+ *  f is only evaluated $O(k \log \frac{n}{k})$ times, k = number of intervals.
  * Usage: constantIntervals(0, sz(v), [\&](int x){return v[x];}, [\&](int lo, int hi, T val){...});
  * Time: O(k\log\frac{n}{k})
  * Status: tested

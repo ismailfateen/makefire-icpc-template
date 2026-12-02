@@ -3,7 +3,10 @@
  * Date: 2015-02-11
  * License: CC0
  * Source: Wikipedia
- * Description: Fast integration using an adaptive Simpson's rule.
+ * Description: quad(a, b, f, eps = 1e-8) integrates f over [a, b] with adaptive
+ *  Simpson; an interval is split until both halves agree within 15 eps (eps is
+ *  halved per split). May miss narrow features that the coarse samples skip:
+ *  split [a, b] at known kinks/peaks. Defines macro S and typedef d.
  * Usage:
 	double sphereVolume = quad(-1, 1, [](double x) {
 	return quad(-1, 1, [\&](double y) {

@@ -3,6 +3,9 @@
  * License: CC0
  * Description: z[i] computes the length of the longest common prefix of s[i:] and s,
  * except z[0] = 0. (abacaba -> 0010301)
+ *  For matching, in Z(pat + sep + text) with sep a char in neither string,
+ *  z[i] $\ge |pat|$ means an occurrence at text index $i - |pat| - 1$.
+ * Usage: vi z = Z(s);
  * Time: O(n)
  * Status: stress-tested
  */

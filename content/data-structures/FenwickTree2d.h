@@ -3,10 +3,14 @@
  * Date: 2017-05-11
  * License: CC0
  * Source: folklore
- * Description: Computes sums a[i,j] for all i<I, j<J, and increases single elements a[i,j].
- *  Requires that the elements to be updated are known in advance (call fakeUpdate() before init()).
+ * Description: Offline 2D Fenwick tree, $0 \le x <$ limx, any int y. All points
+ *  to be updated must be known in advance: call fakeUpdate(x, y) for each, then
+ *  init(). update(x, y, d): a[x][y] += d. query(X, Y) = sum of a[x][y] over
+ *  $x < X$, $y < Y$ (\textbf{exclusive}, $X \le$ limx).
+ * Usage: FT2 ft(n); ft.fakeUpdate(x, y); ...; ft.init(); ft.update(x, y, 1);
+ *  ll s = ft.query(X, Y);
  * Time: $O(\log^2 N)$. (Use persistent segment trees for $O(\log N)$.)
- * Status: stress-tested
+ * Status: stress-tested (query fixed for the inclusive FenwickTree.h)
  */
 #pragma once
 
@@ -30,7 +34,7 @@ struct FT2 {
 	ll query(int x, int y) {
 		ll sum = 0;
 		for (; x; x &= x - 1)
-			sum += ft[x-1].query(ind(x-1, y));
+			sum += ft[x-1].query(ind(x-1, y) - 1);
 		return sum;
 	}
 };

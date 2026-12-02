@@ -3,10 +3,13 @@
  * Date: 2026-09-05
  * License: CC0
  * Source: ChatGPT
- * Description: Given undirected graph (edges added through addEdge)
- * finds bridges and articulation points. Edge $i$ ($0$ based, indexed by insertion order) is a bridge iff $\text{bridge}_i$ is true
- * Similarly, node $u$ is an articulation point iff $\text{cut}_u$ is true.
- * Time: addEdge $O(1)$, constrcutor $O(n)$, run $O(n + m)$
+ * Description: Bridges and articulation points of an undirected graph on n nodes
+ *  (0-indexed). addEdge(a, b) adds edge number i (0-based, in insertion order).
+ *  After run(), bridge[i] is true iff edge i is a bridge, and cut[u] is true iff
+ *  u is an articulation point. Multi-edges and self-loops are fine (edges are
+ *  told apart by id). Recursive DFS: depth up to n.
+ * Usage: Bridges b(n); b.addEdge(u, v); b.run(); if (b.bridge[i]) ...
+ * Time: addEdge $O(1)$, constructor $O(n)$, run $O(n + m)$
  * Status: Tested at cses
  */
 #pragma once 

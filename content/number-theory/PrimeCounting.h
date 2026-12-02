@@ -6,6 +6,7 @@
  * Description: Counts primes $\le n$. After the loop, lo[i] = $\pi(i)$ and
  *  hi[i] = $\pi(\lfloor n/i \rfloor)$ for $i \le \sqrt n$. For the sum of primes
  *  use $i(i+1)/2-1$ as initial values and multiply the bracket by p.
+ * Usage: ll c = primePi(1e11);
  * Time: O(n^{3/4}), 0.2s for $n = 10^{11}$
  * Status: stress-tested against sieve, known values
  */

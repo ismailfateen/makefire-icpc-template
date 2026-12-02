@@ -3,9 +3,12 @@
  * Date: 2019-04-26
  * License: CC0
  * Source: https://vlecomte.github.io/cp-geo.pdf
- * Description: Returns true if p lies within the polygon. If strict is true,
- * it returns false for points on the boundary. The algorithm uses
- * products in intermediate steps so watch out for overflow.
+ * Description: Returns true if point a lies within polygon p (simple, either
+ *  orientation, need not be convex). If strict is true (the default), it returns
+ *  false for points on the boundary; with strict = false they count as inside.
+ *  Exact for Point<ll>; products of coordinates are used in intermediate steps,
+ *  so watch out for overflow ($|coords| \le 10^9$ is fine with ll). For
+ *  Point<double> use the commented segDist check instead of onSegment.
  * Time: O(n)
  * Usage:
  * vector<P> v = {P{4,4}, P{1,2}, P{2,1}};

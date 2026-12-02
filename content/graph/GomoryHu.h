@@ -3,9 +3,10 @@
  * Date: 2020-04-03
  * License: CC0
  * Source: https://github.com/spaghetti-source/algorithm/blob/master/graph/gomory_hu_tree.cc#L102
- * Description: Given a list of edges representing an undirected flow graph,
- * returns edges of the Gomory-Hu tree. The max flow between any pair of
- * vertices is given by minimum edge weight along the Gomory-Hu tree path.
+ * Description: Gomory-Hu tree of an undirected graph on N nodes (0-indexed),
+ *  edges \{a, b, cap\}. Returns the N-1 tree edges \{u, v, w\}; the max flow
+ *  (= min cut) between any two nodes is the minimum w on their tree path.
+ * Usage: vector<Edge> ed = {{0, 1, 5}}; auto tree = gomoryHu(n, ed);
  * Time: $O(V)$ Flow Computations
  * Status: Tested on CERC 2015 J, stress-tested
  *

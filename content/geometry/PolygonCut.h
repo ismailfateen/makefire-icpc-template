@@ -5,7 +5,10 @@
  * Source:
  * Description:\\
 \begin{minipage}{75mm}
- Returns a vector with the vertices of a polygon with everything to the left of the line going from s to e cut away.
+ Returns the vertices of the polygon (Point<double>) that remains after cutting
+ away everything strictly to the left of the line from s to e, i.e.\ the part
+ where s.cross(e, p) $\le 0$. Orientation is kept; the result may be empty.
+ A convex polygon stays convex. To keep the left side instead, swap s and e.
 \end{minipage}
 \begin{minipage}{15mm}
 \vspace{-6mm}
@@ -14,7 +17,7 @@
 \end{minipage}
  * Usage:
  * 	vector<P> p = ...;
- * 	p = polygonCut(p, P(0,0), P(1,0));
+ * 	p = polygonCut(p, P(0,0), P(1,0)); // keeps y <= 0
  * Status: tested but not extensively
  */
 #pragma once

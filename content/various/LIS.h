@@ -1,7 +1,11 @@
 /**
  * Author: Johan Sannemo
  * License: CC0
- * Description: Compute indices for the longest increasing subsequence.
+ * Description: Compute indices for the longest increasing subsequence:
+ *  returns the 0-based indices (in increasing order) of a longest strictly
+ *  increasing subsequence of S (empty if S is empty). For longest non-decreasing,
+ *  change 0 $\to$ i at the marked line.
+ * Usage: vi idx = lis(a); int len = sz(idx);
  * Time: $O(N \log N)$
  * Status: Tested on kattis:longincsubseq, stress-tested
  */

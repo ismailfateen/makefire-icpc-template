@@ -2,10 +2,14 @@
  * Author: Stanford
  * Source: Stanford Notebook
  * License: MIT
- * Description: Solves a general linear maximization problem: maximize $c^T x$ subject to $Ax \le b$, $x \ge 0$.
- * Returns -inf if there is no solution, inf if there are arbitrarily good solutions, or the maximum value of $c^T x$ otherwise.
- * The input vector is set to an optimal $x$ (or in the unbounded case, an arbitrary solution fulfilling the constraints).
- * Numerical stability is not guaranteed. For better performance, define variables such that $x = 0$ is viable.
+ * Description: Solves a general linear maximization problem: maximize $c^T x$
+ *  subject to $Ax \le b$, $x \ge 0$, with A of size $m \times n$, m = sz(b), n = sz(c).
+ *  solve(x) returns -inf if there is no feasible x, inf if the optimum is
+ *  unbounded, else the maximum of $c^T x$; x is set to an optimal solution (in the
+ *  unbounded case, an arbitrary feasible one). Encode $\ge$ by negating a row,
+ *  $=$ as both $\le$ and $\ge$, minimization by negating c.
+ *  Numerical stability is not guaranteed. For better performance, define
+ *  variables such that $x = 0$ is viable.
  * Usage:
  * vvd A = {{1,-1}, {-1,1}, {-1,-2}};
  * vd b = {1,1,-4}, c = {-1,-1}, x;

@@ -2,9 +2,11 @@
  * Author: Simon Lindholm
  * Date: 2016-07-25
  * Source: https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/master/DataStructure/LinkCutTree.h
- * Description: Represents a forest of unrooted trees. You can add and remove
- * edges (as long as the result is still a forest), and check whether
- * two nodes are in the same tree.
+ * Description: Represents a forest of unrooted trees on nodes 0..N-1.
+ *  link(u, v) adds edge (u, v) (u, v must be in different trees, asserted),
+ *  cut(u, v) removes the existing edge (u, v), connected(u, v) tells whether u
+ *  and v are in the same tree. For path aggregates add fields updated in fix().
+ * Usage: LinkCut lc(n); lc.link(0, 1); bool c = lc.connected(1, 0); lc.cut(0, 1);
  * Time: All operations take amortized O(\log N).
  * Status: Stress-tested a bit for N <= 20
  */

@@ -3,10 +3,13 @@
  * Date: 2015-03-15
  * License: CC0
  * Source: own work
- * Description: Self-explanatory methods for string hashing.
+ * Description: Polynomial string hashing mod $2^{64}-1$, safe against anti-hash
+ *  tests. HashInterval hs(s): hs.hashInterval(a, b) = hash of s[a, b) (0-indexed,
+ *  half-open). getHashes(s, len)[i] = hash of s[i, i+len) for every i (empty if
+ *  $|s| <$ len). hashString(t) = hash of all of t, comparable with hashInterval.
+ *  Compare hashes with ==; H also has < for sorting and sets.
  * Usage: HashInterval hs(s); H x = hs.hashInterval(a, b); // [a, b)
- * Compare with x == y. hashString(t) for a whole string.
- * Mod is 2^64-1, safe against anti-hash tests
+ *  bool same = x == hashString(t);
  * Status: stress-tested
  */
 #pragma once

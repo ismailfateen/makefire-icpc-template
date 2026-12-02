@@ -5,6 +5,7 @@
  * Source: folklore
  * Description: Binary trie over B-bit numbers. Insert / erase (multiset),
  *  max and min of $x \oplus y$ over stored $y$. Trie must be non-empty for queries.
+ *  Values in $[0, 2^B)$; ins(x, -1) erases one copy of a present x.
  *  Max xor subarray: insert prefix xors, query each prefix before inserting it.
  * Usage: XorTrie t; t.ins(5); t.ins(5, -1); t.maxXor(x); t.minXor(x);
  * Time: O(B) per operation

@@ -5,13 +5,15 @@
  * Source:
  * Description:\\
 \begin{minipage}{75mm}
- Apply the linear transformation (translation, rotation and scaling) which takes line p0-p1 to line q0-q1 to point r.
+ Apply to point r the transformation (translation, rotation and uniform scaling,
+ no reflection) which takes p0 to q0 and p1 to q1 (Point<double>, p0 $\neq$ p1).
 \end{minipage}
 \begin{minipage}{15mm}
 \vspace{-8mm}
 \includegraphics[width=\textwidth]{content/geometry/linearTransformation}
 \vspace{-2mm}
 \end{minipage}
+ * Usage: P s = linearTransformation(p0, p1, q0, q1, r);
  * Status: not tested
  */
 #pragma once

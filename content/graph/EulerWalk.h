@@ -3,12 +3,13 @@
  * Date: 2019-12-31
  * License: CC0
  * Source: folklore
- * Description: Eulerian undirected/directed path/cycle algorithm.
- * Input should be a vector of (dest, global edge index), where
- * for undirected graphs, forward/backward edges have the same index.
- * Returns a list of nodes in the Eulerian path/cycle with src at both start and end, or
- * empty list if no cycle/path exists.
- * To get edge indices back, add .second to s and ret.
+ * Description: Eulerian path/cycle in a directed or undirected graph.
+ *  gr[u] holds (v, edge id) with ids 0..nedges-1; for undirected graphs add each
+ *  edge at both ends with the same id. Returns the nodes (nedges+1 of them) of a
+ *  walk from src using every edge exactly once, ending at src if it is a cycle,
+ *  or an empty list if no such walk starts at src. For a path, src must be the
+ *  start (odd degree / out = in + 1). To get edge ids back, add .second to s and ret.
+ * Usage: vi w = eulerWalk(gr, m, src);
  * Time: O(V + E)
  * Status: stress-tested
  */

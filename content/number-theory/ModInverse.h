@@ -3,7 +3,10 @@
  * Date: 2016-07-24
  * License: CC0
  * Source: Russian page
- * Description: Pre-computation of modular inverses. Assumes LIM $\le$ mod and that mod is a prime.
+ * Description: Pre-computation of modular inverses: afterwards inv[i] = $i^{-1}$
+ *  mod mod for $1 \le i <$ LIM (inv is shifted by one: inv[0] is invalid).
+ *  Assumes LIM $\le$ mod and that mod is a prime. These are statements:
+ *  paste them inside a function (e.g. main).
  * Status: Works
  */
 #pragma once

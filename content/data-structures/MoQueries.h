@@ -3,11 +3,16 @@
  * Date: 2019-12-28
  * License: CC0
  * Source: https://github.com/hoke-t/tamu-kactl/blob/master/content/data-structures/MoQueries.h
- * Description: Answer interval or tree path queries by finding an approximate TSP through the queries,
- * and moving from one query to the next by adding/removing points at the ends.
- * If values are on tree edges, change \texttt{step} to add/remove the edge $(a, c)$ and remove the initial \texttt{add} call (but keep \texttt{in}).
- * Usage: Write add/del/calc for your problem, Q[i] = {l, r} half-open [l, r)
- * vi ans = mo(Q); // ans[i] answers Q[i]
+ * Description: Mo's algorithm: answer interval or tree path queries offline by
+ *  finding an approximate TSP through the queries, and moving from one query to
+ *  the next by adding/removing points at the ends. You write add(i, end),
+ *  del(i, end) (end = 0 left end, 1 right end) and calc().
+ *  mo(Q): Q[i] = \{l, r\}, 0-indexed \textbf{half-open} $[l, r)$.
+ *  moTree(Q, ed, root): Q[i] = \{a, b\}, the vertices on path a-b (inclusive),
+ *  ed = adjacency list. Tune blk $\approx N / \sqrt{Q}$.
+ *  If values are on tree edges, change \texttt{step} to add/remove the edge
+ *  $(a, c)$ and remove the initial \texttt{add} call (but keep \texttt{in}).
+ * Usage: vi ans = mo(Q); // ans[i] answers Q[i]
  * Time: O(N \sqrt Q)
  * Status: stress-tested
  */

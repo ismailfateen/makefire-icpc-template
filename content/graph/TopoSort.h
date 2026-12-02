@@ -2,10 +2,11 @@
  * Author: Unknown
  * Date: 2002-09-13
  * Source: predates tinyKACTL
- * Description: Topological sorting. Given is an oriented graph.
- * Output is an ordering of vertices, such that there are edges only from left to right.
- * If there are cycles, the returned list will have size smaller than $n$ -- nodes reachable
- * from cycles will not be returned.
+ * Description: Topological sort (Kahn) of a directed graph, gr[u] = list of v
+ *  for edges u $\to$ v (0-indexed). Returns an order of the vertices in which all
+ *  edges go from left to right. If there are cycles, the returned list has size
+ *  smaller than $n$: nodes on cycles and nodes reachable from them are missing.
+ * Usage: vi ord = topoSort(gr); bool isDag = sz(ord) == sz(gr);
  * Time: $O(|V|+|E|)$
  * Status: stress-tested
  */

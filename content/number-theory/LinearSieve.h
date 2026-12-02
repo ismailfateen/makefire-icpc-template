@@ -3,8 +3,9 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: folklore
- * Description: Linear sieve up to LIM: smallest prime factor, primes, Euler phi, Mobius mu.
- *  Factorize any $x \le$ LIM in $O(\log x)$ by repeatedly dividing by spf[x].
+ * Description: Linear sieve for $1 \le i <$ LIM: spf[i] = smallest prime factor,
+ *  phi[i], mu[i] (Euler phi, Mobius mu), pr = all primes $<$ LIM.
+ *  Factorize any $1 \le x <$ LIM in $O(\log x)$ by repeatedly dividing by spf[x].
  *  Mobius inversion: \#pairs with gcd = 1 among $a_i$: $\sum_d \mu(d) \binom{cnt_d}{2}$,
  *  where $cnt_d$ = \#$a_i$ divisible by d.
  * Usage: sieve(); factor(x) // vector of (prime, exponent)

@@ -3,9 +3,12 @@
  * Date: 2018-07-23
  * License: CC0
  * Source: http://codeforces.com/blog/entry/60737
- * Description: Hash map with mostly the same API as unordered\_map, but \tilde
- * 3x faster. Uses 1.5x memory.
- * Initial capacity must be a power of 2 (if provided).
+ * Description: Hash map ll $\to$ int with mostly the same API as unordered\_map
+ *  (h[key], h.find(key) != h.end(), h.erase(key)), but $\approx$ 3x faster.
+ *  h[key] on a missing key inserts it with value 0. Uses 1.5x memory.
+ *  Initial capacity (last ctor argument) must be a power of 2 (if provided).
+ *  Change the gp\_hash\_table template arguments for other key/value types.
+ * Usage: h[x] += 2; if (h.find(y) != h.end()) cout << h[y];
  */
 #pragma once
 

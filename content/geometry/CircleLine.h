@@ -3,9 +3,11 @@
  * Date: 2019-10-29
  * License: CC0
  * Source: https://vlecomte.github.io/cp-geo.pdf
- * Description: Finds the intersection between a circle and a line.
- * Returns a vector of either 0, 1, or 2 intersection points.
- * P is intended to be Point<double>.
+ * Description: Intersection of circle (c, r) with the infinite line through a and b
+ *  ($a \neq b$). Returns 0, 1 or 2 points; two points come in the order a$\to$b.
+ *  P is intended to be Point<double>. The 1-point (tangent) case needs h2 == 0
+ *  exactly, so with rounding a tangent may give 0 or 2 very close points.
+ * Usage: vector<P> v = circleLine(c, r, a, b);
  * Status: unit tested
  */
 

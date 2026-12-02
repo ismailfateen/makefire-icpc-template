@@ -5,13 +5,14 @@
  * Source:
  * Description:\\
 \begin{minipage}{75mm}
-Returns the shortest distance between point p and the line segment from point s to e.
+Returns the shortest distance between point p and the closed line segment from
+point s to e (Point<double>; s == e is allowed).
 \end{minipage}
 \begin{minipage}{15mm}
 \vspace{-10mm}
 \includegraphics[width=\textwidth]{content/geometry/SegmentDistance}
 \end{minipage}
- * Usage: 
+ * Usage:
  * 	Point<double> a, b(2,2), p(1,1);
  * 	bool onSegment = segDist(a,b,p) < 1e-10;
  * Status: tested

@@ -4,8 +4,11 @@
  * License: CC0
  * Source: hacKIT, NWERC 2015
  * Description: A set (not multiset!) with support for finding the n'th
- * element, and finding the index of an element.
- * To get a map, change \texttt{null\_type}.
+ *  element, and finding the index of an element, both 0-indexed:
+ *  find\_by\_order(k) = iterator to the k-th smallest (end() if k $\ge$ size),
+ *  order\_of\_key(x) = number of elements $< x$. For a multiset, store
+ *  pairs (x, unique id). To get a map, change \texttt{null\_type}.
+ * Usage: Tree<int> t; t.insert(5); int k = t.order_of_key(7); // 1
  * Time: O(\log N)
  */
 #pragma once

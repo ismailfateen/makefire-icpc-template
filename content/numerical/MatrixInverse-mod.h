@@ -2,10 +2,13 @@
  * Author: Simon Lindholm
  * Date: 2016-12-08
  * Source: The regular matrix inverse code
- * Description: Invert matrix $A$ modulo a prime.
- * Returns rank; result is stored in $A$ unless singular (rank < n).
- * For prime powers, repeatedly set $A^{-1} = A^{-1} (2I - AA^{-1})\  (\text{mod }p^k)$ where $A^{-1}$ starts as
- * the inverse of A mod p, and k is doubled in each step.
+ * Description: Inverts the $n \times n$ matrix A modulo the global prime mod
+ *  (ModPow.h); entries must be in [0, mod). Returns the rank; if it is n, A is
+ *  replaced by $A^{-1}$ (entries in [0, mod)), otherwise A is singular and is
+ *  left garbled. For prime powers, repeatedly set
+ *  $A^{-1} = A^{-1} (2I - AA^{-1})\  (\text{mod }p^k)$ where $A^{-1}$ starts as
+ *  the inverse of A mod p, and k is doubled in each step.
+ * Usage: vector<vector<ll>> A = {{1, 2}, {3, 4}}; bool ok = matInv(A) == 2;
  * Time: O(n^3)
  * Status: Slightly tested
  */

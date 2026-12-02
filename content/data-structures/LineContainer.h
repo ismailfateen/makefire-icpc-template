@@ -3,10 +3,12 @@
  * Date: 2017-04-20
  * License: CC0
  * Source: own work
- * Description: Container where you can add lines of the form kx+m, and query maximum values at points x.
+ * Description: Container where you can add lines of the form kx+m (any order,
+ *  online), and query the maximum of k*x+m over all lines at a point x.
  *  Useful for dynamic programming (``convex hull trick'').
- * Usage: LineContainer lc; lc.add(k, m); lc.query(x); // max k*x+m
- * For MIN: lc.add(-k, -m) and use -lc.query(x)
+ *  query asserts the container is non-empty; k*x+m must fit in ll.
+ *  For min: add(-k, -m) and negate the query result.
+ * Usage: LineContainer lc; lc.add(k, m); ll best = lc.query(x); // max k*x+m
  * Time: O(\log N)
  * Status: stress-tested
  */

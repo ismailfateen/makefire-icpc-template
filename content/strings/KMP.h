@@ -2,9 +2,12 @@
  * Author: Johan Sannemo
  * Date: 2016-12-15
  * License: CC0
- * Description: pi[x] computes the length of the longest prefix of s that ends at x,
- * other than s[0...x] itself (abacaba -> 0010123).
- * Can be used to find all occurrences of a string.
+ * Description: pi(s)[x] = length of the longest prefix of s that ends at x, other
+ *  than s[0...x] itself, i.e. longest proper border of s[0..x]
+ *  (abacaba $\to$ 0010123). match(s, pat) returns the 0-based start positions of
+ *  all (possibly overlapping) occurrences of pat in s, in increasing order.
+ *  pat must be nonempty and neither string may contain nul chars.
+ * Usage: vi occ = match("aaaa", "aa"); // {0, 1, 2}
  * Time: O(n)
  * Status: Tested on kattis:stringmatching
  */

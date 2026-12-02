@@ -3,13 +3,19 @@
  * Date: 2015-01-31
  * License: CC0
  * Source: me
- * Description: A class for ordering angles (as represented by int points and
- *  a number of rotations around the origin). Useful for rotational sweeping.
- *  Sometimes also represents points or vectors.
+ * Description: Exact angle of an int vector (x, y) $\neq (0, 0)$ plus t full turns,
+ *  for rotational sweeping without floating point (sometimes also used as a
+ *  point/vector). Angles are ordered by t, then ccw direction in $[0, 2\pi)$ from
+ *  the positive x-axis; parallel vectors of different length compare equal.
+ *  t90/t180/t360 rotate ccw (t counts wraps). segmentAngles(a, b) returns
+ *  (start, end) of the ccw range of at most $\pi$ between a and b. a + b moves
+ *  point a by vector b; angleDiff(a, b) = angle b - a. angleDiff multiplies ints,
+ *  so keep $|x|, |y| < 3 \cdot 10^4$ there.
  * Usage:
  *  vector<Angle> v = {w[0], w[0].t360() ...}; // sorted
  *  int j = 0; rep(i,0,n) { while (v[j] < v[i].t180()) ++j; }
- *  // sweeps j such that (j-i) represents the number of positively oriented triangles with vertices at 0 and i
+ *  // sweeps j such that (j-i) represents the number of positively
+ *  // oriented triangles with vertices at 0 and i
  * Status: Used, works well
  */
 #pragma once

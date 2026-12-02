@@ -3,9 +3,12 @@
  * Date: 2015-02-06
  * License: CC0
  * Source: Folklore
- * Description: Calculate power of two jumps in a tree,
- * to support fast upward jumps and LCAs.
- * Assumes the root node points to itself.
+ * Description: Binary lifting on a rooted tree given by a parent array P
+ *  (0-indexed, the root points to itself: P[root] = root). tbl = treeJump(P);
+ *  jmp(tbl, v, k) = k-th ancestor of v, or the root if k > depth (needs
+ *  $0 \le k \le$ sz(P)). lca(tbl, depth, a, b) also needs depth[v] with
+ *  depth[root] = 0.
+ * Usage: vector<vi> tbl = treeJump(P); int l = lca(tbl, depth, a, b);
  * Time: construction $O(N \log N)$, queries $O(\log N)$
  * Status: Tested at Petrozavodsk, also stress-tested via LCA.cpp
  */

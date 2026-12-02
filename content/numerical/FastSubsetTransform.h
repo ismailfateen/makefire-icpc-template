@@ -3,9 +3,13 @@
  * Date: 2015-06-25
  * License: GNU Free Documentation License 1.2
  * Source: csacademy
- * Description: Transform to a basis with fast convolutions of the form
- * $\displaystyle c[z] = \sum\nolimits_{z = x \oplus y} a[x] \cdot b[y]$,
- * where $\oplus$ is one of AND, OR, XOR. The size of $a$ must be a power of two.
+ * Description: conv(a, b) returns c with $c[z] = \sum_{x \oplus y = z} a[x] \cdot b[y]$
+ *  where $\oplus$ is AND as written, or OR / XOR by swapping in the commented
+ *  lines (for XOR also the division by n). a and b must have the same size, a
+ *  power of two (pad with zeros). FST(a, inv) is the in-place transform or its
+ *  inverse. Values are int: beware overflow (use ll or work mod p; then the XOR
+ *  inverse multiplies by $n^{-1}$ instead of dividing).
+ * Usage: vi c = conv(a, b); // c[z] = sum of a[x]*b[y] over x \& y == z
  * Time: O(N \log N)
  * Status: stress-tested
  */

@@ -3,9 +3,12 @@
  * Date: 2017-10-31
  * License: CC0
  * Source: folklore
- * Description: Zero-indexed max-tree, point assign, query on the
- * \textbf{inclusive} range $[b, e]$. Change T, f and unit for sum/min/gcd...
- * (unit = identity of f: 0 for sum, INT\_MAX for min).
+ * Description: Zero-indexed max-tree (bottom-up), point assign, query on the
+ *  \textbf{inclusive} range $[b, e]$; returns unit if $b > e$. Change T, f and
+ *  unit for sum/min/gcd... (unit = identity of f: 0 for sum, INT\_MAX for min).
+ *  Tree(n, def) sets every node (also internal ones) to def: fine for max/min,
+ *  but for sum use def = 0 and update(i, x) each leaf.
+ * Usage: Tree st(n); st.update(i, x); int mx = st.query(l, r);
  * Time: O(\log N)
  * Status: stress-tested
  */

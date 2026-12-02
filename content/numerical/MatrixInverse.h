@@ -1,10 +1,13 @@
 /**
  * Author: Max Bennedich
  * Date: 2004-02-08
- * Description: Invert matrix $A$. Returns rank; result is stored in $A$ unless singular (rank < n).
- * Can easily be extended to prime moduli; for prime powers, repeatedly
- * set $A^{-1} = A^{-1} (2I - AA^{-1})\  (\text{mod }p^k)$ where $A^{-1}$ starts as
- * the inverse of A mod p, and k is doubled in each step.
+ * Description: Inverts the $n \times n$ real matrix A (full pivoting, pivots
+ *  below 1e-12 count as 0). Returns the rank; if it is n, A is replaced by
+ *  $A^{-1}$, otherwise A is singular and is left garbled.
+ *  Can easily be extended to prime moduli; for prime powers, repeatedly
+ *  set $A^{-1} = A^{-1} (2I - AA^{-1})\  (\text{mod }p^k)$ where $A^{-1}$ starts as
+ *  the inverse of A mod p, and k is doubled in each step.
+ * Usage: vector<vector<double>> A = {{1, 2}, {3, 4}}; bool ok = matInv(A) == 2;
  * Time: O(n^3)
  * Status: Slightly tested
  */

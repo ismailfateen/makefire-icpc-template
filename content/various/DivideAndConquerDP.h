@@ -3,10 +3,12 @@
  * License: CC0
  * Source: Codeforces
  * Description: Given $a[i] = \min_{lo(i) \le k < hi(i)}(f(i, k))$ where the (minimal)
- * optimal $k$ increases with $i$, computes $a[i]$ for $i = L..R-1$.
- * Usage: Fill in lo/hi (range of k for ind), f(ind, k) = cost of picking k,
- * store(ind, k, v) writes the answer. Layer dp: for each layer j,
- * f(i,k) = prev[k] + cost(k, i); DP().solve(0, n); copy res into prev
+ *  optimal $k$ is non-decreasing in $i$, solve(L, R) computes $a[i]$ for
+ *  $i = L..R-1$. Fill in the struct: lo/hi = range of k (half-open), f(i, k) =
+ *  cost of picking k, store(i, k, v) receives the optimal k (smallest on ties)
+ *  and v = a[i].
+ * Usage: // layered dp: per layer, f(i, k) = prev[k] + cost(k, i),
+ *  // store sets cur[i] = v; DP().solve(0, n); swap(prev, cur);
  * Time: O((N + (hi-lo)) \log N)
  * Status: tested on http://codeforces.com/contest/321/problem/E
  */

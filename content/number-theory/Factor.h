@@ -4,7 +4,10 @@
  * License: CC0
  * Source: own
  * Description: Pollard-rho randomized factorization algorithm. Returns prime
- * factors of a number, in arbitrary order (e.g. 2299 -> \{11, 19, 11\}).
+ * factors of a number with multiplicity, in arbitrary order
+ * (e.g. 2299 -> \{11, 19, 11\}). Needs $1 \le n \le 7 \cdot 10^{18}$;
+ * factor(1) = \{\}.
+ * Usage: vector<ull> f = factor(n); sort(all(f));
  * Time: $O(n^{1/4})$, less for numbers with small factors.
  * Status: stress-tested
  *

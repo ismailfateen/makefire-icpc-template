@@ -3,10 +3,12 @@
  * Date: 2015-02-11
  * License: CC0
  * Source: Wikipedia
- * Description: Simple integration of a function over an interval using
- *  Simpson's rule. The error should be proportional to $h^4$, although in
- *  practice you will want to verify that the result is stable to desired
- *  precision when epsilon changes.
+ * Description: Integral of f over [a, b] by Simpson's rule with 2n equal
+ *  subintervals (default n = 1000); f is any callable double $\to$ double.
+ *  The error should be proportional to $h^4$, although in practice you will
+ *  want to verify that the result is stable to desired precision when n changes.
+ * Usage: double v = quad(0, M_PI, [](double x) { return sin(x); }); // 2
+ * Time: O(n) evaluations of f
  * Status: mostly untested
  */
 #pragma once

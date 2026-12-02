@@ -3,16 +3,24 @@
  * Date: 2015-02-18
  * License: CC0
  * Source: marian's (TC) code
- * Description: Aho-Corasick automaton, used for multiple pattern matching.
- * Initialize with AhoCorasick ac(patterns); the automaton start node will be at index 0.
- * find(word) returns for each position the index of the longest word that ends there, or -1 if none.
- * findAll($-$, word) finds all words (up to $N \sqrt N$ many if no duplicate patterns)
- * that start at each position (shortest first).
- * Duplicate patterns are allowed; empty patterns are not.
- * To find the longest words that start at each position, reverse all input.
- * For large alphabets, split each symbol into chunks, with sentinel bits for symbol boundaries.
- * Time: construction takes $O(26N)$, where $N =$ sum of length of patterns.
- * find(x) is $O(N)$, where N = length of x. findAll is $O(NM)$.
+ * Description: Aho-Corasick automaton, used for multiple pattern matching over the
+ *  alphabet [first, first+alpha) (default 'A'..'Z': change the enum!).
+ *  Initialize with AhoCorasick ac(patterns); the automaton start node will be at index 0.
+ *  Patterns are numbered 0..sz(pat)-1. Duplicate patterns are allowed; empty
+ *  patterns are not.
+ *  find(word)[i] = index of the longest pattern ending at position i of word
+ *  (inclusive), or -1 if none (for duplicates, the last index).
+ *  findAll(pat, word)[i] = indices of all patterns that start at position i,
+ *  shortest first (pass the same pat as to the constructor).
+ *  nmatches = number of patterns (with multiplicity) that are suffixes of the
+ *  node's string; the commented count in find totals all matches.
+ *  To find the longest words that start at each position, reverse all input.
+ *  For large alphabets, split each symbol into chunks, with sentinel bits for symbol boundaries.
+ * Usage: AhoCorasick ac(pats); vi r = ac.find(text);
+ *  vector<vi> st = ac.findAll(pats, text);
+ * Time: build O(26N), N = total pattern length; find O(|word|);
+ *  findAll O(|word| + M), M = number of matches ($\le |word| \sqrt{2N}$ if no
+ *  duplicate patterns).
  * Status: stress-tested
  */
 #pragma once

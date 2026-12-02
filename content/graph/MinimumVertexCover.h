@@ -2,9 +2,12 @@
  * Author: Johan Sannemo, Simon Lindholm
  * Date: 2016-12-15
  * License: CC0
- * Description: Finds a minimum vertex cover in a bipartite graph.
- *  The size is the same as the size of a maximum matching, and
- *  the complement is a maximum independent set.
+ * Description: Minimum vertex cover of a bipartite graph: g[i] lists the right
+ *  neighbours (0..m-1) of left vertex i (0..n-1). Returns the cover, with left
+ *  vertex i as i and right vertex j as n+j. Its size equals the maximum
+ *  matching, and the complement is a maximum independent set.
+ * Usage: vi c = cover(g, n, m);
+ * Time: O(VE) (DFSMatching)
  * Status: stress-tested
  */
 #pragma once

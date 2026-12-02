@@ -3,9 +3,12 @@
  * Date: 2019-12-26
  * License: CC0
  * Source: folklore
- * Description: Disjoint-set data structure with undo.
- * If undo is not needed, skip st, time() and rollback().
- * Usage: int t = uf.time(); ...; uf.rollback(t);
+ * Description: Disjoint-set data structure with undo, elements 0..n-1 (union
+ *  by size, no path compression). join(a, b) returns false if already in the
+ *  same set. rollback(t) undoes every join made after time() returned t
+ *  (each successful join adds 2 to time()).
+ *  If undo is not needed, skip st, time() and rollback().
+ * Usage: RollbackUF uf(n); int t = uf.time(); uf.join(a, b); uf.rollback(t);
  * Time: $O(\log(N))$
  * Status: tested as part of DirectedMST.h
  */

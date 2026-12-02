@@ -1,7 +1,12 @@
 /**
  * Author: Mattias de Zalenski
  * Date: 2002-11-04
- * Description: Magic formula for the volume of a polyhedron. Faces should point outwards.
+ * Description: Magic formula for the signed volume of a closed polyhedron:
+ *  p = vertices (Point3D), trilist = triangular faces with fields a, b, c
+ *  (indices into p), e.g. from hull3d. Faces should point outwards (ccw seen
+ *  from outside); then the volume is positive.
+ * Usage: double V = signedPolyVolume(pts, hull3d(pts));
+ * Time: O(F)
  * Status: tested
  */
 #pragma once

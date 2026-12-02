@@ -3,11 +3,15 @@
  * Date: 2016-10-08
  * License: CC0
  * Source: me
- * Description: Segment tree with ability to add or set values of large intervals, and compute max of intervals.
- * Can be changed to other things.
- * Use with a bump allocator for better performance, and SmallPtr or implicit indices to save memory.
+ * Description: Pointer segment tree on int values: range add, range set, range
+ *  max. All ranges are 0-indexed \textbf{half-open} $[L, R)$. query returns -inf
+ *  ($-10^9$) on an empty range. Node(v, 0, sz(v)) builds from v; Node(lo, hi)
+ *  is an all -inf tree over $[lo, hi)$ whose children are created lazily.
+ *  Can be changed to other things. Use with a bump allocator for better
+ *  performance, and SmallPtr or implicit indices to save memory.
+ * Usage: Node* tr = new Node(v, 0, sz(v)); tr->add(l, r, x); tr->set(l, r, x);
+ *  int mx = tr->query(l, r); // max of v[l..r-1]
  * Time: O(\log N).
- * Usage: Node* tr = new Node(v, 0, sz(v));
  * Status: stress-tested a bit
  */
 #pragma once

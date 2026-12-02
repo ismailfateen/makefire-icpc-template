@@ -3,10 +3,11 @@
  * Date: 2026-11-29
  * License: CC0
  * Source: folklore
- * Description: Maximum number of points that a closed circle of radius r can cover.
- *  Some optimal circle has a point on its boundary: for each point i, sweep the angle of the
- *  center around i, point j is covered for an arc of half-width acos(d/2r).
- *  Points at distance up to r+eps count; duplicates are fine.
+ * Description: Maximum number of points of p (Point<double>) that a closed circle
+ *  of radius r can cover (0 if p is empty). Points at distance up to r+eps count
+ *  (eps = 1e-9); duplicates are fine. Some optimal circle has a point on its
+ *  boundary: for each point i, sweep the angle of the center around i; point j is
+ *  covered for an arc of half-width acos(d/2r).
  * Usage: int best = maxCircleCover(pts, 2.5);
  * Time: O(n^2 \log n)
  * Status: stress-tested against brute force over circles through pairs of points

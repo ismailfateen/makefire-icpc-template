@@ -22,6 +22,7 @@
 \smallskip\textbf{DSU}\par
 \lk{union-find}{UnionFind.h}
 \lk{undo unions (offline / D\&C)}{UnionFindRollback.h}
+\lk{add/remove edges + connectivity, offline}{DynamicConnectivity.h}
 \lk{$val_b - val_a = w$, parity, contradictions}{WeightedDSU.h}
 \smallskip\textbf{Graphs}\par
 \lk{shortest path, weights $\ge 0$ / 0-1}{Dijkstra.h}
@@ -34,6 +35,7 @@
 \lk{2-SAT}{2sat.h}
 \lk{bridges, articulation points}{bridges.h}
 \lk{biconnected comps, block-cut tree}{BlockCutTree.h}
+\lk{must-pass vertices (dominator tree)}{DominatorTree.h}
 \lk{Euler path/circuit}{EulerWalk.h}
 \lk{MST, minimax path}{Kruskal.h}
 \lk{max flow / min cut}{Dinic.h}
@@ -45,11 +47,12 @@
 \lk{LCA, distances}{LCA.h}
 \lk{k-th ancestor}{BinaryLifting.h}
 \lk{subtree = range, subtree sums}{TreeFlatten.h}
-\lk{path queries with updates}{HLD.h}
+\lk{path/subtree queries, ordered paths}{HLD.h}
 \lk{count paths of length k / with property}{CentroidDecomp.h}
 \lk{merge info from children (distinct colors)}{SmallToLarge.h}
 \lk{answer for every root}{Rerooting.h}
 \lk{diameter}{TreeDiameter.h}
+\lk{tree isomorphism}{TreeHash.h}
 \lk{virtual tree on a subset}{CompressTree.h}
 \smallskip\textbf{Strings}\par
 \lk{pattern matching}{KMP.h}
@@ -67,6 +70,8 @@
 \lk{nCr with huge n / prime power mod}{Lucas.h}
 \lk{primes, spf, phi, mobius up to $10^7$}{LinearSieve.h}
 \lk{primality / factor up to $10^{18}$}{MillerRabin.h}
+\lk{count primes $\le 10^{11}$}{PrimeCounting.h}
+\lk{primitive root mod p}{PrimitiveRoot.h}
 \lk{ax+by=g, inverse}{euclid.h}
 \lk{chinese remainder}{CRT.h}
 \lk{$a^x \equiv b$}{ModLog.h}
@@ -77,6 +82,7 @@
 \lk{xor basis, max subset xor}{XorBasis.h}
 \lk{matrix power (linear recurrence)}{Matrix.h}
 \lk{guess / jump a linear recurrence}{BerlekampMassey.h}
+\lk{$f(x)$ from $f(0..n-1)$, $\sum i^k$}{LagrangeEval.h}
 \lk{polynomial multiplication}{FastFourierTransform.h}
 \lk{multiplication mod 998244353}{NumberTheoreticTransform.h}
 \lk{and/or/xor convolution}{FastSubsetTransform.h}
@@ -100,6 +106,7 @@
 \lk{min width / enclosing rectangle}{RotatingCalipers.h}
 \lk{max points in a circle of radius r}{AngularSweep.h}
 \lk{convex hull}{ConvexHull.h}
+\lk{Minkowski sum of convex polygons}{MinkowskiSum.h}
 \lk{closest pair}{ClosestPair.h}
 \smallskip\textbf{Contest}\par
 \lk{random tests for stress.sh}{gen.cpp}

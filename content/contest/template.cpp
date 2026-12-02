@@ -13,6 +13,7 @@ void solve(){
 }
 
 int main() {
+    //freopen("input.txt","r",stdin); freopen("output.txt","w",stdout);
     cin.tie(0)->sync_with_stdio(0);
     int tc = 1;
     // cin >> tc; // only if the problem has T test cases

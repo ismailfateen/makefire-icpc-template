@@ -3,14 +3,18 @@
 \newcommand{\lk}[2]{#1 \dotfill{} \texttt{#2} \pageref{kactl:#2}\par}
 \smallskip\textbf{Ranges / arrays}\par
 \lk{range add/set + sum/min/max}{LazySeg.h}
+\lk{range chmin/chmax/add + sum}{SegTreeBeats.h}
 \lk{point update, range query (any op)}{SegmentTree.h}
 \lk{prefix sums with updates, k-th by sum}{FenwickTree.h}
 \lk{first index $\ge l$ with $a_i \ge x$}{SegTreeWalk.h}
 \lk{static range min, $O(1)$}{RMQ.h}
+\lk{static range query, any assoc. op, $O(1)$}{DisjointSparseTable.h}
 \lk{count $\le x$ in $a[l..r]$ (static)}{MergeSortTree.h}
+\lk{k-th smallest / count $< x$, ll values}{WaveletMatrix.h}
 \lk{k-th smallest in subarray, versions}{PersistentSegTree.h}
 \lk{huge coordinates, no compression}{DynamicSegTree.h}
 \lk{insert/erase/reverse/move ranges}{Treap.h}
+\lk{Cartesian tree (min at root)}{CartesianTree.h}
 \lk{order statistics on a set}{OrderStatisticTree.h}
 \lk{sliding window min/max}{MonotonicQueue.h}
 \lk{offline range queries, add/remove}{MoQueries.h}
@@ -27,6 +31,9 @@
 \smallskip\textbf{Graphs}\par
 \lk{shortest path, weights $\ge 0$ / 0-1}{Dijkstra.h}
 \lk{negative weights / all pairs}{BellmanFord.h}
+\lk{all pairs, negative weights, sparse}{Johnson.h}
+\lk{k shortest s-t walks, big k}{Eppstein.h}
+\lk{minimum mean cycle}{MinMeanCycle.h}
 \lk{topological order}{TopoSort.h}
 \lk{find any cycle}{FindCycle.h}
 \lk{$i \to f(i)$ cycles, k-th successor}{FunctionalGraph.h}
@@ -37,12 +44,20 @@
 \lk{biconnected comps, block-cut tree}{BlockCutTree.h}
 \lk{must-pass vertices (dominator tree)}{DominatorTree.h}
 \lk{Euler path/circuit}{EulerWalk.h}
+\lk{Euler circuit in a mixed graph}{MixedEuler.h}
+\lk{walk using every edge (postman)}{ChinesePostman.h}
+\lk{chromatic number, $n \le 23$}{ChromaticNumber.h}
+\lk{chordal graph, elimination order}{Chordal.h}
 \lk{MST, minimax path}{Kruskal.h}
 \lk{max flow / min cut}{Dinic.h}
 \lk{min cost flow}{MinCostMaxFlow.h}
+\lk{flow with lower bounds}{FlowDemands.h}
+\lk{min cost circulation, negative costs}{MinCostCirculation.h}
 \lk{bipartite matching}{HopcroftKarp.h}
 \lk{assignment problem (weighted)}{WeightedMatching.h}
 \lk{matching in general graph}{GeneralMatching.h}
+\lk{stable marriage}{StableMarriage.h}
+\lk{matroid intersection (colorful MST)}{MatroidIntersection.h}
 \smallskip\textbf{Trees}\par
 \lk{LCA, distances}{LCA.h}
 \lk{k-th ancestor}{BinaryLifting.h}
@@ -54,8 +69,13 @@
 \lk{diameter}{TreeDiameter.h}
 \lk{tree isomorphism}{TreeHash.h}
 \lk{virtual tree on a subset}{CompressTree.h}
+\lk{link/cut + path add/sum/max, LCA}{LinkCutPath.h}
+\lk{link/cut + subtree sums}{EulerTourTree.h}
+\lk{Pr\"ufer code, labeled trees}{Prufer.h}
 \smallskip\textbf{Strings}\par
 \lk{pattern matching}{KMP.h}
+\lk{DP over texts avoiding a pattern}{KMPAutomaton.h}
+\lk{pattern matching with wildcards}{WildcardMatching.h}
 \lk{many patterns at once}{AhoCorasick.h}
 \lk{substring compare / equality}{Hashing.h}
 \lk{pattern in a 2D grid}{Hashing2D.h}
@@ -63,18 +83,28 @@
 \lk{longest palindrome}{Manacher.h}
 \lk{distinct palindromes, counts}{PalindromicTree.h}
 \lk{sorted suffixes, LCP}{SuffixArray.h}
+\lk{suffix array in $O(n)$ (SA-IS)}{SuffixArrayLinear.h}
+\lk{all runs / tandem repeats}{Runs.h}
 \lk{distinct substrings, occurrences}{SuffixAutomaton.h}
 \lk{lexicographically min rotation}{MinRotation.h}
+\lk{Lyndon factorization}{Lyndon.h}
+\lk{longest common subsequence}{LCS.h}
 \smallskip\textbf{Math}\par
 \lk{nCr mod p, factorials}{Combinatorics.h}
 \lk{nCr with huge n / prime power mod}{Lucas.h}
 \lk{primes, spf, phi, mobius up to $10^7$}{LinearSieve.h}
+\lk{primes in $[L, R]$, $R \le 10^{14}$}{SegmentedSieve.h}
 \lk{primality / factor up to $10^{18}$}{MillerRabin.h}
 \lk{count primes $\le 10^{11}$}{PrimeCounting.h}
 \lk{primitive root mod p}{PrimitiveRoot.h}
 \lk{ax+by=g, inverse}{euclid.h}
 \lk{chinese remainder}{CRT.h}
 \lk{$a^x \equiv b$}{ModLog.h}
+\lk{$g^x \equiv h$ mod prime, smooth $p-1$}{PohligHellman.h}
+\lk{$x^k \equiv a$ mod prime}{ModKthRoot.h}
+\lk{$x^2 + d y^2 = m$}{Cornacchia.h}
+\lk{Pell equation $x^2 - D y^2 = \pm 1$}{Pell.h}
+\lk{count $ax + by = c$ in a box}{DiophantineBox.h}
 \lk{count with none of k conditions}{InclusionExclusion.h}
 \lk{Stirling, Bell, necklaces...}{CountingFormulas.txt}
 \lk{linear system mod p}{GaussMod.h}
@@ -86,6 +116,12 @@
 \lk{polynomial multiplication}{FastFourierTransform.h}
 \lk{multiplication mod 998244353}{NumberTheoreticTransform.h}
 \lk{and/or/xor convolution}{FastSubsetTransform.h}
+\lk{subset convolution}{SubsetConvolution.h}
+\lk{series inv/log/exp/sqrt/pow, division}{PolyOps.h}
+\lk{multipoint eval, interpolation}{PolyMultipoint.h}
+\lk{$f(x+c)$}{TaylorShift.h}
+\lk{$f$ at $a r^k$ (chirp z)}{ChirpZ.h}
+\lk{check $AB = C$ fast}{Freivalds.h}
 \lk{big integers}{BigInt.h}
 \lk{exact fractions}{Fraction.h}
 \lk{print/read int128}{Int128IO.h}
@@ -98,18 +134,28 @@
 \lk{$\min/\max(k x + m)$, any order}{LineContainer.h}
 \lk{$\min(k x + m)$ with segments}{LiChao.h}
 \lk{opt split point is monotone}{DivideAndConquerDP.h}
+\lk{row minima of a Monge matrix}{SMAWK.h}
+\lk{convex piecewise linear dp (slope trick)}{SlopeTrick.h}
 \lk{interval dp, Knuth}{KnuthDP.h}
 \lk{longest increasing subsequence}{LIS.h}
 \smallskip\textbf{Geometry}\par
 \lk{which function do I call?}{cheatsheet.txt}
 \lk{half-plane intersection}{HalfPlane.h}
+\lk{intersection of convex polygons}{ConvexPolygonIntersection.h}
+\lk{Voronoi cells}{Voronoi.h}
 \lk{min width / enclosing rectangle}{RotatingCalipers.h}
+\lk{min area/perimeter rectangle corners}{MinAreaRectangle.h}
 \lk{max points in a circle of radius r}{AngularSweep.h}
 \lk{convex hull}{ConvexHull.h}
+\lk{tangents from a point to a hull}{HullTangents.h}
 \lk{Minkowski sum of convex polygons}{MinkowskiSum.h}
 \lk{closest pair}{ClosestPair.h}
+\lk{do any two segments intersect?}{AnySegmentIntersection.h}
+\lk{area covered by $\ge k$ circles}{CircleUnion.h}
 \smallskip\textbf{Contest}\par
 \lk{random tests for stress.sh}{gen.cpp}
+\lk{exact cover (sudoku), DLX}{DancingLinks.h}
+\lk{offline binary search for all queries}{ParallelBinarySearch.h}
 \lk{interactive problems}{interactive.cpp}
 \endgroup
 \columnbreak

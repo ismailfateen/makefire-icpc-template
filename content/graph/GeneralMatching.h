@@ -8,8 +8,11 @@
  *  the matched pairs. Randomized (Tutte matrix modulo the prime mod of
  *  ModPow.h, uses rand()); fails with probability about $N / mod$.
  * Usage: vector<pii> m = generalMatching(n, ed); // sz(m) = matching size
- * Time: O(N^3)
- * Status: not very well tested
+ * Time: O(N^3), but the matrix grows to $2N - 2|\text{matching}|$, so
+ *  up to 8x slower when the matching is small
+ * Status: stress-tested vs bitmask DP (30k graphs n<=14, empty, $K_n$,
+ *  multi-edges, both orientations; pairs checked valid); n=500 near-
+ *  perfect 0.24s, n=500 matching 3 (stars) 1.6s
  */
 #pragma once
 

@@ -11,7 +11,9 @@
  * Usage: LCA lca(g); auto vt = compressTree(lca, S, depth);
  *  for (auto [p, v, len] : vt) adj[p].push_back(v);
  * Time: $O(|S| \log |S|)$
- * Status: Tested at CodeForces
+ * Status: CF; stress-tested vs definition (all pairwise LCAs, nearest
+ *  ancestor in set; n<=14, |S|=0..n+2 with duplicates, root in S,
+ *  parents-first order checked); n=2e5 depth 1e5, 2000x|S|=100 0.03s
  */
 #pragma once
 

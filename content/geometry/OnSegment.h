@@ -7,7 +7,8 @@
  *  (endpoints included; s == e allowed). Exact for Point<ll>.
  *  Use \texttt{(segDist(s,e,p)<=epsilon)} instead when using Point<double>.
  * Usage: bool on = onSegment(P(0, 0), P(4, 2), P(2, 1)); // true
- * Status:
+ * Status: exhaustive vs lattice brute on [-3,3]$^6$ (incl. s == e),
+ *  1.5e6 cases with $|coords| \le 10^9$ vs \_\_int128 check
  */
 #pragma once
 

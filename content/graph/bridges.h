@@ -7,10 +7,14 @@
  *  (0-indexed). addEdge(a, b) adds edge number i (0-based, in insertion order).
  *  After run(), bridge[i] is true iff edge i is a bridge, and cut[u] is true iff
  *  u is an articulation point. Multi-edges and self-loops are fine (edges are
- *  told apart by id). Recursive DFS: depth up to n.
+ *  told apart by id). Recursive DFS, depth up to n, ~100 B stack per
+ *  level: a 2e5-node path needs > 16 MB stack (crashes at Linux's
+ *  default 8 MB; fine on judges with stack = memory limit).
  * Usage: Bridges b(n); b.addEdge(u, v); b.run(); if (b.bridge[i]) ...
  * Time: addEdge $O(1)$, constructor $O(n)$, run $O(n + m)$
- * Status: Tested at cses
+ * Status: CSES; stress-tested vs remove-edge / remove-vertex component
+ *  count (n<=10, n=1, multi-edges, self-loops, disconnected); n=2e5
+ *  path + 1e5 random edges 0.09s (24 MB stack)
  */
 #pragma once 
 

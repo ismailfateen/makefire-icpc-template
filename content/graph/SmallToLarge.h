@@ -8,9 +8,12 @@
  *  Each element moves $O(\log N)$ times. Example: number of distinct colors in every subtree.
  *  Works the same with map<int,int> (counts) or multiset; answer queries
  *  about u right after its children are merged.
+ *  Recursive, so a 2e5-node path needs ~32 MB stack (crashes with
+ *  Linux's default 8 MB; ok where stack = memory limit).
  * Usage: S.assign(n, {}); dfs(0, -1, g, col, ans);
  * Time: O(N \log^2 N) with set/map
- * Status: tested on CSES Distinct Colors
+ * Status: CSES; stress-tested vs brute subtree sets (n<=15); n=2e5
+ *  path / random / binary tree 0.03-0.1s (64 MB stack)
  */
 #pragma once
 

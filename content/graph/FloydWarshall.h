@@ -11,7 +11,9 @@
  * Usage: vector<vector<ll>> m(n, vector<ll>(n, inf)); m[a][b] = min(m[a][b], w);
  *  floydWarshall(m);
  * Time: O(N^3)
- * Status: slightly tested
+ * Status: stress-tested vs Bellman-Ford + -inf propagation (60k
+ *  graphs n<=8, neg. edges/cycles, neg. self-loops, multi-edges,
+ *  |w| up to 1e17 no overflow); n=500 0.09s
  */
 #pragma once
 

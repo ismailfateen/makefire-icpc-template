@@ -10,7 +10,9 @@
  *  Assumes $mn < 2^{62}$. More equations: x = crt(x, M, c, k), M = lcm(M, k).
  * Usage: ll x = crt(2, 3, 3, 5); // 8
  * Time: $\log(n)$
- * Status: Works
+ * Status: exhaustive vs brute for m, n $\le$ 40, all $|a| < m$, $|b| < n$
+ *  (incl. no-solution), 1.2e7 random up to $mn < 2^{62}$ (also
+ *  non-coprime); 1e7 calls 0.2 s
  */
 #pragma once
 

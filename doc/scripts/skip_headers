@@ -7,3 +7,9 @@ ModSqrt.h
 Hashing-codeforces.h
 NumberTheoreticTransform.h
 MoQueries.h
+PolyOps.h
+PolyMultipoint.h
+TaylorShift.h
+ChirpZ.h
+MinCostCirculation.h
+MoUpdates.h

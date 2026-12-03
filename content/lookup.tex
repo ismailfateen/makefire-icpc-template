@@ -1,63 +1,115 @@
 \noindent{\large\bfseries Lookup: what do I use?}\par\medskip
 \begingroup\footnotesize\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
 \newcommand{\lk}[2]{#1 \dotfill{} \texttt{#2} \pageref{kactl:#2}\par}
+\smallskip\textbf{Start here}\par
+\lk{statement / limits $\to$ technique}{patterns.txt}
+\lk{WA / TLE / RE checklist, C++ traps}{troubleshoot.txt}
+\lk{brute-force stress loop}{stress.sh}
+\lk{random tests for stress.sh}{gen.cpp}
+\lk{interactive problems}{interactive.cpp}
+\lk{fast input reading}{FastInput.h}
+\lk{flow / matching models, graph facts}{Modelling.txt}
+\lk{number theory facts, identities}{NTFacts.txt}
+\lk{expectation, scheduling, L1 trick, solids}{ProblemFacts.txt}
+\lk{Stirling, Bell, Catalan, Burnside...}{CountingFormulas.txt}
+\lk{geometry: which function do I call?}{cheatsheet.txt}
 \smallskip\textbf{Ranges / arrays}\par
 \lk{range add/set + sum/min/max}{LazySeg.h}
+\lk{lazy seg tree, pointer version}{LazySegmentTree.h}
+\lk{range add + range sum (Fenwick)}{RangeFenwick.h}
 \lk{range chmin/chmax/add + sum}{SegTreeBeats.h}
 \lk{point update, range query (any op)}{SegmentTree.h}
+\lk{max subarray sum with updates}{MaxSubarraySeg.h}
 \lk{prefix sums with updates, k-th by sum}{FenwickTree.h}
 \lk{first index $\ge l$ with $a_i \ge x$}{SegTreeWalk.h}
 \lk{static range min, $O(1)$}{RMQ.h}
-\lk{static range query, any assoc. op, $O(1)$}{DisjointSparseTable.h}
+\lk{static range, any assoc. op, $O(1)$}{DisjointSparseTable.h}
 \lk{count $\le x$ in $a[l..r]$ (static)}{MergeSortTree.h}
 \lk{k-th smallest / count $< x$, ll values}{WaveletMatrix.h}
+\lk{same, wavelet tree version}{WaveletTree.h}
 \lk{k-th smallest in subarray, versions}{PersistentSegTree.h}
+\lk{distinct values in $a[l..r]$, offline}{DistinctQueries.h}
 \lk{huge coordinates, no compression}{DynamicSegTree.h}
+\lk{merge segment trees (subtree values)}{SegTreeMerge.h}
 \lk{insert/erase/reverse/move ranges}{Treap.h}
 \lk{Cartesian tree (min at root)}{CartesianTree.h}
 \lk{order statistics on a set}{OrderStatisticTree.h}
+\lk{fast hash map, unordered\_map}{HashMap.h}
+\lk{mergeable heaps}{LeftistHeap.h}
 \lk{sliding window min/max}{MonotonicQueue.h}
+\lk{nearest smaller left/right, histogram}{MonotonicStack.h}
+\lk{sliding median, cost to equalize}{SlidingMedian.h}
 \lk{offline range queries, add/remove}{MoQueries.h}
+\lk{Mo on tree paths}{MoQueries.h}
+\lk{Mo with point updates}{MoUpdates.h}
 \lk{block decomposition template}{SqrtDecomp.h}
 \lk{2D prefix sums}{SubMatrix.h}
 \lk{2D point updates/queries}{FenwickTree2d.h}
 \lk{coordinate compression}{CoordCompress.h}
 \lk{max xor with a stored number}{XorTrie.h}
+\lk{3D dominance counting offline (CDQ)}{CDQ.h}
+\lk{set of disjoint intervals (paint)}{IntervalContainer.h}
+\lk{min intervals to cover a segment}{IntervalCover.h}
+\lk{runs of equal values of $f$}{ConstantIntervals.h}
 \smallskip\textbf{DSU}\par
 \lk{union-find}{UnionFind.h}
 \lk{undo unions (offline / D\&C)}{UnionFindRollback.h}
-\lk{add/remove edges + connectivity, offline}{DynamicConnectivity.h}
-\lk{$val_b - val_a = w$, parity, contradictions}{WeightedDSU.h}
-\smallskip\textbf{Graphs}\par
-\lk{shortest path, weights $\ge 0$ / 0-1}{Dijkstra.h}
-\lk{negative weights / all pairs}{BellmanFord.h}
+\lk{edge add/remove + connectivity}{DynamicConnectivity.h}
+\lk{$val_b - val_a = w$, parity}{WeightedDSU.h}
+\smallskip\textbf{Graphs: paths}\par
+\lk{shortest path, weights $\ge 0$ / 0-1 BFS}{Dijkstra.h}
+\lk{negative weights, single source}{BellmanFord.h}
+\lk{all pairs, $n \le 500$}{FloydWarshall.h}
 \lk{all pairs, negative weights, sparse}{Johnson.h}
+\lk{find a negative cycle}{NegativeCycle.h}
+\lk{k shortest walks, small k}{KShortestWalks.h}
 \lk{k shortest s-t walks, big k}{Eppstein.h}
 \lk{minimum mean cycle}{MinMeanCycle.h}
+\lk{Steiner tree, $k \le 10$ terminals}{SteinerTree.h}
+\smallskip\textbf{Graphs: structure}\par
 \lk{topological order}{TopoSort.h}
 \lk{find any cycle}{FindCycle.h}
 \lk{$i \to f(i)$ cycles, k-th successor}{FunctionalGraph.h}
+\lk{game on a graph, win/lose/draw}{GraphGame.h}
 \lk{2-coloring / odd cycle}{Bipartite.h}
+\lk{count / list triangles}{Triangles.h}
 \lk{SCC, condensation}{SCC.h}
 \lk{2-SAT}{2sat.h}
 \lk{bridges, articulation points}{bridges.h}
-\lk{biconnected comps, block-cut tree}{BlockCutTree.h}
+\lk{biconnected components}{BiconnectedComponents.h}
+\lk{block-cut tree}{BlockCutTree.h}
 \lk{must-pass vertices (dominator tree)}{DominatorTree.h}
 \lk{Euler path/circuit}{EulerWalk.h}
 \lk{Euler circuit in a mixed graph}{MixedEuler.h}
 \lk{walk using every edge (postman)}{ChinesePostman.h}
+\lk{edge coloring, $\Delta + 1$ colors}{EdgeColoring.h}
 \lk{chromatic number, $n \le 23$}{ChromaticNumber.h}
 \lk{chordal graph, elimination order}{Chordal.h}
+\lk{all maximal cliques}{MaximalCliques.h}
+\lk{maximum clique}{MaximumClique.h}
+\lk{maximum independent set}{MaximumIndependentSet.h}
 \lk{MST, minimax path}{Kruskal.h}
+\lk{MST of a dense / complete graph}{DensePrim.h}
+\lk{reachable via edges $\le x$ (Kruskal tree)}{KruskalTree.h}
+\lk{max edge on tree path, 2nd best MST}{PathMax.h}
+\lk{directed MST (arborescence)}{DirectedMST.h}
+\smallskip\textbf{Graphs: flow / matching}\par
 \lk{max flow / min cut}{Dinic.h}
+\lk{max flow, other: push-relabel}{PushRelabel.h}
+\lk{max flow, simple: Edmonds-Karp}{EdmondsKarp.h}
+\lk{recover the min cut side}{MinCut.h}
+\lk{global min cut (Stoer-Wagner)}{GlobalMinCut.h}
+\lk{all-pairs min cut (Gomory-Hu)}{GomoryHu.h}
 \lk{min cost flow}{MinCostMaxFlow.h}
 \lk{flow with lower bounds}{FlowDemands.h}
 \lk{min cost circulation, negative costs}{MinCostCirculation.h}
-\lk{bipartite matching}{HopcroftKarp.h}
-\lk{assignment problem (weighted)}{WeightedMatching.h}
+\lk{bipartite matching, fast}{HopcroftKarp.h}
+\lk{bipartite matching, short (Kuhn)}{DFSMatching.h}
+\lk{bip. vertex cover / indep. set}{MinimumVertexCover.h}
+\lk{assignment problem (Hungarian)}{WeightedMatching.h}
 \lk{matching in general graph}{GeneralMatching.h}
 \lk{stable marriage}{StableMarriage.h}
-\lk{matroid intersection (colorful MST)}{MatroidIntersection.h}
+\lk{matroid intersection}{MatroidIntersection.h}
 \smallskip\textbf{Trees}\par
 \lk{LCA, distances}{LCA.h}
 \lk{k-th ancestor}{BinaryLifting.h}
@@ -70,10 +122,12 @@
 \lk{tree isomorphism}{TreeHash.h}
 \lk{virtual tree on a subset}{CompressTree.h}
 \lk{link/cut + path add/sum/max, LCA}{LinkCutPath.h}
+\lk{link/cut, connectivity only}{LinkCutTree.h}
 \lk{link/cut + subtree sums}{EulerTourTree.h}
 \lk{Pr\"ufer code, labeled trees}{Prufer.h}
 \smallskip\textbf{Strings}\par
-\lk{pattern matching}{KMP.h}
+\lk{pattern matching, prefix function}{KMP.h}
+\lk{Z-function}{Zfunc.h}
 \lk{DP over texts avoiding a pattern}{KMPAutomaton.h}
 \lk{pattern matching with wildcards}{WildcardMatching.h}
 \lk{many patterns at once}{AhoCorasick.h}
@@ -84,36 +138,71 @@
 \lk{distinct palindromes, counts}{PalindromicTree.h}
 \lk{sorted suffixes, LCP}{SuffixArray.h}
 \lk{suffix array in $O(n)$ (SA-IS)}{SuffixArrayLinear.h}
+\lk{suffix tree}{SuffixTree.h}
 \lk{all runs / tandem repeats}{Runs.h}
 \lk{distinct substrings, occurrences}{SuffixAutomaton.h}
 \lk{lexicographically min rotation}{MinRotation.h}
 \lk{Lyndon factorization}{Lyndon.h}
 \lk{longest common subsequence}{LCS.h}
-\smallskip\textbf{Math}\par
+\lk{evaluate arithmetic expression}{ExpressionParser.h}
+\smallskip\textbf{Math: modular / number theory}\par
 \lk{nCr mod p, factorials}{Combinatorics.h}
 \lk{nCr with huge n / prime power mod}{Lucas.h}
-\lk{primes, spf, phi, mobius up to $10^7$}{LinearSieve.h}
-\lk{primes in $[L, R]$, $R \le 10^{14}$}{SegmentedSieve.h}
-\lk{primality / factor up to $10^{18}$}{MillerRabin.h}
-\lk{count primes $\le 10^{11}$}{PrimeCounting.h}
-\lk{primitive root mod p}{PrimitiveRoot.h}
+\lk{modint struct}{ModularArithmetic.h}
+\lk{fast modular power}{ModPow.h}
+\lk{inverses of $1..n$ mod p}{ModInverse.h}
+\lk{$a \cdot b \bmod m$ for 64-bit m}{ModMulLL.h}
 \lk{ax+by=g, inverse}{euclid.h}
 \lk{chinese remainder}{CRT.h}
-\lk{$a^x \equiv b$}{ModLog.h}
-\lk{$g^x \equiv h$ mod prime, smooth $p-1$}{PohligHellman.h}
+\lk{$a^x \equiv b$ (discrete log)}{ModLog.h}
+\lk{$x^2 \equiv a$ mod p}{ModSqrt.h}
 \lk{$x^k \equiv a$ mod prime}{ModKthRoot.h}
+\lk{$g^x \equiv h$ mod prime, smooth $p-1$}{PohligHellman.h}
+\lk{$a^{b^{c\dots}} \bmod m$, generalized Euler}{PowerTower.h}
+\lk{$\varphi$ sieve, Euler's theorem}{phiFunction.h}
+\lk{primes, spf, phi, mobius up to $10^7$}{LinearSieve.h}
+\lk{fast sieve up to $10^9$}{FastEratosthenes.h}
+\lk{primes in $[L, R]$, big R}{SegmentedSieve.h}
+\lk{primality up to $10^{18}$}{MillerRabin.h}
+\lk{factorize up to $10^{18}$ (Pollard rho)}{Factor.h}
+\lk{count primes up to $10^{11}$}{PrimeCounting.h}
+\lk{sum of phi / mobius up to $10^{10}$}{DirichletSum.h}
+\lk{iterate blocks of $\lfloor n/i \rfloor$}{FloorBlocks.h}
+\lk{$\sum \lfloor (ai+b)/m \rfloor$ (floor sum)}{ModSum.h}
+\lk{primitive root mod p}{PrimitiveRoot.h}
 \lk{$x^2 + d y^2 = m$}{Cornacchia.h}
 \lk{Pell equation $x^2 - D y^2 = \pm 1$}{Pell.h}
 \lk{count $ax + by = c$ in a box}{DiophantineBox.h}
+\lk{Fibonacci mod m, $n \le 10^{18}$}{Fibonacci.h}
+\lk{continued fractions, best approx.}{ContinuedFractions.h}
+\lk{Stern-Brocot binary search}{FracBinarySearch.h}
+\lk{big integers}{BigInt.h}
+\lk{exact fractions}{Fraction.h}
+\lk{print/read int128}{Int128IO.h}
+\smallskip\textbf{Math: combinatorics}\par
 \lk{count with none of k conditions}{InclusionExclusion.h}
-\lk{Stirling, Bell, necklaces...}{CountingFormulas.txt}
+\lk{multinomial coefficient}{multinomial.h}
+\lk{permutation $\leftrightarrow$ int (not lexicographic)}{IntPerm.h}
+\lk{lexicographic rank / k-th permutation}{PermRank.h}
+\lk{de Bruijn sequence}{DeBruijn.h}
+\lk{Josephus problem}{Josephus.h}
+\smallskip\textbf{Math: algebra / polynomials}\par
 \lk{linear system mod p}{GaussMod.h}
 \lk{linear system over doubles}{SolveLinear.h}
+\lk{linear system, xor (GF(2))}{SolveLinearBinary.h}
+\lk{determinant (doubles)}{Determinant.h}
+\lk{determinant mod m / integers}{IntDeterminant.h}
+\lk{matrix inverse}{MatrixInverse.h}
+\lk{tridiagonal system}{Tridiagonal.h}
 \lk{xor basis, max subset xor}{XorBasis.h}
-\lk{matrix power (linear recurrence)}{Matrix.h}
+\lk{matrix power (with mod)}{Matrix.h}
+\lk{k-th term of linear recurrence}{LinearRecurrence.h}
 \lk{guess / jump a linear recurrence}{BerlekampMassey.h}
 \lk{$f(x)$ from $f(0..n-1)$, $\sum i^k$}{LagrangeEval.h}
+\lk{interpolate polynomial (doubles)}{PolyInterpolate.h}
+\lk{polynomial roots (doubles)}{PolyRoots.h}
 \lk{polynomial multiplication}{FastFourierTransform.h}
+\lk{multiplication, any mod}{FastFourierTransformMod.h}
 \lk{multiplication mod 998244353}{NumberTheoreticTransform.h}
 \lk{and/or/xor convolution}{FastSubsetTransform.h}
 \lk{subset convolution}{SubsetConvolution.h}
@@ -122,40 +211,88 @@
 \lk{$f(x+c)$}{TaylorShift.h}
 \lk{$f$ at $a r^k$ (chirp z)}{ChirpZ.h}
 \lk{check $AB = C$ fast}{Freivalds.h}
-\lk{big integers}{BigInt.h}
-\lk{exact fractions}{Fraction.h}
-\lk{print/read int128}{Int128IO.h}
+\lk{linear programming (simplex)}{Simplex.h}
+\smallskip\textbf{Optimization / numeric}\par
+\lk{ternary search on integers}{TernarySearch.h}
+\lk{ternary search on reals}{GoldenSectionSearch.h}
+\lk{local search / heuristic}{HillClimbing.h}
+\lk{integration (Simpson)}{Integrate.h}
+\lk{adaptive integration}{IntegrateAdaptive.h}
+\lk{offline binary search for all queries}{ParallelBinarySearch.h}
 \smallskip\textbf{DP}\par
 \lk{count numbers in [L,R] by digits}{DigitDP.h}
 \lk{sum over subsets/supersets}{SOSDP.h}
 \lk{TSP / Hamiltonian path, $n \le 20$}{BitmaskDP.h}
 \lk{knapsack variants, subset sum}{Knapsack.h}
+\lk{subset sum, bounded weights, fast}{FastKnapsack.h}
+\lk{domino tilings, broken profile}{BrokenProfile.h}
 \lk{$\min(k x + m)$, sorted slopes}{MonotoneCHT.h}
 \lk{$\min/\max(k x + m)$, any order}{LineContainer.h}
 \lk{$\min(k x + m)$ with segments}{LiChao.h}
 \lk{opt split point is monotone}{DivideAndConquerDP.h}
 \lk{row minima of a Monge matrix}{SMAWK.h}
+\lk{exactly k items, convex (Aliens/WQS)}{AliensTrick.h}
 \lk{convex piecewise linear dp (slope trick)}{SlopeTrick.h}
 \lk{interval dp, Knuth}{KnuthDP.h}
 \lk{longest increasing subsequence}{LIS.h}
-\smallskip\textbf{Geometry}\par
-\lk{which function do I call?}{cheatsheet.txt}
+\smallskip\textbf{Geometry: basics}\par
+\lk{point / vector struct}{Point.h}
+\lk{orientation, side of line}{sideOf.h}
+\lk{point on segment}{OnSegment.h}
+\lk{segment intersection}{SegmentIntersection.h}
+\lk{line intersection}{lineIntersection.h}
+\lk{point-line distance}{lineDistance.h}
+\lk{point-segment distance}{SegmentDistance.h}
+\lk{segment-segment distance}{SegSegDistance.h}
+\lk{projection / reflection}{LineProjectionReflection.h}
+\lk{map segment to segment}{linearTransformation.h}
+\lk{sort by angle}{Angle.h}
+\lk{triangle centers, point in triangle}{TriangleCenters.h}
+\smallskip\textbf{Geometry: circles}\par
+\lk{circle-circle intersection points}{CircleIntersection.h}
+\lk{circle-line intersection}{CircleLine.h}
+\lk{tangent lines}{CircleTangents.h}
+\lk{two circles: lens area, segments}{CircleLens.h}
+\lk{circle $\cap$ polygon area}{CirclePolygonIntersection.h}
+\lk{area covered by $\ge k$ circles}{CircleUnion.h}
+\lk{circle through 3 points}{circumcircle.h}
+\lk{smallest enclosing circle}{MinimumEnclosingCircle.h}
+\lk{max points in a circle of radius r}{AngularSweep.h}
+\smallskip\textbf{Geometry: polygons}\par
+\lk{polygon area}{PolygonArea.h}
+\lk{point in polygon}{InsidePolygon.h}
+\lk{point in convex polygon, $O(\log n)$}{PointInsideHull.h}
+\lk{polygon centroid}{PolygonCenter.h}
+\lk{cut polygon by a line}{PolygonCut.h}
+\lk{union of polygons (area)}{PolygonUnion.h}
 \lk{half-plane intersection}{HalfPlane.h}
 \lk{intersection of convex polygons}{ConvexPolygonIntersection.h}
-\lk{Voronoi cells}{Voronoi.h}
-\lk{min width / enclosing rectangle}{RotatingCalipers.h}
-\lk{min area/perimeter rectangle corners}{MinAreaRectangle.h}
-\lk{max points in a circle of radius r}{AngularSweep.h}
 \lk{convex hull}{ConvexHull.h}
+\lk{farthest pair (hull diameter)}{HullDiameter.h}
+\lk{line vs convex polygon}{LineHullIntersection.h}
 \lk{tangents from a point to a hull}{HullTangents.h}
 \lk{Minkowski sum of convex polygons}{MinkowskiSum.h}
+\lk{min width / enclosing rectangle}{RotatingCalipers.h}
+\lk{min area/perimeter rectangle corners}{MinAreaRectangle.h}
+\lk{union of rectangles: area, perimeter}{RectangleUnion.h}
+\smallskip\textbf{Geometry: point sets, 3D}\par
 \lk{closest pair}{ClosestPair.h}
 \lk{do any two segments intersect?}{AnySegmentIntersection.h}
-\lk{area covered by $\ge k$ circles}{CircleUnion.h}
-\smallskip\textbf{Contest}\par
-\lk{random tests for stress.sh}{gen.cpp}
+\lk{count horizontal/vertical crossings}{HVIntersections.h}
+\lk{Manhattan MST}{ManhattanMST.h}
+\lk{nearest neighbour (kd-tree)}{kdTree.h}
+\lk{Delaunay triangulation}{DelaunayTriangulation.h}
+\lk{Delaunay, $O(n \log n)$}{FastDelaunay.h}
+\lk{Voronoi cells}{Voronoi.h}
+\lk{3D point struct}{Point3D.h}
+\lk{3D planes, lines, segment distances}{Geometry3D.h}
+\lk{3D convex hull}{3dHull.h}
+\lk{polyhedron volume}{PolyhedronVolume.h}
+\lk{great-circle distance}{sphericalDistance.h}
+\smallskip\textbf{Contest / misc}\par
 \lk{exact cover (sudoku), DLX}{DancingLinks.h}
-\lk{offline binary search for all queries}{ParallelBinarySearch.h}
-\lk{interactive problems}{interactive.cpp}
+\lk{fast modulo by a constant}{FastMod.h}
+\lk{fast allocation}{BumpAllocator.h}
+\lk{vectorized code (SIMD)}{SIMD.h}
 \endgroup
 \columnbreak

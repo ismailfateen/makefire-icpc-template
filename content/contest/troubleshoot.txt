@@ -50,3 +50,31 @@ What do your teammates think about your algorithm?
 Memory limit exceeded:
 What is the max amount of memory your algorithm should need?
 Are you clearing all data structures between test cases?
+
+C++ traps (check before submitting):
+1 << 40, int * int: overflow. Use 1LL << k, ll everywhere.
+v.size() - 1 is unsigned: use sz(v). Empty -> huge loop.
+Multitest: reset globals, but only the first n entries
+  (memset of a 1e7 array per test = TLE).
+endl flushes every line (slow); '\n' unless interactive.
+sync_with_stdio(0): don't mix cin/cout with scanf/printf.
+mp[key] inserts key; use mp.count / mp.find for lookups.
+sort comparator must be strict (a < b, never <=): else RE.
+-7 % 3 == -1 in C++: use ((a % m) + m) % m. a / b rounds
+  toward 0, floor for negatives: a / b - ((a % b) && (a < 0)
+  != (b < 0)).
+pow, sqrt, log are double: no pow for ints. ll r = sqrtl(n);
+  while (r * r > n) r--; while ((r+1) * (r+1) <= n) r++;
+(ll)x truncates: use llround(x) for rounding doubles.
+Doubles: compare with eps; sqrt(max(0.0, x)); acos(clamp).
+Print doubles with cout << fixed << setprecision(10).
+Products up to 1e36: __int128 (no cin/cout: Int128IO).
+Recursion depth ~1e6 (path graph) can blow the stack:
+  iterative DFS / BFS order, or test with ulimit -s.
+memset only works for 0, -1, 0x3f (= 1061109567, ~INF).
+INF + INF overflows: use INF = 1e18 with ll, check < INF.
+unordered_map: slow / hackable, use HashMap or sort + vector.
+Uninitialized locals, int instead of ll in a lambda or
+  function argument, min(ll, int) not compiling: cast.
+Read the output format: YES/Yes, spaces, newline at end,
+  -0.000 for negative zero (add 0.0 / fix sign).

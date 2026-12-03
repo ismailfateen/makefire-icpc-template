@@ -1,0 +1,138 @@
+PROBLEM PATTERNS: what the statement says -> what to use
+(names = files in this notebook, page numbers in the Lookup)
+
+LIMITS -> TARGET COMPLEXITY (about 1e8-5e8 simple ops / sec)
+n <= 10      n!, all permutations
+n <= 20      2^n * n: bitmask dp, subsets; n <= 40: meet in
+             the middle (split, sort one half, two pointers)
+n <= 500     n^3: Floyd, interval dp, Hungarian, Gauss
+n <= 5000    n^2: dp over pairs, DensePrim, all pairs BFS
+n <= 2e5     n log n, n log^2 n, n sqrt n (Mo, sqrt decomp)
+n <= 1e6-1e7 O(n) or n log n with tiny constant, sieve
+n <= 1e12    sqrt n: divisors, trial factor, FloorBlocks
+n <= 1e18    log n: binary search, fast pow, Matrix power,
+             digit dp, math formula, MillerRabin/Factor
+q queries, no updates: offline (sort queries), prefix sums
+answer is monotone in x: binary search on the answer
+
+RANGES / ARRAYS
+sum/min/max + point update ........ SegmentTree, FenwickTree
+range add/assign + range query .... LazySeg (RangeFenwick
+                                    if only add + sum)
+static min / any assoc op O(1) .... RMQ / DisjointSparseTable
+k-th smallest / count < x in l..r . WaveletMatrix,
+                                    PersistentSegTree
+distinct values in l..r ........... DistinctQueries (offline),
+                                    MoUpdates if a[] changes
+add/remove one element is easy .... MoQueries (also on trees)
+first index with a[i] >= x ........ SegTreeWalk
+nearest smaller, max rectangle .... MonotonicStack
+sliding window min/max / median ... MonotonicQueue/SlidingMedian
+max subarray sum with updates ..... MaxSubarraySeg
+range chmin/chmax + sum ........... SegTreeBeats
+painting intervals, set of runs ... IntervalContainer
+each query answer monotone in t ... ParallelBinarySearch
+pairs with a_j<=a_i, b_j<=b_i ..... sort by a + Fenwick on b
+...and also c_j <= c_i ............ CDQ (offline 3D)
+count inversions .................. Fenwick on values
+huge coords, online ............... DynamicSegTree or compress
+xor of subarray max / pairs ....... prefix xor + XorTrie
+
+GRAPHS
+weights 0/1 | >= 0 | negative ..... bfs01 | Dijkstra |
+                                    BellmanFord (Johnson)
+extra state (k uses, parity, time)  Dijkstra on (v, state)
+x_j - x_i <= w constraints ........ edge i->j weight w,
+                                    BellmanFord from virtual 0
+minimize the max edge on a path ... Kruskal order / KruskalTree
+reach using edges <= x, per query . KruskalTree (leaf range)
+max edge on tree path, 2nd MST .... PathMax
+order with dependencies ........... TopoSort (lex smallest:
+                                    priority queue)
+each node has one next ............ FunctionalGraph
+pick true/false, pair constraints . 2sat
+mutually reachable groups ......... SCC (then DAG dp)
+edge/vertex whose removal splits .. bridges, BlockCutTree
+vertex on every s-t path .......... DominatorTree
+relative values, parity, a-b=w .... WeightedDSU
+edges deleted over time ........... reverse time + UnionFind,
+                                    DynamicConnectivity
+max flow, min cut, matching models  Dinic + Modelling.txt
+cost per unit of flow ............. MinCostMaxFlow
+bipartite matching | general ...... HopcroftKarp | GeneralMatching
+assignment n x n min cost ......... WeightedMatching (Hungarian)
+cover/independent set bipartite ... MinimumVertexCover (Konig)
+connect k <= 10 special nodes ..... SteinerTree
+game, moves may cycle ............. GraphGame (win/lose/draw)
+game, acyclic, sum of games ....... Grundy (Combinatorial ch.)
+count triangles / 3-cycles ........ Triangles
+walk using every edge ............. EulerWalk / ChinesePostman
+
+TREES
+path query + update ............... HLD (LinkCutPath if links
+                                    change)
+subtree query + update ............ TreeFlatten (Euler tour)
+count paths of length k / with prop CentroidDecomp
+merge child info (sets, counts) ... SmallToLarge, SegTreeMerge
+answer for every root ............. Rerooting
+only k marked nodes matter ........ CompressTree (virtual tree)
+k-th ancestor, jumps .............. BinaryLifting; dist: LCA
+tree dp with sizes (knapsack) ..... merge bounded by sizes is
+                                    O(n^2) total (ProblemFacts)
+
+DP SPEEDUPS
+dp[i] = min_j dp[j] + a_j * x_i ... LineContainer (any order),
+                                    MonotoneCHT, LiChao
+dp[k][i]=min_j dp[k-1][j]+c(j,i) .. DivideAndConquerDP (c Monge)
+dp over intervals, opt monotone ... KnuthDP
+exactly k parts, convex in k ...... AliensTrick (drops the k)
+|x - a| costs, make sorted ........ SlopeTrick
+digits of numbers in [L, R] ....... DigitDP
+f over subsets / supersets ........ SOSDP; n <= 20: BitmaskDP
+tilings of a narrow grid .......... BrokenProfile
+knapsack, bounded, subset sum ..... Knapsack, bitset shifts
+longest increasing subsequence .... LIS
+
+STRINGS
+find pattern | many patterns ...... KMP, Zfunc | AhoCorasick
+equal substrings, LCP by binsearch  Hashing (two mods)
+palindromes ....................... Manacher, PalindromicTree
+distinct / k-th substring, counts . SuffixAutomaton, SuffixArray
+period, is it a power ............. n - pi[n-1] (ProblemFacts)
+smallest rotation ................. MinRotation
+evaluate an expression ............ ExpressionParser
+
+MATH
+nCr mod p | n huge, p small ....... Combinatorics | Lucas
+count with none of k conditions ... InclusionExclusion, mobius
+sum of f(floor(n/i)) .............. FloorBlocks
+sum phi / mu up to 1e10 ........... DirichletSum
+n-th term of a linear recurrence .. LinearRecurrence,
+                                    Matrix (mod)
+guess the recurrence .............. BerlekampMassey
+a^(b^(c...)) mod m ................ PowerTower
+products of polynomials, sums ..... NumberTheoreticTransform
+equations mod p | xor ............. GaussMod | XorBasis
+expected value with cycles ........ SolveLinear on states
+x = a mod m, ax + by = c .......... CRT, euclid, DiophantineBox
+primes <= 1e7 | factor 1e18 ....... LinearSieve | Factor
+who survives in a circle .......... Josephus
+index of a permutation ............ PermRank
+
+GEOMETRY (cheatsheet.txt first: which function to call)
+area of union of rectangles ....... RectangleUnion
+crossings of h/v segments ......... HVIntersections
+two circles overlap area .......... CircleLens
+triangle centers, point in tri .... TriangleCenters
+3D planes, lines, segments ........ Geometry3D
+segment-segment distance .......... SegSegDistance
+MST on points | Manhattan ......... DensePrim | ManhattanMST
+max points in a radius-r circle ... AngularSweep
+L1 distance ....................... u = x+y, v = x-y (Chebyshev)
+integer points, area .............. Pick (cheatsheet.txt)
+
+SEARCH / OTHER
+unimodal function ................. TernarySearch,
+                                    GoldenSectionSearch
+exact cover, sudoku ............... DancingLinks
+heuristic / optimization .......... HillClimbing

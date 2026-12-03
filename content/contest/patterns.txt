@@ -32,18 +32,23 @@ range add/assign + query ..... LazySeg; only add + sum:
                                RangeFenwick
 static min / any assoc op .... RMQ, DisjointSparseTable
                                (O(1) query)
+static 2D range min .......... SparseTable2D
 k-th, count < x in a[l..r] ... WaveletMatrix,
                                PersistentSegTree
 distinct values in a[l..r] ... DistinctQueries (offline);
                                a[] changes: MoUpdates
 add/remove 1 element easy .... MoQueries (also paths on
                                trees)
+Mo is slow ................... HilbertOrder query order
 first index with a[i] >= x ... SegTreeWalk
 nearest smaller, histogram ... MonotonicStack
+biggest all-1 rectangle ...... MaxRectangle (also count)
 sliding window ............... MonotonicQueue (min/max),
                                SlidingMedian
 max subarray sum + updates ... MaxSubarraySeg
 range chmin/chmax + sum ...... SegTreeBeats
+range x -> ax+b mod p ........ LazyAffine
+range add a, a+d, a+2d ....... RangeAP
 paint intervals, runs ........ IntervalContainer
 answers monotone in time ..... ParallelBinarySearch
 a_j <= a_i and b_j <= b_i .... sort by a + Fenwick over b
@@ -77,6 +82,9 @@ on every s-t path ............ DominatorTree
 a - b = w, parity, liars ..... WeightedDSU
 edges deleted over time ...... reverse time + UnionFind,
                                or DynamicConnectivity
+remove oldest added edge ..... QueueUndo +
+                               UnionFindRollback
+query any old DSU version .... PersistentDSU
 max flow, min cut, models .... Dinic + Modelling.txt
 cost per unit of flow ........ MinCostMaxFlow
 matching: bipartite | any .... HopcroftKarp |
@@ -90,6 +98,17 @@ game, moves may cycle ........ GraphGame (win / lose /
 game, acyclic, many piles .... Grundy numbers
                                (Combinatorial ch.)
 triangles / 3-cycles ......... Triangles
+4-cycles ..................... FourCycles
+shortest cycle ............... Girth (BFS from all),
+                               minCycle
+exactly k edges, k <= 1e18 ... MinPlusMatrix power
+a reaches b? many queries .... DAGReach (bitsets)
+MST, implicit / xor edges .... Boruvka, XorMST
+orient so all reach all ...... StrongOrientation
+realize a degree sequence .... HavelHakimi
+faces of a planar drawing .... PlanarFaces
+bipartite edge coloring ...... BipartiteEdgeColoring
+                               (Delta colors)
 walk using every edge ........ EulerWalk, ChinesePostman
 
 TREES
@@ -103,9 +122,9 @@ answer for every root ........ Rerooting
 only k marked nodes matter ... CompressTree (virtual
                                tree)
 k-th ancestor | distance ..... BinaryLifting | LCA
-knapsack on a tree ........... merge capped by subtree
-                               sizes: O(n^2) total
-                               (ProblemFacts)
+k-th node on path u-v ........ KthOnPath
+knapsack on a tree ........... TreeKnapsack (merge capped
+                               by subtree sizes, O(nK))
 
 DP SPEEDUPS
 min_j dp[j] + a_j x_i ........ LineContainer (any order),
@@ -121,6 +140,8 @@ tilings of a narrow grid ..... BrokenProfile
 knapsack, subset sum ......... Knapsack, FastKnapsack,
                                bitset shifts
 longest increasing subseq. ... LIS
+min-plus conv, convex ........ MinPlusConvex
+f_i needs conv of f_<i ....... OnlineConvolution
 
 STRINGS
 find pattern | many .......... KMP, Zfunc | AhoCorasick
@@ -131,6 +152,8 @@ distinct / k-th substring .... SuffixAutomaton,
                                SuffixArray
 period, is it a power ........ n - pi[n-1] (ProblemFacts)
 smallest rotation ............ MinRotation
+k-th substring (I / II) ...... SubstringOrder
+t in s[l..r], with updates ... BitsetMatch
 evaluate an expression ....... ExpressionParser
 
 MATH
@@ -153,6 +176,11 @@ primes <= 1e7 | factor ....... LinearSieve | Factor
                                (Pollard)
 survivor in a circle ......... Josephus
 index of a permutation ....... PermRank
+Stirling, Bell, partitions ... CombTables
+k-th bracket sequence ........ BracketSeq
+grid paths, k blocked ........ GridPaths (O(k^2))
+order of a mod m ............. MultOrder
+char. polynomial ............. CharPoly
 
 GEOMETRY (cheatsheet.txt: which function)
 union of rectangles .......... RectangleUnion (area,
@@ -166,6 +194,8 @@ segment-segment dist ......... SegSegDistance
 MST on points ................ DensePrim | ManhattanMST
                                (L1)
 most points in circle r ...... AngularSweep
+online hull, inside test ..... DynamicHull
+triangulate a polygon ........ PolygonTriangulation
 L1 distance .................. rotate: u = x+y, v = x-y,
                                then L-inf
 lattice points, area ......... Pick (cheatsheet.txt)
@@ -175,3 +205,5 @@ unimodal function ............ TernarySearch,
                                GoldenSectionSearch
 exact cover, sudoku .......... DancingLinks
 no idea, optimize score ...... HillClimbing
+heuristic, TL-based .......... SimulatedAnnealing
+dates, weekdays .............. Dates

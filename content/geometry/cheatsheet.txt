@@ -35,4 +35,6 @@ sort by angle ....................... Angle struct (Angle.h)
 Pick: A = I + B/2 - 1, B = sum gcd(|dx|,|dy|) over edges
 Lattice points on segment (incl. ends) = gcd(|dx|,|dy|) + 1
 Use ll + cross products whenever possible. Doubles: compare with eps 1e-9.
+segInter on Point<double>: nearly collinear segments can give a
+false hit (signs are rounding noise). Integer input -> Point<ll>.
 cross(a,b) = |a||b| sin, dot(a,b) = |a||b| cos. Area triangle = |cross|/2.

@@ -105,10 +105,10 @@
 
 	Nim: xor of the piles. Mis\`ere Nim (last move loses): same, unless every pile is $\le 1$, then the first player wins iff the number of piles is even.
 
-	Staircase Nim (move coins from step $i$ to $i-1$): xor of the piles on odd steps. Subtraction games: brute force $g$ for small $n$ and look for a period. Grundy's game (split a pile into two unequal piles): brute force $g$ up to $n = 1222$ (the last losing position); every $n > 1222$ has $g(n) 
-eq 0$.
+	Staircase Nim (move coins from step $i$ to $i-1$): xor of the piles on odd steps. Subtraction games: brute force $g$ for small $n$ and look for a period. Grundy's game (split a pile into two unequal piles): brute force $g$ up to $n = 1222$ (the last losing position); every $n > 1222$ has $g(n) \neq 0$.
 
 	\kactlimport{DeBruijn.h}
+	\kactlimport{Josephus.h}
 
 \section{More counting}
 	\kactlimport{InclusionExclusion.h}

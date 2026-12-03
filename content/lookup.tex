@@ -15,8 +15,10 @@
 \lk{geometry: which function do I call?}{cheatsheet.txt}
 \smallskip\textbf{Ranges / arrays}\par
 \lk{range add/set + sum/min/max}{LazySeg.h}
+\lk{range $x \to ax+b$ mod p + sum}{LazyAffine.h}
 \lk{lazy seg tree, pointer version}{LazySegmentTree.h}
 \lk{range add + range sum (Fenwick)}{RangeFenwick.h}
+\lk{range add arithmetic progression + sum}{RangeAP.h}
 \lk{range chmin/chmax/add + sum}{SegTreeBeats.h}
 \lk{point update, range query (any op)}{SegmentTree.h}
 \lk{max subarray sum with updates}{MaxSubarraySeg.h}
@@ -68,16 +70,19 @@
 \lk{all pairs, negative weights, sparse}{Johnson.h}
 \lk{find a negative cycle}{NegativeCycle.h}
 \lk{k shortest walks, small k}{KShortestWalks.h}
+\lk{shortest walk with exactly k edges}{MinPlusMatrix.h}
 \lk{k shortest s-t walks, big k}{Eppstein.h}
 \lk{minimum mean cycle}{MinMeanCycle.h}
 \lk{Steiner tree, $k \le 10$ terminals}{SteinerTree.h}
 \smallskip\textbf{Graphs: structure}\par
 \lk{topological order}{TopoSort.h}
 \lk{find any cycle}{FindCycle.h}
+\lk{shortest cycle (girth), min weight cycle}{Girth.h}
 \lk{$i \to f(i)$ cycles, k-th successor}{FunctionalGraph.h}
 \lk{game on a graph, win/lose/draw}{GraphGame.h}
 \lk{2-coloring / odd cycle}{Bipartite.h}
 \lk{count / list triangles}{Triangles.h}
+\lk{count 4-cycles}{FourCycles.h}
 \lk{graph from a degree sequence}{HavelHakimi.h}
 \lk{faces of a planar drawing, dual graph}{PlanarFaces.h}
 \lk{SCC, condensation}{SCC.h}
@@ -92,6 +97,7 @@
 \lk{Euler circuit in a mixed graph}{MixedEuler.h}
 \lk{walk using every edge (postman)}{ChinesePostman.h}
 \lk{edge coloring, $\Delta + 1$ colors}{EdgeColoring.h}
+\lk{bipartite edge coloring, $\Delta$ colors}{BipartiteEdgeColoring.h}
 \lk{chromatic number, $n \le 23$}{ChromaticNumber.h}
 \lk{chordal graph, elimination order}{Chordal.h}
 \lk{all maximal cliques}{MaximalCliques.h}
@@ -124,6 +130,7 @@
 \smallskip\textbf{Trees}\par
 \lk{LCA, distances}{LCA.h}
 \lk{k-th ancestor}{BinaryLifting.h}
+\lk{k-th vertex on a tree path}{KthOnPath.h}
 \lk{subtree = range, subtree sums}{TreeFlatten.h}
 \lk{path/subtree queries, ordered paths}{HLD.h}
 \lk{count paths of length k / with property}{CentroidDecomp.h}
@@ -183,6 +190,7 @@
 \lk{iterate blocks of $\lfloor n/i \rfloor$}{FloorBlocks.h}
 \lk{$\sum \lfloor (ai+b)/m \rfloor$ (floor sum)}{ModSum.h}
 \lk{primitive root mod p}{PrimitiveRoot.h}
+\lk{multiplicative order, Carmichael $\lambda$}{MultOrder.h}
 \lk{$x^2 + d y^2 = m$}{Cornacchia.h}
 \lk{Pell equation $x^2 - D y^2 = \pm 1$}{Pell.h}
 \lk{count $ax + by = c$ in a box}{DiophantineBox.h}
@@ -197,6 +205,7 @@
 \lk{multinomial coefficient}{multinomial.h}
 \lk{Stirling, Bell, partitions, Catalan tables}{CombTables.h}
 \lk{bracket sequences: count, rank, k-th}{BracketSeq.h}
+\lk{grid paths avoiding blocked cells}{GridPaths.h}
 \lk{Gosper, submasks, Gray code, base $-2$}{BitTricks.h}
 \lk{permutation $\leftrightarrow$ int (not lexicographic)}{IntPerm.h}
 \lk{lexicographic rank / k-th permutation}{PermRank.h}
@@ -242,6 +251,7 @@
 \lk{sum over subsets/supersets}{SOSDP.h}
 \lk{TSP / Hamiltonian path, $n \le 20$}{BitmaskDP.h}
 \lk{knapsack variants, subset sum}{Knapsack.h}
+\lk{tree knapsack, pick k vertices}{TreeKnapsack.h}
 \lk{subset sum, bounded weights, fast}{FastKnapsack.h}
 \lk{runtime-size bitset, bitset subset sum}{BitsetTricks.h}
 \lk{domino tilings, broken profile}{BrokenProfile.h}

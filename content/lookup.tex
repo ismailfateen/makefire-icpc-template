@@ -24,6 +24,7 @@
 \lk{first index $\ge l$ with $a_i \ge x$}{SegTreeWalk.h}
 \lk{static range min, $O(1)$}{RMQ.h}
 \lk{static range, any assoc. op, $O(1)$}{DisjointSparseTable.h}
+\lk{static 2D range min/max, $O(1)$}{SparseTable2D.h}
 \lk{count $\le x$ in $a[l..r]$ (static)}{MergeSortTree.h}
 \lk{k-th smallest / count $< x$, ll values}{WaveletMatrix.h}
 \lk{same, wavelet tree version}{WaveletTree.h}
@@ -38,10 +39,12 @@
 \lk{mergeable heaps}{LeftistHeap.h}
 \lk{sliding window min/max}{MonotonicQueue.h}
 \lk{nearest smaller left/right, histogram}{MonotonicStack.h}
+\lk{largest all-ones rectangle, count them}{MaxRectangle.h}
 \lk{sliding median, cost to equalize}{SlidingMedian.h}
 \lk{offline range queries, add/remove}{MoQueries.h}
 \lk{Mo on tree paths}{MoQueries.h}
 \lk{Mo with point updates}{MoUpdates.h}
+\lk{Mo order without block size (Hilbert)}{HilbertOrder.h}
 \lk{block decomposition template}{SqrtDecomp.h}
 \lk{2D prefix sums}{SubMatrix.h}
 \lk{2D point updates/queries}{FenwickTree2d.h}
@@ -56,6 +59,8 @@
 \lk{undo unions (offline / D\&C)}{UnionFindRollback.h}
 \lk{edge add/remove + connectivity}{DynamicConnectivity.h}
 \lk{$val_b - val_a = w$, parity}{WeightedDSU.h}
+\lk{DSU with versions (persistent)}{PersistentDSU.h}
+\lk{undo oldest update (queue undo)}{QueueUndo.h}
 \smallskip\textbf{Graphs: paths}\par
 \lk{shortest path, weights $\ge 0$ / 0-1 BFS}{Dijkstra.h}
 \lk{negative weights, single source}{BellmanFord.h}
@@ -73,9 +78,13 @@
 \lk{game on a graph, win/lose/draw}{GraphGame.h}
 \lk{2-coloring / odd cycle}{Bipartite.h}
 \lk{count / list triangles}{Triangles.h}
+\lk{graph from a degree sequence}{HavelHakimi.h}
+\lk{faces of a planar drawing, dual graph}{PlanarFaces.h}
 \lk{SCC, condensation}{SCC.h}
+\lk{reachable count / reachability queries}{DAGReach.h}
 \lk{2-SAT}{2sat.h}
 \lk{bridges, articulation points}{bridges.h}
+\lk{orient edges to be strongly connected}{StrongOrientation.h}
 \lk{biconnected components}{BiconnectedComponents.h}
 \lk{block-cut tree}{BlockCutTree.h}
 \lk{must-pass vertices (dominator tree)}{DominatorTree.h}
@@ -90,6 +99,8 @@
 \lk{maximum independent set}{MaximumIndependentSet.h}
 \lk{MST, minimax path}{Kruskal.h}
 \lk{MST of a dense / complete graph}{DensePrim.h}
+\lk{MST of an implicit graph (Boruvka)}{Boruvka.h}
+\lk{MST with $w = a_i \oplus a_j$}{XorMST.h}
 \lk{reachable via edges $\le x$ (Kruskal tree)}{KruskalTree.h}
 \lk{max edge on tree path, 2nd best MST}{PathMax.h}
 \lk{directed MST (arborescence)}{DirectedMST.h}
@@ -130,6 +141,7 @@
 \lk{Z-function}{Zfunc.h}
 \lk{DP over texts avoiding a pattern}{KMPAutomaton.h}
 \lk{pattern matching with wildcards}{WildcardMatching.h}
+\lk{occurrences in $s[l..r]$ with updates}{BitsetMatch.h}
 \lk{many patterns at once}{AhoCorasick.h}
 \lk{substring compare / equality}{Hashing.h}
 \lk{pattern in a 2D grid}{Hashing2D.h}
@@ -138,6 +150,7 @@
 \lk{distinct palindromes, counts}{PalindromicTree.h}
 \lk{sorted suffixes, LCP}{SuffixArray.h}
 \lk{suffix array in $O(n)$ (SA-IS)}{SuffixArrayLinear.h}
+\lk{k-th smallest substring, per-length count}{SubstringOrder.h}
 \lk{suffix tree}{SuffixTree.h}
 \lk{all runs / tandem repeats}{Runs.h}
 \lk{distinct substrings, occurrences}{SuffixAutomaton.h}
@@ -182,6 +195,9 @@
 \smallskip\textbf{Math: combinatorics}\par
 \lk{count with none of k conditions}{InclusionExclusion.h}
 \lk{multinomial coefficient}{multinomial.h}
+\lk{Stirling, Bell, partitions, Catalan tables}{CombTables.h}
+\lk{bracket sequences: count, rank, k-th}{BracketSeq.h}
+\lk{Gosper, submasks, Gray code, base $-2$}{BitTricks.h}
 \lk{permutation $\leftrightarrow$ int (not lexicographic)}{IntPerm.h}
 \lk{lexicographic rank / k-th permutation}{PermRank.h}
 \lk{de Bruijn sequence}{DeBruijn.h}
@@ -192,6 +208,7 @@
 \lk{linear system, xor (GF(2))}{SolveLinearBinary.h}
 \lk{determinant (doubles)}{Determinant.h}
 \lk{determinant mod m / integers}{IntDeterminant.h}
+\lk{characteristic polynomial}{CharPoly.h}
 \lk{matrix inverse}{MatrixInverse.h}
 \lk{tridiagonal system}{Tridiagonal.h}
 \lk{xor basis, max subset xor}{XorBasis.h}
@@ -216,6 +233,7 @@
 \lk{ternary search on integers}{TernarySearch.h}
 \lk{ternary search on reals}{GoldenSectionSearch.h}
 \lk{local search / heuristic}{HillClimbing.h}
+\lk{simulated annealing}{SimulatedAnnealing.h}
 \lk{integration (Simpson)}{Integrate.h}
 \lk{adaptive integration}{IntegrateAdaptive.h}
 \lk{offline binary search for all queries}{ParallelBinarySearch.h}
@@ -225,7 +243,10 @@
 \lk{TSP / Hamiltonian path, $n \le 20$}{BitmaskDP.h}
 \lk{knapsack variants, subset sum}{Knapsack.h}
 \lk{subset sum, bounded weights, fast}{FastKnapsack.h}
+\lk{runtime-size bitset, bitset subset sum}{BitsetTricks.h}
 \lk{domino tilings, broken profile}{BrokenProfile.h}
+\lk{min-plus convolution, convex}{MinPlusConvex.h}
+\lk{online (relaxed) convolution}{OnlineConvolution.h}
 \lk{$\min(k x + m)$, sorted slopes}{MonotoneCHT.h}
 \lk{$\min/\max(k x + m)$, any order}{LineContainer.h}
 \lk{$\min(k x + m)$ with segments}{LiChao.h}
@@ -262,8 +283,10 @@
 \lk{polygon area}{PolygonArea.h}
 \lk{point in polygon}{InsidePolygon.h}
 \lk{point in convex polygon, $O(\log n)$}{PointInsideHull.h}
+\lk{convex hull with insertions (online)}{DynamicHull.h}
 \lk{polygon centroid}{PolygonCenter.h}
 \lk{cut polygon by a line}{PolygonCut.h}
+\lk{triangulate a simple polygon}{PolygonTriangulation.h}
 \lk{union of polygons (area)}{PolygonUnion.h}
 \lk{half-plane intersection}{HalfPlane.h}
 \lk{intersection of convex polygons}{ConvexPolygonIntersection.h}
@@ -291,6 +314,7 @@
 \lk{great-circle distance}{sphericalDistance.h}
 \smallskip\textbf{Contest / misc}\par
 \lk{exact cover (sudoku), DLX}{DancingLinks.h}
+\lk{dates, day of week, leap years}{Dates.h}
 \lk{fast modulo by a constant}{FastMod.h}
 \lk{fast allocation}{BumpAllocator.h}
 \lk{vectorized code (SIMD)}{SIMD.h}

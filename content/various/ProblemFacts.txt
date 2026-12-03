@@ -1,0 +1,90 @@
+OTHER FACTS (checked by brute force / exact DP / numerics)
+
+MANHATTAN <-> CHEBYSHEV
+u = x+y, v = x-y: |dx|+|dy| = max(|du|, |dv|), so an L1
+  ball is a square in (u,v); 2 max(|dx|,|dy|) = |du|+|dv|.
+Max L1 distance over pairs (k dims): max over the 2^(k-1)
+  sign vectors s of (max s.p - min s.p).
+
+EXPECTATION TOOLKIT
+Linearity: E[#things] = sum of P(thing) (indicators, no
+  independence needed).
+X >= 0 integer: E[X] = sum_{k>=1} P(X >= k).
+Random permutation of n: E[fixed points] = 1, E[inversions]
+  = n(n-1)/4, E[cycles] = E[prefix maxima] = H_n = sum 1/i.
+Coupon collector (n types): E[draws] = n H_n.
+k uniform draws from n values: E[#distinct] = n(1-(1-1/n)^k)
+Walk on 0..n, step +1 w.p. p, -1 w.p. q = 1-p, absorb at 0,n,
+  start i: P(reach n) = i/n, E[steps] = i(n-i) if p = 1/2;
+  else P(reach n) = (1 - r^i)/(1 - r^n), r = q/p.
+  Fair walk reflecting at 0 (0 -> 1): E[0 -> n] = n^2.
+Random walk on connected undirected graph: expected return
+  time to v = 2E / deg(v).
+Otherwise: dp over states; cycles => Gaussian elimination.
+
+SCHEDULING (all optimal; checked over all permutations)
+Johnson, 2 machines in order (a_i then b_i), min makespan:
+  jobs with a <= b sorted by a ascending, then jobs with
+  a > b sorted by b descending.
+Min sum w_i C_i (one machine): sort by t_i/w_i ascending
+  (Smith; compare t_i w_j < t_j w_i, no division).
+Min max lateness: earliest deadline first.
+Max #jobs done by deadlines (times t_i): by deadline, push
+  t_i into max-heap, total += t_i; if total > d_i pop max.
+Unit jobs, deadlines d_i, profits: by deadline ascending,
+  min-heap of profits, pop min while size > d_i; or by
+  profit desc, put in latest free slot <= d_i (DSU).
+Exchange argument: comparator "a before b iff cost(ab) <
+  cost(ba)" must be a strict weak order; check transitivity!
+  Smallest concatenation: sort by a+b < b+a.
+
+FRACTIONAL PROGRAMMING
+Max sum a_i / sum b_i (b > 0) over feasible sets: ratio >= L
+  iff max sum (a_i - L b_i) >= 0 -> binary search L.
+Dinkelbach: L = 0; repeat { S = argmax sum(a - L b);
+  L' = sum_S a / sum_S b } until L' == L. Few iterations.
+
+TREE KNAPSACK
+dp[v] has size sz(v); merging child c costs sz(v)*sz(c)
+  (sz(v) = size so far): total exactly C(n,2) = O(n^2).
+  Capping sizes at K: O(nK).
+
+HASHING SETS / MULTISETS
+Random 64-bit r[x] (mt19937_64): multiset hash = sum r[x]
+  (mod 2^64), set-with-parity hash = xor r[x]. Is a[l..r] a
+  permutation of 1..k? Compare prefix sums of r[a[i]] with
+  sum_{x<=k} r[x]. Subtree / unordered: TreeHash.h.
+
+MEET IN THE MIDDLE
+2^n -> 2 * 2^(n/2): enumerate each half, sort one, binary
+  search / two pointers on the other (subset sum n <= 40).
+
+SLIDING PUZZLE (W columns, goal 1..N-1 then blank last)
+inv = inversions of tiles in row-major order, blank ignored.
+W odd: solvable iff inv even. W even: solvable iff inv +
+  (row of blank counted from bottom, 1-based) is odd.
+Exactly half of all (H*W)! states are solvable.
+
+WYTHOFF (take any from one pile or same from both)
+Losing (a_k, a_k + k) and swapped, k >= 0,
+  a_k = floor(k phi) = (k + isqrt(5k^2)) / 2.
+
+PREFIX FUNCTION (pi of KMP.h, n = |s|)
+Smallest period p = n - pi[n-1]; all periods: n - b for b
+  in the border chain pi[n-1], pi[b-1], ... and n.
+s = t^m with m > 1 iff p < n and p | n.
+
+EDIT DISTANCE
+d[i][0] = i, d[0][j] = j, d[i][j] = min(d[i-1][j] + 1,
+  d[i][j-1] + 1, d[i-1][j-1] + [a_i != b_j]).
+
+SOLIDS (r radius, h height, l slant)
+Sphere V = 4/3 pi r^3, A = 4 pi r^2. Zone of height h: A =
+  2 pi r h. Cap of height h: V = pi h^2 (3r - h)/3.
+Cone V = pi r^2 h/3, lateral A = pi r l.
+Frustum (radii R, r): V = pi h (R^2 + R r + r^2)/3,
+  lateral A = pi (R + r) l.
+Torus (R center circle, r tube): V = 2 pi^2 R r^2,
+  A = 4 pi^2 R r. Ellipse area pi a b.
+Spherical triangle (angles A, B, C on radius r):
+  area = r^2 (A + B + C - pi) (Girard).

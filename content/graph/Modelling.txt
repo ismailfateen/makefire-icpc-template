@@ -1,0 +1,84 @@
+FLOW / MATCHING MODELLING (brute-checked except planarity)
+nu = max matching, tau = min vertex cover, alpha = max indep.
+set, rho = min edge cover, n = #vertices.
+
+MATCHING THEOREMS
+Konig (bipartite): nu = tau. Cover: MinimumVertexCover.h.
+Gallai (any graph): alpha + tau = n; if no isolated vertex
+  rho = n - nu (take a max matching, then one extra edge for
+  every unmatched vertex). Bipartite: alpha = n - nu.
+Hall: bipartite (L,R) has a matching saturating L iff
+  |N(S)| >= |S| for all S in L. Deficiency version:
+  nu = |L| - max_{S in L} (|S| - |N(S)|)   (S empty -> 0).
+Bipartite edge colouring needs exactly maxdeg colours.
+Weighted bipartite: WeightedMatching.h (negate for max). If
+  left nodes may stay unmatched, add one dummy right node per
+  left node with cost 0. General graph: GeneralMatching.h.
+
+PATH COVERS / POSETS (DAG on n vertices)
+Min vertex-disjoint path cover = n - nu(split graph): left
+  copy u_out, right copy v_in, edge u_out - v_in per arc u->v.
+  Matched arcs are the path edges.
+Paths may share vertices: same on the TRANSITIVE CLOSURE.
+Dilworth: min #chains covering a poset = max antichain
+  = n - nu(split graph of the strict order '<').
+  Max antichain: all x with neither x_out nor x_in in a min
+  vertex cover of that split graph (any min cover works).
+Mirsky: longest chain = min #antichains covering
+  (layer by longest chain ending at each element).
+Sequences: min #non-increasing subseqs covering = LIS
+  (strict increasing); min #increasing = longest non-incr.
+
+FLOW CONSTRUCTIONS
+Max flow = min cut. After max flow, S side = vertices
+  reachable from s in residual graph (MinCut.h / Dinic's
+  leftOfMinCut); cut edges = S -> not S originals.
+Multi sources/sinks: super source s -> s_i (cap supply),
+  t_j -> super sink (cap demand).
+Vertex capacities / deleting vertices: split v into v_in ->
+  v_out with cap c(v) (INF for s, t); arc u->v becomes
+  u_out -> v_in (INF if only vertices may be cut).
+Undirected edge cap c: arcs a->b and b->a both cap c
+  (Dinic addEdge(a,b,c,c)).
+Menger: max #edge-disjoint s-t paths = min #edges to cut =
+  unit-cap max flow. Vertex-disjoint (s,t not adjacent) =
+  min #vertices to delete = flow with vertex split, cap 1.
+Lower bounds l <= f <= u, feasibility: FlowDemands.h.
+Min cost: MinCostMaxFlow.h; negative cycles/circulation:
+  MinCostCirculation.h. Max-profit: cost = -profit.
+Project selection / max weight closure (choose v => must
+  choose all w with v -> w required): s -> v cap p(v) if
+  p(v) > 0, v -> t cap -p(v) if p(v) < 0, v -> w cap INF.
+  Best profit = sum_{p>0} p - maxflow; chosen set = s side.
+  "Pay c if v chosen but u not": arc v -> u cap c.
+Two labels (item i gets A at cost a_i or B at cost b_i, pay
+  c_ij if i, j differ): s -> i cap b_i, i -> t cap a_i,
+  i <-> j cap c_ij; s side = A. Min total = min cut.
+Bipartite max weight independent set (conflicts L-R only) =
+  sum w - min cut: s -> l cap w_l, r -> t cap w_r, l -> r INF.
+
+GRAPH FACTS
+Planar simple graph, V >= 3: E <= 3V - 6; triangle-free /
+  bipartite planar: E <= 2V - 4. (So K5, K3,3 not planar;
+  a planar graph has a vertex of degree <= 5.)
+Dirac: n >= 3, every deg >= n/2 => Hamiltonian cycle.
+Ore: n >= 3, deg u + deg v >= n for all non-adjacent u != v
+  => Hamiltonian cycle.
+Mantel: triangle-free => E <= floor(n^2/4).
+Turan: K_{r+1}-free => E <= (1 - 1/r) n^2 / 2; the max is
+  the complete r-partite graph with parts as equal as poss.
+Tournaments (complete oriented graph, scores s_1<=..<=s_n):
+  always a Hamiltonian path (insert vertices one by one;
+  binary search for i with p_i -> v -> p_{i+1}).
+  Strongly connected (n >= 3) <=> Hamiltonian cycle.
+  #3-cycles = C(n,3) - sum_i C(s_i,2).
+  Landau: scores valid iff sum_{i<=k} s_i >= C(k,2) for all k,
+  with equality at k = n.
+BEST (Eulerian digraph, connected): #Euler circuits =
+  t_w * prod_v (outdeg(v)-1)!, t_w = #arborescences into
+  (= out of, for Eulerian) any fixed w (matrix-tree). Counts
+  edge sequences starting with a fixed edge (edges distinct).
+Labelled connected graphs on n vertices (1,1,4,38,728,26704):
+  c(n) = 2^C(n,2) - sum_{k=1}^{n-1} C(n-1,k-1) c(k) 2^C(n-k,2)
+Labelled DAGs (1,1,3,25,543,29281,3781503), a(0)=1:
+  a(n) = sum_{k=1}^{n} (-1)^(k+1) C(n,k) 2^(k(n-k)) a(n-k)

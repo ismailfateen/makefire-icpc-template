@@ -13,3 +13,4 @@ TaylorShift.h
 ChirpZ.h
 MinCostCirculation.h
 MoUpdates.h
+OnlineConvolution.h

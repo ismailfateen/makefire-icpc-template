@@ -9,6 +9,7 @@
  *  \textbf{half-open}, needs $r1 < r2$, $c1 < c2$. For max/gcd/and/or
  *  (any idempotent op) change f. Memory: $n m \lceil\log n\rceil
  *  \lceil\log m\rceil$ T's (500x500 int: 81 MB).
+ *  \textbf{Use for} static grid with many rectangle min/max queries, O(1) each.
  * Usage: RMQ2D<int> t(g); int m = t.query(r, c, r + h, c + w);
  * Time: $O(nm \log n \log m)$ build, $O(1)$ query
  * Status: stress-tested vs brute (min and max, 2e4 grids incl. 1x1,

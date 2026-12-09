@@ -9,6 +9,8 @@
  *  cost() = $\sum |x - \mathrm{median}|$ = min cost to make all equal
  *  with $\pm 1$ steps (0 if empty). Invariant: lo holds the
  *  $\lceil k/2 \rceil$ smallest, sl/sh are the sums of lo/hi.
+ *  \textbf{Use for} sliding window median, min total $\pm 1$ moves to make a window
+ *  equal.
  * Usage: SlidingMedian s; rep(i,0,n) { s.insert(a[i]);
  *  if (i >= k) s.erase(a[i-k]); if (i >= k-1) ans = s.cost(); }
  * Time: $O(\log N)$ per operation

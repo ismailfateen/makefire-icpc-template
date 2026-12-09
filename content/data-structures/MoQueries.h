@@ -12,6 +12,9 @@
  *  ed = adjacency list. Tune blk $\approx N / \sqrt{Q}$.
  *  If values are on tree edges, change \texttt{step} to add/remove the edge
  *  $(a, c)$ and remove the initial \texttt{add} call (but keep \texttt{in}).
+ *  \textbf{Use for} offline range queries where adding/removing one element is cheap
+ *  but answers don't merge (distinct count, pair counts, frequency stats). Tree path
+ *  version included.
  * Usage: vi ans = mo(Q); // ans[i] answers Q[i]
  * Time: O(N \sqrt Q)
  * Status: stress-tested

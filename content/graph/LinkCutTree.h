@@ -6,6 +6,8 @@
  *  link(u, v) adds edge (u, v) (u, v must be in different trees, asserted),
  *  cut(u, v) removes the existing edge (u, v), connected(u, v) tells whether u
  *  and v are in the same tree. For path aggregates add fields updated in fix().
+ *  \textbf{Use for} a forest with link/cut and connectivity only. Path
+ *  sums/max/updates: LinkCutPath.h.
  * Usage: LinkCut lc(n); lc.link(0, 1); bool c = lc.connected(1, 0); lc.cut(0, 1);
  * Time: All operations take amortized O(\log N).
  * Status: Stress-tested a bit for N <= 20

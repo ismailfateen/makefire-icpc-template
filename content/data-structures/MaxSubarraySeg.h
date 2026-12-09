@@ -10,6 +10,8 @@
  *  element). To allow the empty subarray, make leaf(x) return
  *  \{x, max(x,0), max(x,0), max(x,0)\} and unit = \{0, 0, 0, 0\}.
  *  The unit uses -INF; needs |sums| well below $10^{18}$.
+ *  \textbf{Use for} max subarray sum in a range with point updates (GSS). The (sum,
+ *  prefix, suffix, best) node adapts to any ``best contiguous segment'' query.
  * Usage: MaxSub t(a); t.update(i, x); ll best = t.query(l, r).b;
  * Time: $O(N)$ build, $O(\log N)$ per operation
  * Status: stress-tested vs Kadane (all-negative, n=1, ties)

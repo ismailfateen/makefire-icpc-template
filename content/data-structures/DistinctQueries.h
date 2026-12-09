@@ -8,6 +8,8 @@
  *  $0 \le l \le r <$ n (l = r + 1 gives 0). Sweeping r, only the last
  *  occurrence of each value so far carries a 1 in the Fenwick tree.
  *  Online version: persistent segment tree over the same 0/1 array.
+ *  \textbf{Use for} ``how many different values in a[l..r]'' when all queries are known
+ *  in advance. Online: PersistentSegTree.h over the same last-occurrence array.
  * Usage: vi res = distinctQueries(a, Q);
  * Time: $O((N + Q) \log N)$
  * Status: stress-tested vs set brute (n=1, all equal, l=r);

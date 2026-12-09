@@ -8,6 +8,7 @@
  *  add(l, r, x): a[i] += x for $l \le i < r$. sum(l, r) = a[l] + ... +
  *  a[r-1]. pre(k) = a[0] + ... + a[k-1]. Uses
  *  pre(k) = k * $\sum x$ - $\sum x \cdot p$ over suffix adds at $p < k$.
+ *  \textbf{Use for} range add + range sum with the least code and best constant.
  * Usage: RangeFT f(n); f.add(l, r, 5); ll s = f.sum(l, r);
  *  // closed [l, r]: f.add(l, r + 1, x), f.sum(l, r + 1)
  * Time: $O(\log N)$ per operation

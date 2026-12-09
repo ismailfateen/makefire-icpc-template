@@ -9,6 +9,9 @@
  *  To adapt: keep per-block info (e.g. sorted copy for "count $\ge x$"), on
  *  partial updates rebuild the block, on whole blocks only touch the tag.
  *  Pick $B \approx \sqrt{N}$ (or balance the two costs).
+ *  \textbf{Use for} when segment tree nodes can't be merged cheaply (e.g. count of
+ *  elements $\ge x$ with range add: keep a sorted copy per block), or for odd per-block
+ *  operations.
  * Usage: Sqrt s(v); s.add(l, r, x); ll t = s.query(l, r);
  * Time: $O(N / B + B)$ per operation
  * Status: stress-tested against brute force

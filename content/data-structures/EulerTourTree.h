@@ -8,6 +8,9 @@
  *  not be connected), cut(u, v) removes an existing edge, conn(u, v),
  *  comp(u) = total weight of u's tree, sub(v, p) = total weight of the
  *  subtree of v when the tree is rooted at its neighbour p, setW(u, x).
+ *  \textbf{Use for} a forest with link/cut where queries are about whole subtrees /
+ *  components (subtree sum after re-rooting, component size). For path queries use
+ *  LinkCutPath.h.
  * Usage: ETT t(n); t.link(0, 1); t.sub(1, 0); t.cut(1, 0);
  * Time: O(\log N) expected per operation
  * Status: stress-tested against brute force

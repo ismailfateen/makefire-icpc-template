@@ -8,6 +8,9 @@
  *  query(-1) = 0, so the sum over $[l, r]$ is query(r) - query(l - 1)).
  *  lower\_bound(s) = min i with query(i) $\ge$ s (needs all a[i] $\ge 0$);
  *  returns -1 if s $\le 0$, n if the total is $<$ s.
+ *  \textbf{Use for} point add + prefix/range sum, inversion counting, k-th smallest of
+ *  a multiset of small values (counts per value + lower\_bound). Shortest and fastest;
+ *  for min/max with arbitrary updates use SegmentTree.h.
  * Usage: FT ft(n); ft.update(i, 5); ll s = ft.query(r) - ft.query(l - 1);
  * Time: Both operations are $O(\log N)$.
  * Status: Stress-tested

@@ -8,6 +8,7 @@
  *  h[key] on a missing key inserts it with value 0. Uses 1.5x memory.
  *  Initial capacity (last ctor argument) must be a power of 2 (if provided).
  *  Change the gp\_hash\_table template arguments for other key/value types.
+ *  \textbf{Use for} counting / memo with integer keys when unordered\_map is too slow.
  * Usage: h[x] += 2; if (h.find(y) != h.end()) cout << h[y];
  */
 #pragma once

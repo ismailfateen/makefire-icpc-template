@@ -7,6 +7,8 @@
  *  chmin(l, r, v) sets a[i] = min(a[i], v), chmax likewise, add(l, r, v)
  *  adds v. query(l, r) returns array (sum, max, min) of a[l..r).
  *  Values (plus all adds) must stay well inside $\pm 10^{18}$.
+ *  \textbf{Use for} ``segment tree beats'': range chmin/chmax (a[i] = min(a[i], x))
+ *  mixed with range add and sum/max/min queries.
  * Usage: Beats b(a); b.chmin(0, n, 5); b.add(2, 4, -1);
  *  ll s = b.query(0, n)[0];
  * Time: $O(\log^2 N)$ amortized per update, $O(\log N)$ per query

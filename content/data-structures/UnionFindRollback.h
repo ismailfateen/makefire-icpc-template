@@ -8,6 +8,8 @@
  *  same set. rollback(t) undoes every join made after time() returned t
  *  (each successful join adds 2 to time()).
  *  If undo is not needed, skip st, time() and rollback().
+ *  \textbf{Use for} ``rollback DSU'': undo joins in a DFS or divide and conquer
+ *  (offline dynamic connectivity, D\&C over queries).
  * Usage: RollbackUF uf(n); int t = uf.time(); uf.join(a, b); uf.rollback(t);
  * Time: $O(\log(N))$
  * Status: tested as part of DirectedMST.h

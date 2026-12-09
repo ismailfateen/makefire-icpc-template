@@ -9,6 +9,9 @@
  *  min (h $\ne 0$). merge(a, b) melds, \textbf{destroys} a and b (use only
  *  the result). Duplicates allowed. Max-heap: push -x, or flip the $<$.
  *  Nodes are never freed: memory = number of pushes.
+ *  \textbf{Use for} merging priority queues: heaps merged up a tree (DSU-style merges,
+ *  slope trick with merges), many heaps with meld. If merges are rare, small-to-large
+ *  on priority\_queue also works.
  * Usage: LHeap<ll> H; int a = 0, b = 0; a = H.push(a, 5);
  *  b = H.push(b, 3); a = H.merge(a, b); H.top(a); a = H.pop(a);
  * Time: $O(\log N)$ per operation

@@ -10,6 +10,8 @@
  *  bipartiteness, replace + and - by xor (d[x] \^{}= d[e[x]], d[rb] = w \^{} d[a] \^{} d[b],
  *  check/diff d[a] \^{} d[b], and delete ``w = -w''); then join(u, v, 1) per edge,
  *  false = odd cycle. Any abelian group works the same way.
+ *  \textbf{Use for} equations x\_b - x\_a = w (check consistency, answer differences),
+ *  online parity / bipartiteness.
  * Usage: WUF uf(n); if (!uf.join(a, b, w)) contradiction;
  *  if (uf.sameSet(a, b)) ll x = uf.diff(a, b);
  * Time: $O(\log N)$

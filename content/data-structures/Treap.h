@@ -10,6 +10,9 @@
  *  k = n appends). Supports lazy range reverse; add more lazy tags in
  *  push()/apply, more aggregates in recalc().
  *  To build: Node* root = 0; then root = ins(root, new Node(x), i).
+ *  \textbf{Use for} ``implicit treap'' / rope: cut and paste ranges, reverse a range,
+ *  insert or erase at a position, with range aggregates. For a balanced BST by key,
+ *  split by value instead of by size.
  * Usage: reverse(root, l, r); move(root, l, r, k);
  *  range_query(root, l, r, [\&](Node* b){ return cnt(b); });
  * Time: $O(\log N)$

@@ -12,6 +12,7 @@
  *  the query indices in the order to process them (any l, r convention).
  *  In MoQueries.h's mo(): replace the iota + sort lines by
  *  \texttt{vi s = hilbertOrder(Q);} (keep res = vi(sz(Q))).
+ *  \textbf{Use for} any Mo's algorithm that is close to the time limit.
  * Usage: for (int qi : hilbertOrder(Q)) { move L, R to Q[qi]... }
  * Time: $O(Q (\log Q + lg))$ to sort
  * Status: curve checked to be a bijection with unit steps (lg<=6);

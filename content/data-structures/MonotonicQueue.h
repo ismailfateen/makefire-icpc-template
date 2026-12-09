@@ -6,6 +6,8 @@
  * Description: slideMin: res[i] = min of a[i..i+k-1] for every window of length k.
  *  MinQueue is a FIFO queue with push, pop (oldest) and mn() = current minimum.
  *  For max, flip the comparisons (>= becomes <=).
+ *  \textbf{Use for} sliding window min/max, DP of the form dp[i] = min over a window of
+ *  dp[j] + c.
  * Usage: vi m = slideMin(a, k);
  *  MinQueue q; q.push(x); q.pop(); ll m = q.mn();
  * Time: amortized O(1) per element

@@ -7,6 +7,9 @@
  *  (need not be idempotent or commutative, e.g. sum, product mod p,
  *  matrix product, affine composition). query(l, r) returns
  *  f(a[l], ..., a[r-1]) for half-open [l, r), 0-indexed, needs l < r.
+ *  \textbf{Use for} many static range queries with a non-idempotent op (product mod p,
+ *  matrix or affine composition) when a log per query is too slow. For min/max/gcd
+ *  RMQ.h is simpler.
  * Usage: auto f = [](ll x, ll y) { return x * y \% mod; };
  *  DisjointST<ll, decltype(f)> d(a, f); d.query(2, 5);
  * Time: O(N \log N) build, O(1) query

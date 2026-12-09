@@ -8,6 +8,9 @@
  *  for max/sum/gcd change f and unit (any associative + commutative f works, since
  *  nodes are recomputed, not incremented). Memory $4nm$ values: fine up to about
  *  $n m \le 4 \cdot 10^6$ with ll. For huge sparse coordinates compress first.
+ *  \textbf{Use for} ``2D segment tree'': rectangle min/max/sum/gcd queries with point
+ *  updates on a dense grid (up to about 2000 x 2000). Big sparse coordinates with sums:
+ *  FenwickTree2d.h. Static grid: SparseTable2D.h (min/max, O(1)) or SubMatrix.h (sums).
  * Usage: Seg2D st(n, m); st.upd(x, y, v); // a[x][y] = v
  *  ll mn = st.query(x1, x2, y1, y2); // min over x1<=x<x2, y1<=y<y2 (unit if empty)
  * Time: O(\log n \log m) per operation

@@ -13,6 +13,8 @@
  *  negative weights need $\max |w| \cdot k <$ MPINF (only walks of
  *  $\le k$ edges are ever formed). (max, +): negate A, run, negate
  *  the result (MPINF becomes "no walk").
+ *  \textbf{Use for} shortest walk with exactly (or at most) k edges for huge k, DP
+ *  transitions of the form min(dp + cost).
  * Usage: auto R = mpPow(A, k); ll d = R[s][t]; // d == MPINF: none
  * Time: $O(n^3 \log k)$
  * Status: stress-tested vs O($n^2 k$) DP (2e4 random graphs, n $\le$ 6,

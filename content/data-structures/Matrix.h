@@ -9,6 +9,8 @@
  *  operator* reduce mod Md (T = ll, entries must be in $[0, Md)$,
  *  $Md < 2^{31}$; results stay in $[0, Md)$). Md = 0: no reduction
  *  (works for double).
+ *  \textbf{Use for} linear recurrences and fixed-transition DP with n up to $10^{18}$,
+ *  counting walks of length k.
  * Usage: Matrix<ll, 2, 1000000007> F; F.d = {{{{1,1}}, {{1,0}}}};
  *  ll fib = (F^n).d[0][1]; // n-th Fibonacci mod p, fib(0) = 0
  *  array<ll, 2> v = (F^n) * array<ll, 2>{1, 0};

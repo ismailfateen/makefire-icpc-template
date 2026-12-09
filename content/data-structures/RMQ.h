@@ -7,6 +7,7 @@
  *  returns min(V[a], V[a + 1], ... V[b - 1]) in constant time: 0-indexed,
  *  \textbf{half-open} $[a, b)$, needs $a < b$. Works for any idempotent op
  *  (max, gcd, and, or): replace both min calls.
+ *  \textbf{Use for} static range min/max/gcd in O(1), LCA via Euler tour.
  * Usage: RMQ rmq(v); int m = rmq.query(l, r + 1); // min of v[l..r]
  * Time: $O(|V| \log |V| + Q)$
  * Status: stress-tested

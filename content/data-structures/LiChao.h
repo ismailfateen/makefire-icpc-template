@@ -9,10 +9,14 @@
  *  line covers x. For max, insert $(-k, -m)$ and negate the answer.
  *  $k \cdot x + m$ must fit in ll for all x in range. (LineContainer is the
  *  simpler choice for max with full lines.)
+ *  \textbf{Use for} ``Li Chao tree'' / convex hull trick when lines come in any order
+ *  and queries are at integer x, or a line only exists on a segment of x (addSeg).
  * Usage: LiChao lc(-1e9, 1e9 + 1); lc.addLine({k, m});
  *  lc.addSeg({k, m}, a, b); ll y = lc.query(x);
  * Time: addLine and query $O(\log C)$, addSeg $O(\log^2 C)$
- * Status: stress-tested against brute force
+ * Status: stress-tested vs brute min over all x (5e3 runs, ranges of size 1..40, lines
+ *  and segments incl. empty / out-of-range ones); 2e5 lines/segments + queries on $\pm
+ *  10^9$ in 1.1s, 6.5M nodes
  */
 #pragma once
 

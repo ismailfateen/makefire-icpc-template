@@ -9,6 +9,8 @@
  *  were already together); old versions stay valid and can be branched.
  *  find(v, x) = representative of x in version v. Uses a persistent
  *  array (path copying) of \{parent, rank\}; no path compression.
+ *  \textbf{Use for} union-find with old versions queried or branched online. Offline
+ *  it's simpler to DFS the version tree with UnionFindRollback.h.
  * Usage: PDSU d(n); int v1 = d.join(0, a, b);
  *  bool same = d.find(v1, a) == d.find(v1, c);
  * Time: find, join $O(\log^2 N)$. Memory: $2N$ nodes (16 B each) plus

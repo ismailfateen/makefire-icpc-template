@@ -12,6 +12,9 @@
  *  For other aggregates, edit pull/app (lazy must distribute over the
  *  aggregate; for non-commutative ones also keep a reversed aggregate).
  *  For edge values, add a vertex per edge.
+ *  \textbf{Use for} ``link-cut tree'': dynamic tree with path updates/queries,
+ *  re-rooting, LCA in a changing forest, dynamic MST (one extra vertex per edge
+ *  carrying its weight).
  * Usage: LinkCutPath t(n); t.link(0, 1); t.add(0, 1, 5); t.query(1, 0)[0];
  * Time: amortized O(\log N) per operation
  * Status: stress-tested against brute force

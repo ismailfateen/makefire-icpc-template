@@ -8,6 +8,8 @@
  *  smallest of a[l..r) with k 0-indexed (needs k < r - l);
  *  less(l, r, x) counts i in [l, r) with a[i] < x.
  *  Uses about $n \log n$ bits (vs ints per level in WaveletTree.h).
+ *  \textbf{Use for} ``wavelet'': k-th smallest, count of values $< x$ or in $[lo, hi]$
+ *  in a static subarray; ll values, least memory.
  * Usage: WaveletMatrix w(a); ll med = w.kth(l, r, (r - l) / 2);
  *  int c = w.less(l, r, hi + 1) - w.less(l, r, lo); // in [lo,hi]
  * Time: $O(\log N)$ per query, $O(N \log N)$ build

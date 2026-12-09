@@ -11,6 +11,8 @@
  *  add c is (1, c). query(l, r) = $\sum_{i=l}^{r} x_i$ mod M
  *  (in $[0, M)$, 0 if $l > r$).
  *  Tag (A, B) of a node means "children still need $x \gets Ax + B$".
+ *  \textbf{Use for} ``range affine range sum'': range assign, multiply and add mod p
+ *  mixed, with range sum.
  * Usage: LazyAffine st(v, 998244353); st.upd(l, r, a, b);
  *  ll s = st.query(l, r);
  * Time: O(\log N) per operation, O(N) build

@@ -13,6 +13,8 @@
  *  result). Total time of all merges is $O(\#nodes)$. cap = max nodes,
  *  about (\#adds) $\cdot (\lceil\log_2 C\rceil + 1) + 1$; compress
  *  values to make C small.
+ *  \textbf{Use for} ``merge segment trees'': each vertex's subtree as a set of values
+ *  (k-th in subtree, count in a value range), merged up the tree or along DSU unions.
  * Usage: SegMerge S(C, n * 32 + 1); int t = S.add(0, x, 1);
  *  r[u] = S.merge(r[u], r[child]); int med = S.kth(r[u], k);
  * Time: $O(\log C)$ per add/sum/kth; merges $O(n \log C)$ total

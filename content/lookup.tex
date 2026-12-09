@@ -16,28 +16,34 @@
 \smallskip\textbf{Ranges / arrays}\par
 \lk{range add/set + sum/min/max}{LazySeg.h}
 \lk{range $x \to ax+b$ mod p + sum}{LazyAffine.h}
+\lk{lazy seg tree, any tag / monoid (generic)}{LazySegGen.h}
 \lk{lazy seg tree, pointer version}{LazySegmentTree.h}
 \lk{range add + range sum (Fenwick)}{RangeFenwick.h}
 \lk{range add arithmetic progression + sum}{RangeAP.h}
-\lk{range chmin/chmax/add + sum}{SegTreeBeats.h}
+\lk{seg tree beats: range chmin/chmax/add + sum}{SegTreeBeats.h}
 \lk{point update, range query (any op)}{SegmentTree.h}
 \lk{max subarray sum with updates}{MaxSubarraySeg.h}
 \lk{prefix sums with updates, k-th by sum}{FenwickTree.h}
 \lk{first index $\ge l$ with $a_i \ge x$}{SegTreeWalk.h}
+\lk{first r where prefix from l reaches k (seg walk)}{LazySegGen.h}
 \lk{static range min, $O(1)$}{RMQ.h}
 \lk{static range, any assoc. op, $O(1)$}{DisjointSparseTable.h}
 \lk{static 2D range min/max, $O(1)$}{SparseTable2D.h}
 \lk{count $\le x$ in $a[l..r]$ (static)}{MergeSortTree.h}
 \lk{k-th smallest / count $< x$, ll values}{WaveletMatrix.h}
 \lk{same, wavelet tree version}{WaveletTree.h}
-\lk{k-th smallest in subarray, versions}{PersistentSegTree.h}
-\lk{range add/sum with versions (persistent lazy), any coord range}{PersistentRangeSeg.h}
+\lk{persistent segment tree (array pool, int children)}{PersistentSegTree.h}
+\lk{k-th smallest in subarray, online}{PersistentSegTree.h}
+\lk{count values in $[x, y]$ inside $a[l..r]$, online}{PersistentSegTree.h}
+\lk{query an old version / undo to version k}{PersistentSegTree.h}
+\lk{persistent array (get/set per version)}{PersistentArray.h}
+\lk{persistent lazy seg tree: range add/sum, versions}{PersistentRangeSeg.h}
 \lk{distinct values in $a[l..r]$, offline}{DistinctQueries.h}
-\lk{huge coordinates, no compression}{DynamicSegTree.h}
+\lk{dynamic / implicit seg tree, coords to $10^{18}$}{DynamicSegTree.h}
 \lk{merge segment trees (subtree values)}{SegTreeMerge.h}
-\lk{insert/erase/reverse/move ranges}{Treap.h}
+\lk{implicit treap: insert/erase/reverse/move ranges}{Treap.h}
 \lk{Cartesian tree (min at root)}{CartesianTree.h}
-\lk{order statistics on a set}{OrderStatisticTree.h}
+\lk{ordered set: k-th element, rank (pbds)}{OrderStatisticTree.h}
 \lk{fast hash map, unordered\_map}{HashMap.h}
 \lk{mergeable heaps}{LeftistHeap.h}
 \lk{sliding window min/max}{MonotonicQueue.h}
@@ -50,18 +56,22 @@
 \lk{Mo order without block size (Hilbert)}{HilbertOrder.h}
 \lk{block decomposition template}{SqrtDecomp.h}
 \lk{2D prefix sums}{SubMatrix.h}
-\lk{2D point updates/queries}{FenwickTree2d.h}
-\lk{2D range min/max with point updates}{SegTree2D.h}
+\lk{2D seg tree: rectangle min/max/sum, point update}{SegTree2D.h}
+\lk{2D sums, big sparse coords (offline 2D BIT)}{FenwickTree2d.h}
+\lk{static rectangle min/max, $O(1)$}{SparseTable2D.h}
+\lk{nearest point query (k-d tree)}{kdTree.h}
 \lk{coordinate compression}{CoordCompress.h}
 \lk{max xor with a stored number}{XorTrie.h}
+\lk{max xor with $a_j$, $j \in [l, r]$ (persistent trie)}{PersistentTrie.h}
 \lk{3D dominance counting offline (CDQ)}{CDQ.h}
 \lk{set of disjoint intervals (paint)}{IntervalContainer.h}
 \lk{min intervals to cover a segment}{IntervalCover.h}
 \lk{runs of equal values of $f$}{ConstantIntervals.h}
 \smallskip\textbf{DSU}\par
 \lk{union-find}{UnionFind.h}
-\lk{undo unions (offline / D\&C)}{UnionFindRollback.h}
-\lk{edge add/remove + connectivity}{DynamicConnectivity.h}
+\lk{rollback DSU: undo unions (offline / D\&C)}{UnionFindRollback.h}
+\lk{offline dynamic connectivity (edge add/remove)}{DynamicConnectivity.h}
+\lk{link-cut tree (path queries, dynamic tree)}{LinkCutPath.h}
 \lk{$val_b - val_a = w$, parity}{WeightedDSU.h}
 \lk{DSU with versions (persistent)}{PersistentDSU.h}
 \lk{undo oldest update (queue undo)}{QueueUndo.h}

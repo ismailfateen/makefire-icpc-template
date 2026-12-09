@@ -6,6 +6,8 @@
  * Description: Disjoint-set data structure on elements 0..n-1 (path
  *  compression + union by size). join(a, b) returns false if a, b were already
  *  in the same set. find(x) = representative, size(x) = size of x's set.
+ *  \textbf{Use for} components under edge additions, Kruskal, deletions processed in
+ *  reverse.
  * Usage: UF uf(n); uf.join(a, b); if (uf.sameSet(a, b)) cout << uf.size(a);
  * Time: $O(\alpha(N))$
  */

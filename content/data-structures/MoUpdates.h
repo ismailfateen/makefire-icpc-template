@@ -10,6 +10,7 @@
  *  first t updates ($0 \le t \le$ sz(U)). An update is applied by
  *  swapping a[p] with the stored v, so applying it again undoes it.
  *  a and U are left in an arbitrary intermediate state.
+ *  \textbf{Use for} Mo's algorithm when point updates are mixed in between the queries.
  * Usage: a = initial values; vi ans = moUpd(Q, U); // ans[i] for Q[i]
  * Time: $O(N^{5/3})$ for $N \approx Q \approx$ sz(U)
  * Status: stress-tested vs brute (distinct count, 2e4 cases, t=0/all,

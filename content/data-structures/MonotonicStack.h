@@ -9,6 +9,8 @@
  *  $\le$, greater<T>() strictly larger, greater\_equal<T>() $\ge$.
  *  histogram(h) = largest rectangle area under bars of width 1, heights
  *  h[i] $\ge 0$ (0 for empty h).
+ *  \textbf{Use for} previous/next smaller element, ``sum over subarrays of their min''
+ *  (contribution of each element), largest rectangle in a histogram.
  * Usage: vi L = nearL(a), R = nearR(a, less_equal<int>());
  *  // a[i] is the min of a[j..k] iff L[i] < j <= i <= k < R[i]
  * Time: $O(N)$

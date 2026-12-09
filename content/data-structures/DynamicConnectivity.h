@@ -8,6 +8,10 @@
  *  in any order, multi-edges ok), t = 2 asks if u, v are connected.
  *  res[i] = 1/0 for t = 2 ops, -1 for other ops. At a leaf,
  *  the number of components is n - uf.time() / 2.
+ *  \textbf{Use for} ``offline dynamic connectivity'': edges are added and removed,
+ *  queries ask connected / number of components, everything known in advance. Online on
+ *  a forest: LinkCutTree.h or EulerTourTree.h. Adapt: anything with a rollback DS
+ *  (bipartiteness via parity DSU, xor basis) fits the same segment tree over time.
  * Usage: vi res = dynCon(n, ops);
  * Time: O(Q \log Q \log N)
  * Status: stress-tested against brute force

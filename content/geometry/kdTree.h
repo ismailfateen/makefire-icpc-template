@@ -7,6 +7,7 @@
  *  returns \{squared distance, point\} of a closest point in the set, which may
  *  be p itself (uncomment the line in search to skip points equal to p).
  *  Squared distances must fit in T.
+ *  \textbf{Use for} ``k-d tree'': nearest neighbour queries on a static point set.
  * Usage: KDTree kd(pts); auto [d2, q] = kd.nearest(P(3, 4));
  * Time: build O(n \log^2 n), query about O(\log n) on random data, O(n) worst case
  * Status: Tested on excellentengineers

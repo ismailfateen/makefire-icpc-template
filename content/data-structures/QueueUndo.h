@@ -10,6 +10,8 @@
  *  must not depend on their order (e.g. DSU joins, insert in a set).
  *  Query d directly. pop() on an empty queue is not allowed.
  *  Each update is re-applied $O(\log Q)$ times amortized.
+ *  \textbf{Use for} two pointers / sliding window over updates for a DS that can only
+ *  undo its last update (e.g. DSU on a window of edges).
  * Usage: struct UF : RollbackUF { using RollbackUF::RollbackUF;
  *  void add(pii e) { join(e.first, e.second); } };
  *  QueueUndo<UF, pii> q(UF(n)); q.push({a, b}); q.pop(); q.d.find(a);

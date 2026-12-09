@@ -8,6 +8,8 @@
  *  unit for sum/min/gcd... (unit = identity of f: 0 for sum, INT\_MAX for min).
  *  Tree(n, def) sets every node (also internal ones) to def: fine for max/min,
  *  but for sum use def = 0 and update(i, x) each leaf.
+ *  \textbf{Use for} point update + range query with any associative op; the default
+ *  when there are no range updates.
  * Usage: Tree st(n); st.update(i, x); int mx = st.query(l, r);
  * Time: O(\log N)
  * Status: stress-tested

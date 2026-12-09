@@ -7,6 +7,7 @@
  *  sum(r1, c1, r2, c2) = sum of v[r][c] over $r_1 \le r \le r_2$, $c_1 \le c \le c_2$
  *  (\textbf{inclusive} corners, needs $r_1 \le r_2$, $c_1 \le c_2$). Use T = ll
  *  if sums can overflow int.
+ *  \textbf{Use for} static rectangle sums.
  * Usage: SubMatrix<int> m(matrix);
  *  m.sum(0, 0, 1, 1); // top left 4 elements
  * Time: O(N^2 + Q)

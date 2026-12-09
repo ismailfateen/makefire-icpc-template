@@ -7,6 +7,11 @@
  *  to be updated must be known in advance: call fakeUpdate(x, y) for each, then
  *  init(). update(x, y, d): a[x][y] += d. query(X, Y) = sum of a[x][y] over
  *  $x < X$, $y < Y$ (\textbf{exclusive}, $X \le$ limx).
+ *  \textbf{Use for} 2D point add + rectangle sum with \textbf{big sparse coordinates}
+ *  (BIT whose nodes store compressed y's; x must be compressed to $[0, limx)$, y can be
+ *  any int). Rectangle $[x_1, x_2) \times [y_1, y_2)$ = q(x2,y2) - q(x1,y2) - q(x2,y1)
+ *  + q(x1,y1). Offline 2D dominance counting. Only invertible ops (sum, xor). Small
+ *  dense grid: SegTree2D.h.
  * Usage: FT2 ft(n); ft.fakeUpdate(x, y); ...; ft.init(); ft.update(x, y, 1);
  *  ll s = ft.query(X, Y);
  * Time: $O(\log^2 N)$. (Use persistent segment trees for $O(\log N)$.)

@@ -8,6 +8,9 @@
  *  of the parts before/after it. Returns {par, lc, rc}, -1 = none; the root is
  *  the i with par[i] = -1. Subtree of i is a contiguous range of a.
  *  For a max-tree, use greater (or negate a).
+ *  \textbf{Use for} ``split at the minimum'' problems: divide and conquer on the min,
+ *  counting subarrays where a[i] is the min, building a treap in O(n). For just the
+ *  spans use MonotonicStack.h.
  * Usage: auto [par, lc, rc] = cartesianTree(a);
  * Time: O(N)
  * Status: stress-tested against brute force

@@ -9,6 +9,7 @@
  *  maxRect(g) = largest area of an all-good sub-rectangle (0 if none).
  *  countRect(g) = number of all-good sub-rectangles (\#(r1,r2,c1,c2)).
  *  h[j] = \#consecutive good cells ending at (i, j) going up.
+ *  \textbf{Use for} largest / number of all-good sub-rectangles in a grid.
  * Usage: ll a = maxRect(grid, '.'), c = countRect(g01);
  * Time: $O(nm)$
  * Status: stress-tested vs $O(n^2m^2)$ brute (3e4 grids incl. empty,

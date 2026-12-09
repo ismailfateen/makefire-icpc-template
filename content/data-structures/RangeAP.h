@@ -11,6 +11,8 @@
  *  query(l, r) = $\sum_{i=l}^{r} x_i$ (0 if $l > r$).
  *  Sums of APs are APs, so tag (A, D) = "add A + D(i - left end)".
  *  For a mod version reduce every product (len(len-1)/2 is exact).
+ *  \textbf{Use for} adding 1, 2, 3, ... (staircase / arithmetic progression) over a
+ *  range, with range sums.
  * Usage: RangeAP st(n); st.add(l, r, 1, 1); // +1, +2, +3, ...
  *  ll s = st.query(l, r);
  * Time: O(\log N) per operation

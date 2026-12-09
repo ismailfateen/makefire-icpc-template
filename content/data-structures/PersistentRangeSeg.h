@@ -12,6 +12,8 @@
  *  allocate nothing. For point add use add(r, p, p+1, v).
  *  Memory: up to about $4 \log C$ nodes per add, 20 bytes each (2e5 random adds on
  *  $[0, 10^9]$ made 16.8M nodes, ~340MB): reserve(n) up front, compress coords if tight.
+ *  \textbf{Use for} ``persistent lazy segment tree'': versions of an array with range
+ *  adds, sums on old versions, huge coordinates.
  * Usage: PRSeg t(0, 1e9 + 1); vi root{0};
  *  root.push_back(t.add(root.back(), a, b, v)); // add v on [a, b), new version
  *  t.query(root[i], a, b); // sum on [a, b) in version i

@@ -9,6 +9,8 @@
  *  is an all -inf tree over $[lo, hi)$ whose children are created lazily.
  *  Can be changed to other things. Use with a bump allocator for better
  *  performance, and SmallPtr or implicit indices to save memory.
+ *  \textbf{Use for} a lazy tree whose nodes are created on demand over $[lo, hi)$
+ *  (pointer version). Usually LazySeg.h or LazySegGen.h is simpler.
  * Usage: Node* tr = new Node(v, 0, sz(v)); tr->add(l, r, x); tr->set(l, r, x);
  *  int mx = tr->query(l, r); // max of v[l..r-1]
  * Time: O(\log N).

@@ -8,6 +8,8 @@
  *  Useful for dynamic programming (``convex hull trick'').
  *  query asserts the container is non-empty; k*x+m must fit in ll.
  *  For min: add(-k, -m) and negate the query result.
+ *  \textbf{Use for} convex hull trick DP, dp[i] = max over j of (k\_j x\_i + m\_j),
+ *  lines and queries in any order.
  * Usage: LineContainer lc; lc.add(k, m); ll best = lc.query(x); // max k*x+m
  * Time: O(\log N)
  * Status: stress-tested

@@ -10,7 +10,8 @@
  *  \textbf{Use for} 2D point add + rectangle sum with \textbf{big sparse coordinates}
  *  (BIT whose nodes store compressed y's; x must be compressed to $[0, limx)$, y can be
  *  any int). Rectangle $[x_1, x_2) \times [y_1, y_2)$ = q(x2,y2) - q(x1,y2) - q(x2,y1)
- *  + q(x1,y1). Offline 2D dominance counting. Only invertible ops (sum, xor). Small
+ *  + q(x1,y1). Offline 2D dominance counting. Only invertible ops (sum, xor);
+ *  min/max/gcd: OfflineSeg2D.h. Small
  *  dense grid: SegTree2D.h.
  * Usage: FT2 ft(n); ft.fakeUpdate(x, y); ...; ft.init(); ft.update(x, y, 1);
  *  ll s = ft.query(X, Y);
